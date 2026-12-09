@@ -45,9 +45,9 @@ case "$TARGET/" in
 esac
 if [ -e "$TARGET" ]; then
   [ -d "$TARGET" ] || die "target is not a directory: $TARGET"
-  shopt -s dotglob nullglob
-  contents=("$TARGET"/*)
-  [ "${#contents[@]}" -eq 0 ] || die "target directory is not empty: $TARGET"
+  # `ls -A` fails on a directory it cannot list; a glob would silently expand to nothing.
+  LISTING=$(ls -A -- "$TARGET") || die "cannot list the target directory: $TARGET"
+  [ -z "$LISTING" ] || die "target directory is not empty: $TARGET"
 fi
 if git -C "$ANCESTOR" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   die "target would be inside the Git working tree $(git -C "$ANCESTOR" rev-parse --show-toplevel)"

@@ -178,6 +178,24 @@ class CreateInstanceTest(Base):
             r = self.assertRejectedAndUnchanged(os.path.join(self.tmp, name), before)
             self.assertIn(needle, r.stderr)
 
+    @unittest.skipIf(os.geteuid() == 0, "root can list mode-0300 directories")
+    def test_unlistable_but_writable_target_is_rejected_and_its_files_kept(self):
+        # Review R1: a directory that cannot be listed must not be mistaken for an empty one.
+        target = os.path.join(self.tmp, "hidden")
+        os.mkdir(target)
+        with open(os.path.join(target, "SETUP.md"), "w") as f:
+            f.write("owner data")
+        os.chmod(target, 0o300)
+        self.addCleanup(os.chmod, target, 0o700)
+        r = self.create(target)
+        os.chmod(target, 0o700)
+        self.assertEqual(r.returncode, 1, r.stdout)
+        self.assertNotIn("instance:", r.stdout)
+        self.assertIn("cannot list", r.stderr)
+        self.assertEqual(os.listdir(target), ["SETUP.md"])
+        with open(os.path.join(target, "SETUP.md"), "rb") as f:
+            self.assertEqual(f.read(), b"owner data")
+
     def test_unreadable_git_metadata_in_an_ancestor_is_rejected(self):
         # `git rev-parse` reports "not a git repository" for a broken .git; that must not count as outside.
         outer = os.path.join(self.tmp, "outer")
@@ -345,6 +363,14 @@ class CheckTest(Base):
         r = self.check(root)
         self.assertEqual(r.returncode, 0, r.stdout)
 
+    def test_enabled_with_a_malformed_paused_line_fails(self):
+        # Review R2: the exact contradiction that used to pass.
+        root = self.instance()
+        self.authorize_maintenance(root, "owner 2026-01-01")
+        self.edit(os.path.join(root, "maintenance/state.md"), "status: enabled\n",
+                  "status: enabled\nstatus: paused # owner note\n")
+        self.assertFails(root, "maintenance/state.md: status line appears 2 times")
+
     def test_missing_or_duplicated_fields_and_sections_fail_closed(self):
         cases = [
             ("SETUP.md", "- 主要任務： 未決定\n", "", "SETUP.md: field 主要任務 appears 0 times"),
@@ -353,6 +379,11 @@ class CheckTest(Base):
              "SETUP.md: field 核可 remote appears 2 times"),
             ("SETUP.md", "status: initialized\n", "status: initialized\nstatus: uninitialized\n",
              "SETUP.md: status line appears 2 times"),
+            # Review R2: a malformed second status line still counts.
+            ("maintenance/state.md", "status: not-enabled\n", "status: not-enabled\nstatus: paused # owner note\n",
+             "maintenance/state.md: status line appears 2 times"),
+            ("maintenance/state.md", "status: not-enabled\n", "status: paused # owner note\n",
+             "maintenance/state.md: malformed status line"),
             ("maintenance/state.md", "- 頻率：\n", "", "maintenance/state.md: field 頻率 appears 0 times"),
         ]
         for i, (rel, old, new, needle) in enumerate(cases):

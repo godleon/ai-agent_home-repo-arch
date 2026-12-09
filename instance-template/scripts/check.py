@@ -47,11 +47,16 @@ def section(text, heading):
 
 
 def status(text, rel, errors):
-    found = re.findall(r"^status: (\S*)[ \t]*$", text, re.M)
+    # Count every status declaration first, so a malformed duplicate cannot hide.
+    found = re.findall(r"^status:.*$", text, re.M)
     if len(found) != 1:
         errors.append(f"{rel}: status line appears {len(found)} times")
         return None
-    return found[0]
+    m = re.fullmatch(r"status: (\S+)[ \t]*", found[0])
+    if m is None:
+        errors.append(f"{rel}: malformed status line")
+        return None
+    return m.group(1)
 
 
 def fields(text, rel, spec, errors):
