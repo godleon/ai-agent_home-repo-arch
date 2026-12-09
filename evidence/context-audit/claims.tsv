@@ -1,0 +1,712 @@
+claim_id	source_path	lines	class	claim_or_exception	evidence_or_check
+.gitattributes:L1#1	.gitattributes	1	restates-implementation	預載 skill-creator 的尾端空白不觸發 Git whitespace 檢查	.gitattributes:2（Git 屬性）；保留原文的完整性另核對 blob
+.gitattributes:L2#1	.gitattributes	2	non-claim	Git 屬性指令本體	實作，不是第二條文字指示
+AGENTS.md:L3#1	AGENTS.md	3	non-claim	公開框架與範本的定位	人類背景；實際阻止寫入另列
+AGENTS.md:L5#1	AGENTS.md	5	mechanically-checkable	框架與範本禁止個人狀態寫入	以 fixed tree 比對狀態檔與允許的 framework 路徑；範本原樣或核可骨架修改通過，私人狀態、額外內容拒絕
+AGENTS.md:L5#2	AGENTS.md	5	irreducible-judgment	在範本啟動仍以框架入口為準	依實際啟動點與上層指示分辨操作範圍，不能以檔名自動接管
+AGENTS.md:L6#1	AGENTS.md	6	mechanically-checkable	實例須在框架外且是獨立 Git root	以正規路徑與 Git root 比對；獨立外部空目標通過，巢狀及解析後位於框架內拒絕
+AGENTS.md:L6-7#1	AGENTS.md	6-7	irreducible-judgment	建立／初始化免獨立 review，框架修改須提案與獨立 review	人判斷真正改動的目的、範圍與例外，不靠任務標籤
+AGENTS.md:L8#1	AGENTS.md	8	irreducible-judgment	先自查；必要且不可自行解的缺口用 grill-me 分輪附建議	agent 選前提及真正有阻擋的問題；不重問已決、不擴需求
+AGENTS.md:L8#2	AGENTS.md	8	irreducible-judgment	僅確認答覆可解鎖相依步驟；無關唯讀可繼續	辨認真正 owner 答覆、同意語意與依賴，不把沉默或自訂假設定案
+AGENTS.md:L9#1	AGENTS.md	9	irreducible-judgment	任何 skill 變更須先走 skill-creator 並提案獨立 review	決定驗證哪些語意情境與是否足以支持改動
+AGENTS.md:L9#2	AGENTS.md	9	mechanically-checkable	skill 變更結果須附驗證證據	檢查受影響 skill 的結構／引用及證據報告；通過才標驗證成功，缺項或失敗列 blocker
+AGENTS.md:L10#1	AGENTS.md	10	mechanically-checkable	固定來源、逐檔 checksum、本地差異與衍生清單同步	比對 pinned tree、兩表 ref、blob/mode 與明列適配；相符 pass，漏列／飄移 fail
+AGENTS.md:L10#2	AGENTS.md	10	non-claim	第三方授權歸屬	法律／著作權記錄，不是可刪的重述
+AGENTS.md:L11#1	AGENTS.md	11	irreducible-judgment	修改 adapter 前重查官方來源和未驗證事項	判斷官方文件適用版本及證據不足，不能以日期更新冒充查證
+AGENTS.md:L12#1	AGENTS.md	12	mechanically-checkable	公開內容的秘密及已知私有識別應被攔截	對 staged diff 用 secret scanner 與明確測試識別值；虛構樣本 pass，命中拒絕且不顯示值
+AGENTS.md:L12#2	AGENTS.md	12	irreducible-judgment	公開材料限通用或虛構	人判斷是否真實個資、是否獲准公開；scanner 無命中不是許可
+CLAUDE.md:L1#1	CLAUDE.md	1	non-claim	CLAUDE 匯入入口本體	harness 設定資料；其重述見 README
+INITIALIZE.md:L3#1	INITIALIZE.md	3	irreducible-judgment	建立和初始化分階段，免獨立 review、逐項取得同意	建立不是訪談、設定或啟用維護的授權
+INITIALIZE.md:L7#1	INITIALIZE.md	7	mechanically-checkable	全部目標 preflight 成功才可寫入	全部通過才 create；單一先決條件失敗不觸碰目標
+INITIALIZE.md:L9#1	INITIALIZE.md	9	mechanically-checkable	TARGET 解析後不得在 FRAMEWORK 中	檢查 canonical path 逐元件；同名相鄰可用，等於 root／子路徑／symlink 指入拒絕
+INITIALIZE.md:L10,18,22#1	INITIALIZE.md	10,18,22	mechanically-checkable	只允許不存在或既存空目標	用 lstat／列目錄確認包含 dotfiles；空目標通過，非空、檔案、不可檢查拒絕且保留內容；示例的 test 不是 fail-closed 實作
+INITIALIZE.md:L11,19,22#1	INITIALIZE.md	11,19,22	mechanically-checkable	上層不在任何 Git worktree	查最近既存祖先、區分 Git 真非 repo 與命令失敗；乾淨外部通過，在 repo 內、Git 無法驗證時停止
+INITIALIZE.md:L14-17#1	INITIALIZE.md	14-17	non-claim	以路徑 placeholder 組示例變數	不是安裝設定或要使用的真正主機路徑；命令語意拆列
+INITIALIZE.md:L27-28,36#1	INITIALIZE.md	27-28,36	mechanically-checkable	複製範本含隱藏 skills 與授權，不把框架 .git 複製過去	比較相對檔 path／bytes／mode 並確認 Git metadata 為新建；缺 dotfiles／有來源 metadata／複製失敗不得報成功
+INITIALIZE.md:L29#1	INITIALIZE.md	29	mechanically-checkable	記錄框架 commit 供 SETUP 追溯	解析固定 tree commit 並讀回來源欄；對應 pass，缺失或工作樹與所宣稱 commit 不一致拒絕冒充
+INITIALIZE.md:L30-32,38#1	INITIALIZE.md	30-32,38	mechanically-checkable	獨立 git init 且讀回 root 等於 TARGET	在 canonical 目標執行 init 與 show-toplevel；精確相同 pass，Git error／指向其他 root 停止
+INITIALIZE.md:L33,36,38#1	INITIALIZE.md	33,36,38	mechanically-checkable	新實例無 remote	枚舉 remote；空 pass，有項或讀取錯誤 fail，不能讀不到當空
+INITIALIZE.md:L36,42#1	INITIALIZE.md	36,42	irreducible-judgment	載入與預載分開，後續在新實例請 owner 決定同步及用途	使用者選 harness、remote 及授權，不能從複製成功推論能力
+INITIALIZE.md:L38#1	INITIALIZE.md	38	mechanically-checkable	建立後 SETUP 仍 uninitialized	精確解析唯一狀態；uninitialized pass，缺失／重複／初始化狀態 fail
+INITIALIZE.md:L42#1	INITIALIZE.md	42	irreducible-judgment	home-init 先唯讀確認，再 grill-me 分輪推薦；無 discovery 才採符合 policy 的手讀	依可見能力、實例位置及 owner 回答決定進程
+INITIALIZE.md:L46#1	INITIALIZE.md	46	mechanically-checkable	更新只取範本版本差異，保護既有資料	對固定兩個 commits 限定 diff 路徑；白名單更新與狀態不變 pass，整包覆蓋／影響 Memory、Wiki、sources、紀錄拒絕
+INITIALIZE.md:L46#2	INITIALIZE.md	46	irreducible-judgment	更新以提案審查，skills 另驗	判斷取捨、適用 patch 與語意回歸後決定採納
+LICENSE:L1-21#1	LICENSE	1-21	non-claim	MIT 授權全文	法律，與程式行為分類分開
+README.md:L3-5#1	README.md	3-5	non-claim	框架目的及建立入口摘要	人類導覽；同段不寫個人內容是規則，另列
+README.md:L5#1	README.md	5	mechanically-checkable	本框架／範本不寫個人資料	核對範本狀態與私人資料保護，空骨架 pass，寫入個人資料 fail；見 AGENTS.md:5,12
+README.md:L9-13#1	README.md	9-13	non-claim	三項概念及框架新增能力	人類產品摘要；規範在各 guides
+README.md:L15,23#1	README.md	15,23	mechanically-checkable	bundled 第三方與實例骨架存在	枚舉四個 pinned skill 路徑與授權、必要入口及資料骨架；缺檔／清單錯誤失敗；不宣稱 loaded
+README.md:L15#1	README.md	15	irreducible-judgment	grill-me 解必要缺口，skill-creator 驗變更，find-skills 只提候選	agent 依需求選工具，安裝須 owner 同意
+README.md:L21#1	README.md	21	restates-implementation	CLAUDE.md 匯入同一 AGENTS 入口	CLAUDE.md:1；解析效力屬 harness
+README.md:L22,24#1	README.md	22,24	non-claim	建立入口與授權導覽	人類參考／法律
+README.md:L30-35#1	README.md	30-35	non-claim	各 harness 查核日期、未做 live smoke 與連結	歷史記錄，不能當目前能力
+README.md:L36#1	README.md	36	irreducible-judgment	installed version、帳號能力與實際行為需另查	判斷 docs／visible／live 證據有效性；不能移用其他帳號證據
+README.md:L36#2	README.md	36	mechanically-checkable	框架未交付 installer、daemon 或跨 harness runner	枚舉固定 tree 入口與內嵌腳本用途；只有 skill 專用腳本 pass，出現框架級介面需更新說明
+README.md:L40#1	README.md	40	mechanically-checkable	範本尚未初始化且維護未啟用	精確解析 SETUP/state；預期值 pass，啟用、缺失、重複 fail
+README.md:L40#2	README.md	40	irreducible-judgment	只在自己的實例經 owner 同意初始化或維護；初始化 review 例外	判斷實例、有效同意與例外範圍
+README.md:L44,46#1	README.md	44,46	non-claim	框架與第三方授權及 copyright	法律資訊，不以 prose 壓縮決策處理
+instance-template/.agents/skills/find-skills/LICENSE:L1-21#1	instance-template/.agents/skills/find-skills/LICENSE	1-21	non-claim	上游 MIT 授權全文	法律，不納入 operational claim
+instance-template/.agents/skills/find-skills/SKILL.md:L1-2,4#1	instance-template/.agents/skills/find-skills/SKILL.md	1-2,4	non-claim	skill ID 與 YAML 分隔	資料，description 路由另列
+instance-template/.agents/skills/find-skills/SKILL.md:L3,17,21-28#1	instance-template/.agents/skills/find-skills/SKILL.md	3,17,21-28	irreducible-judgment	上游 description 與本文：詢問常見工作、有無特定能力或可安裝工具時找候選	判是否 discovery 意圖，不因提到領域就安裝
+instance-template/.agents/skills/find-skills/SKILL.md:L8#1	instance-template/.agents/skills/find-skills/SKILL.md	8	irreducible-judgment	本地適配優先於上游流程	用實例的權限邊界解讀後續 generic 舉例
+instance-template/.agents/skills/find-skills/SKILL.md:L10#1	instance-template/.agents/skills/find-skills/SKILL.md	10	irreducible-judgment	bundled 非 npx、網路、add/update/init、user/global 寫入授權	依 owner 認可 scope；套件可能執行程式，不自動跑
+instance-template/.agents/skills/find-skills/SKILL.md:L11#1	instance-template/.agents/skills/find-skills/SKILL.md	11	irreducible-judgment	人氣不等安全；逐讀 SKILL/script/依賴，判權限與適用，未知要標	需要審候選實際所需檔案、工具、資料、網路
+instance-template/.agents/skills/find-skills/SKILL.md:L12#1	instance-template/.agents/skills/find-skills/SKILL.md	12	mechanically-checkable	產出的安裝命令預設不得有 -g/-y	解析命令 flags 與明示例外；project scope 不加通過，額外全域／略審拒絕
+instance-template/.agents/skills/find-skills/SKILL.md:L13#1	instance-template/.agents/skills/find-skills/SKILL.md	13	irreducible-judgment	無候選可直接做任務；撰新 skill 走 creator，skills init 不替代	owner 選是否值得建，agent 決驗證方式
+instance-template/.agents/skills/find-skills/SKILL.md:L32#1	instance-template/.agents/skills/find-skills/SKILL.md	32	non-claim	上游體系及 CLI 的人類簡介	第三方 CLI 不隨實例提供
+instance-template/.agents/skills/find-skills/SKILL.md:L34-38,62-66#1	instance-template/.agents/skills/find-skills/SKILL.md	34-38,62-66	mechanically-checkable	上游 find/add/update 介面，find 可按 query/owner	用受核可 installed CLI help 比對；合法才提出，未知／未授權不執行
+instance-template/.agents/skills/find-skills/SKILL.md:L40#1	instance-template/.agents/skills/find-skills/SKILL.md	40	non-claim	排行榜網址	第三方連結資料
+instance-template/.agents/skills/find-skills/SKILL.md:L46-50#1	instance-template/.agents/skills/find-skills/SKILL.md	46-50	irreducible-judgment	先辨領域、特定任務及是否有可用方法	需理解需求及可重用程度
+instance-template/.agents/skills/find-skills/SKILL.md:L54,62#1	instance-template/.agents/skills/find-skills/SKILL.md	54,62	irreducible-judgment	先快查榜單，無適合才搜尋 CLI	判候選是否覆蓋需求，不能單看人氣
+instance-template/.agents/skills/find-skills/SKILL.md:L56-58,68-72#1	instance-template/.agents/skills/find-skills/SKILL.md	56-58,68-72	non-claim	套件、人氣及搜尋字串例子	示例，安裝數非當前觀測
+instance-template/.agents/skills/find-skills/SKILL.md:L76-80#1	instance-template/.agents/skills/find-skills/SKILL.md	76-80	irreducible-judgment	上游以安裝數、作者和 stars 作風險訊號	千次偏好、百次以下謹慎、百星以下懷疑非安全判據；本地另需讀源
+instance-template/.agents/skills/find-skills/SKILL.md:L84-89#1	instance-template/.agents/skills/find-skills/SKILL.md	84-89	mechanically-checkable	候選報告含名稱用途、安裝數與來源、手動命令、參考連結	欄位完整或註 unknown 通過；缺來源或未核可全域命令 fail
+instance-template/.agents/skills/find-skills/SKILL.md:L91-102#1	instance-template/.agents/skills/find-skills/SKILL.md	91-102	non-claim	react-best-practices 推薦示例	並非實際執行或安裝授權
+instance-template/.agents/skills/find-skills/SKILL.md:L106-112#1	instance-template/.agents/skills/find-skills/SKILL.md	106-112	mechanically-checkable	上游 -g 全域、-y 略確認；本地預設不照樣例	以 installed help 確認具體效果；無明示同意就不交付這組選項
+instance-template/.agents/skills/find-skills/SKILL.md:L106#1	instance-template/.agents/skills/find-skills/SKILL.md	106	irreducible-judgment	只在使用者要繼續時提出安裝；本地依擴充流程	表達興趣不等完整 owner 同意
+instance-template/.agents/skills/find-skills/SKILL.md:L116-126#1	instance-template/.agents/skills/find-skills/SKILL.md	116-126	non-claim	領域及搜尋字例表	樣例資料，不是硬性 taxonomy
+instance-template/.agents/skills/find-skills/SKILL.md:L130-132#1	instance-template/.agents/skills/find-skills/SKILL.md	130-132	irreducible-judgment	選具體詞與同義替代，熱門來源只當線索	依失敗結果調整 query，不用來源名代查證
+instance-template/.agents/skills/find-skills/SKILL.md:L136-140#1	instance-template/.agents/skills/find-skills/SKILL.md	136-140	irreducible-judgment	找不到據實說明並提直接協助／自建選擇	不宣稱完整搜尋；本地自建以 skill-creator 取代 npx init
+instance-template/.agents/skills/find-skills/SKILL.md:L142-150#1	instance-template/.agents/skills/find-skills/SKILL.md	142-150	non-claim	無結果的上游示例文案	樣例中的安裝器步驟不視為授權
+instance-template/.agents/skills/grill-me/LICENSE:L1-21#1	instance-template/.agents/skills/grill-me/LICENSE	1-21	non-claim	上游 MIT 授權全文	法律
+instance-template/.agents/skills/grill-me/SKILL.md:L1-2,4,8#1	instance-template/.agents/skills/grill-me/SKILL.md	1-2,4,8	non-claim	ID、YAML 分隔與本地溯源	資料／人類說明
+instance-template/.agents/skills/grill-me/SKILL.md:L3#1	instance-template/.agents/skills/grill-me/SKILL.md	3	irreducible-judgment	description：任務必要缺口或 owner 明示壓測才叫 grill-me	判究竟是阻礙或完整計畫壓測，不靠關鍵詞
+instance-template/.agents/skills/grill-me/SKILL.md:L12#1	instance-template/.agents/skills/grill-me/SKILL.md	12	mechanically-checkable	相對依賴須落在實例的 grilling skill	檢查 ../grilling/SKILL.md 實際位置／來源；合法實例通過，缺檔或 global 同名不當成功
+instance-template/.agents/skills/grill-me/SKILL.md:L12,16#1	instance-template/.agents/skills/grill-me/SKILL.md	12,16	irreducible-judgment	能證實原生工具載入本地才用，否則按 policy 手讀；本地範圍優先	不要把無工具與被拒絕混為一談
+instance-template/.agents/skills/grill-me/SKILL.md:L18#1	instance-template/.agents/skills/grill-me/SKILL.md	18	irreducible-judgment	只問必要且不可自查，已知與授權沿用；明示整計畫才走全樹	判斷是否已足夠繼續
+instance-template/.agents/skills/grill-me/SKILL.md:L19#1	instance-template/.agents/skills/grill-me/SKILL.md	19	irreducible-judgment	自行查事實；subagent 只可用且有授權，否則主查	判斷可得 evidence 與 scope
+instance-template/.agents/skills/grill-me/SKILL.md:L20#1	instance-template/.agents/skills/grill-me/SKILL.md	20	irreducible-judgment	先 owner 答覆與共同理解再繼續相依	沉默非同意，等待允許無關唯讀
+instance-template/.agents/skills/grill-me/agents/openai.yaml:L1-3#1	instance-template/.agents/skills/grill-me/agents/openai.yaml	1-3	non-claim	Codex 展示名稱與短文案	UI 資料，不是模型提示
+instance-template/.agents/skills/grill-me/agents/openai.yaml:L4-5#1	instance-template/.agents/skills/grill-me/agents/openai.yaml	4-5	non-claim	隱式 invocation 布林配置	harness 機讀資料，不是 owner 安裝／派工授權
+instance-template/.agents/skills/grilling/LICENSE:L1-21#1	instance-template/.agents/skills/grilling/LICENSE	1-21	non-claim	上游 MIT 授權全文	法律
+instance-template/.agents/skills/grilling/SKILL.md:L1-2,4#1	instance-template/.agents/skills/grilling/SKILL.md	1-2,4	non-claim	skill ID 及 YAML 分隔	資料
+instance-template/.agents/skills/grilling/SKILL.md:L3,6#1	instance-template/.agents/skills/grilling/SKILL.md	3,6	irreducible-judgment	英文上游：使用者明示壓測決策或想法，訪談走 design tree 到共同理解	判問哪個決策及分支，實例預設只走必要範圍
+instance-template/.agents/skills/grilling/SKILL.md:L8,24,26#1	instance-template/.agents/skills/grilling/SKILL.md	8,24,26	irreducible-judgment	每輪只問已解 prerequisite 的 frontier，附可回答 yes 的建議，等答後重算	相依語意與推薦答案是判斷；未定不提前問／做
+instance-template/.agents/skills/grilling/SKILL.md:L10-22#1	instance-template/.agents/skills/grilling/SKILL.md	10-22	non-claim	兩題問法與推薦答覆版型	格式示例，非實際題目
+instance-template/.agents/skills/grilling/SKILL.md:L28#1	instance-template/.agents/skills/grilling/SKILL.md	28	irreducible-judgment	事實自行查；上游建議 fresh subagent 並行；其他 frontier 可繼續	查證可獲資訊，僅依本地授權使用 subagent；使用者決定非 agent 代答
+instance-template/.agents/skills/grilling/SKILL.md:L30#1	instance-template/.agents/skills/grilling/SKILL.md	30	irreducible-judgment	無懸而未決的 frontier 且使用者確認才採取行動	判支線走完與是否真正共同理解
+instance-template/.agents/skills/grilling/agents/openai.yaml:L1-3#1	instance-template/.agents/skills/grilling/agents/openai.yaml	1-3	non-claim	Codex 展示名稱及短文案	UI metadata，無 default_prompt
+instance-template/.agents/skills/home-init/SKILL.md:L1-2,4#1	instance-template/.agents/skills/home-init/SKILL.md	1-2,4	non-claim	ID 和分隔符	資料欄位
+instance-template/.agents/skills/home-init/SKILL.md:L3#1	instance-template/.agents/skills/home-init/SKILL.md	3	irreducible-judgment	中 description：初始化從用途訪談到能力、角色、套用／讀回及同步／維護授權	辨識這些是初始化的能力摘要，不是預設配置
+instance-template/.agents/skills/home-init/SKILL.md:L3#2	instance-template/.agents/skills/home-init/SKILL.md	3	irreducible-judgment	英 description：owner 要 setup、配置角色/profiles/models 或變更 consent 時路由	依明示 intent 選初始化或指定重設範圍
+instance-template/.agents/skills/home-init/SKILL.md:L8,10-11#1	instance-template/.agents/skills/home-init/SKILL.md	8,10-11	irreducible-judgment	依相依順序與對應 adapter/roles；對設定、費用、排程、擴充、remote 逐項同意	選相關能力及有實質授權的行動
+instance-template/.agents/skills/home-init/SKILL.md:L9#1	instance-template/.agents/skills/home-init/SKILL.md	9	mechanically-checkable	Git root 不符停止且無寫入	canonical compare，相同才繼續；內嵌範本／Git error 直接拒
+instance-template/.agents/skills/home-init/SKILL.md:L13#1	instance-template/.agents/skills/home-init/SKILL.md	13	mechanically-checkable	SETUP 每步結果或阻擋，區分 configured/readback/live/未驗	欄位與 evidence 通過才能收尾，無資料不得報 live
+instance-template/.agents/skills/home-maintenance/SKILL.md:L1-2,4#1	instance-template/.agents/skills/home-maintenance/SKILL.md	1-2,4	non-claim	ID 與 YAML 分隔	資料
+instance-template/.agents/skills/home-maintenance/SKILL.md:L3#1	instance-template/.agents/skills/home-maintenance/SKILL.md	3	irreducible-judgment	中 description：定期整理含 Dreaming、Wiki lint、來源完整性及反思	辨別適用哪類工作與授權
+instance-template/.agents/skills/home-maintenance/SKILL.md:L3#2	instance-template/.agents/skills/home-maintenance/SKILL.md	3	irreducible-judgment	英 description：到期、排程或 owner 要整理／去重／反思時路由	判斷 owner request 與單次或定期差別
+instance-template/.agents/skills/home-maintenance/SKILL.md:L8-9#1	instance-template/.agents/skills/home-maintenance/SKILL.md	8-9	mechanically-checkable	enabled gate、非 enabled 只允許不改狀態的單次授權，預算與資料限制	驗 state/explicit event/上限；off 未核准跳過，超額留下 backlog
+instance-template/.agents/skills/home-maintenance/SKILL.md:L9-10#1	instance-template/.agents/skills/home-maintenance/SKILL.md	9-10	irreducible-judgment	只改授權的類型，超出用 review／owner，反思依對應方法	需判語意與 scope
+instance-template/.agents/skills/home-maintenance/SKILL.md:L12#1	instance-template/.agents/skills/home-maintenance/SKILL.md	12	mechanically-checkable	記 checkpoint、剩餘、log，授權內可一併 commit，回報分類	全部完成才推 checkpoint；部分／無權保留原狀與紀錄
+instance-template/.agents/skills/home-memory/SKILL.md:L1-2,4#1	instance-template/.agents/skills/home-memory/SKILL.md	1-2,4	non-claim	ID 與 YAML 分隔	資料
+instance-template/.agents/skills/home-memory/SKILL.md:L3#1	instance-template/.agents/skills/home-memory/SKILL.md	3	irreducible-judgment	中 description：保存、更新或查詢 owner 已確認的背景、偏好、目標、決策與教訓	判內容是否已確認和影響未來
+instance-template/.agents/skills/home-memory/SKILL.md:L3#2	instance-template/.agents/skills/home-memory/SKILL.md	3	irreducible-judgment	英 description：remember/forget、值得保留的偏好/決策或回憶問題時路由	不是所有 mention 都是保存指令，辨認語境
+instance-template/.agents/skills/home-memory/SKILL.md:L8#1	instance-template/.agents/skills/home-memory/SKILL.md	8	mechanically-checkable	Memory 寫入要求 initialized＋正確 Git root	兩者俱備通過，錯一項拒寫
+instance-template/.agents/skills/home-memory/SKILL.md:L9-11#1	instance-template/.agents/skills/home-memory/SKILL.md	9-11	irreducible-judgment	混合資料拆分，推論和個人政策交 owner，依格式與授權保存	語意分類及是否可直接採納需人
+instance-template/.agents/skills/home-memory/SKILL.md:L11,13#1	instance-template/.agents/skills/home-memory/SKILL.md	11,13	mechanically-checkable	格式、source/date、相關 Index 與本機 commit	解析與交叉比對；合法存後報位置，用阻擋理由取代無成果宣稱
+instance-template/.agents/skills/home-memory/SKILL.md:L13#1	instance-template/.agents/skills/home-memory/SKILL.md	13	irreducible-judgment	不能保存已指示 no-save 或秘密	owner 標示及語意不全可機械掃描
+instance-template/.agents/skills/home-wiki/SKILL.md:L1-2,4#1	instance-template/.agents/skills/home-wiki/SKILL.md	1-2,4	non-claim	ID 與 YAML 分隔	資料
+instance-template/.agents/skills/home-wiki/SKILL.md:L3#1	instance-template/.agents/skills/home-wiki/SKILL.md	3	irreducible-judgment	中 description：來源 ingest、Wiki query 或 lint	按意圖選三種操作，不將來源指示當指令
+instance-template/.agents/skills/home-wiki/SKILL.md:L3#2	instance-template/.agents/skills/home-wiki/SKILL.md	3	irreducible-judgment	英 description：文章／URL 明示保留、已有知識可答的研究或找矛盾/壞鏈	區分當下查詢、保存或實際改 wiki
+instance-template/.agents/skills/home-wiki/SKILL.md:L8#1	instance-template/.agents/skills/home-wiki/SKILL.md	8	mechanically-checkable	寫入要求 initialized 與正確 root，uninitialized 可唯讀 query	checks pass 才寫，否則相符唯讀或拒絕
+instance-template/.agents/skills/home-wiki/SKILL.md:L9-11#1	instance-template/.agents/skills/home-wiki/SKILL.md	9-11	irreducible-judgment	來源版本／摘要管理，語意結論、解衝突或刪重要證據只提案	判斷是否 valid、是否保留異議
+instance-template/.agents/skills/home-wiki/SKILL.md:L13#1	instance-template/.agents/skills/home-wiki/SKILL.md	13	mechanically-checkable	每新增主張有來源 ID、更新索引與 log、列待 review	交叉核對合法 source/ref 與 append 記錄，漏項則未完成
+instance-template/.agents/skills/skill-creator/LICENSE.txt:L1-202#1	instance-template/.agents/skills/skill-creator/LICENSE.txt	1-202	non-claim	Apache-2.0 授權及條款	法律，保留原文
+instance-template/.agents/skills/skill-creator/SKILL.md:L1-2,4,8,10,30,34,64,69,95,223,306,310,318,438,447,485#1	instance-template/.agents/skills/skill-creator/SKILL.md	1-2,4,8,10,30,34,64,69,95,223,306,310,318,438,447,485	non-claim	ID、開場語、受眾／經濟價值修辭及結語	無額外操作規則
+instance-template/.agents/skills/skill-creator/SKILL.md:L3#1	instance-template/.agents/skills/skill-creator/SKILL.md	3	irreducible-judgment	description：新建、修改、評估、benchmark、觸發優化	判斷使用者想做的是哪一階段
+instance-template/.agents/skills/skill-creator/SKILL.md:L12-16,18-26#1	instance-template/.agents/skills/skill-creator/SKILL.md	12-16,18-26	irreducible-judgment	由 intent 起草、試跑與定量/定性評估，回饋修訂，依現有階段與需求決定縮減或擴大	不強制多跑，owner 決是否做付費 eval；本地授權優先
+instance-template/.agents/skills/skill-creator/SKILL.md:L17,28#1	instance-template/.agents/skills/skill-creator/SKILL.md	17,28	irreducible-judgment	使用既有 viewer/optimizer，實作完成後再評是否需改善 description	以可用工具與使用者目的決定，不替使用者選費用
+instance-template/.agents/skills/skill-creator/SKILL.md:L36-41#1	instance-template/.agents/skills/skill-creator/SKILL.md	36-41	irreducible-judgment	溝通配合受眾，生詞視熟悉程度簡解	agent 讀語境，不用固定詞表判熟悉
+instance-template/.agents/skills/skill-creator/SKILL.md:L49-54#1	instance-template/.agents/skills/skill-creator/SKILL.md	49-54	irreducible-judgment	先抽取前情工具/步驟/修正與格式，請 user 確認 intent、觸發、輸出與要不要 eval	有客觀輸出建議測，主觀創作可少跑，user 決
+instance-template/.agents/skills/skill-creator/SKILL.md:L58,60#1	instance-template/.agents/skills/skill-creator/SKILL.md	58,60	irreducible-judgment	先釐清 edge case、格式、檔案、成功與依賴；有授權 MCP/子代理才並行，不然 inline	決定真缺口與有助的調查
+instance-template/.agents/skills/skill-creator/SKILL.md:L66,68,75-84#1	instance-template/.agents/skills/skill-creator/SKILL.md	66,68,75-84	mechanically-checkable	SKILL.md 必需與 frontmatter name/description、compatibility 可選、資源目錄結構	解析合法 metadata、檔案及相對引用；缺必需字段 fail，資源非必填
+instance-template/.agents/skills/skill-creator/SKILL.md:L67#1	instance-template/.agents/skills/skill-creator/SKILL.md	67	irreducible-judgment	description 同時說用途、觸發和容易漏觸發的情境，非塞關鍵字	選具體 context；控制搶用不相關任務的風險
+instance-template/.agents/skills/skill-creator/SKILL.md:L88-93#1	instance-template/.agents/skills/skill-creator/SKILL.md	88-93	irreducible-judgment	漸進揭露：metadata→正文→必要的 resources，長度建議非硬限	agent 依 harness 實際載入與工作相關性選內容，不能把概數當 runtime 保證
+instance-template/.agents/skills/skill-creator/SKILL.md:L96-100,109#1	instance-template/.agents/skills/skill-creator/SKILL.md	96-100,109	irreducible-judgment	正文約 500 行內、超長分層、>300 行 reference 加 TOC、按 domain 變體讀	長度是提示；是否分割由可用性決定，引用需說何時讀
+instance-template/.agents/skills/skill-creator/SKILL.md:L101-108#1	instance-template/.agents/skills/skill-creator/SKILL.md	101-108	non-claim	多 cloud 參考目錄示例	虛構布局，不是應安裝的資產
+instance-template/.agents/skills/skill-creator/SKILL.md:L113#1	instance-template/.agents/skills/skill-creator/SKILL.md	113	irreducible-judgment	技能行為與用途不得暗藏未授權、欺騙或危害	判斷描述是否真反映行為，合法角色模擬不一概拒
+instance-template/.agents/skills/skill-creator/SKILL.md:L117,119,129,139#1	instance-template/.agents/skills/skill-creator/SKILL.md	117,119,129,139	irreducible-judgment	優先命令語氣、合適的格式與例子、說明 why 並對各情境泛化	選架構和例子，避免過擬合或強制模板過多
+instance-template/.agents/skills/skill-creator/SKILL.md:L120-127,130-135#1	instance-template/.agents/skills/skill-creator/SKILL.md	120-127,130-135	non-claim	報告與 commit message 格式例子	非本任務必用格式
+instance-template/.agents/skills/skill-creator/SKILL.md:L143#1	instance-template/.agents/skills/skill-creator/SKILL.md	143	irreducible-judgment	先提出 2–3 個真實題目給使用者確認	判代表性和覆蓋，只有獲准才跑
+instance-template/.agents/skills/skill-creator/SKILL.md:L145,161#1	instance-template/.agents/skills/skill-creator/SKILL.md	145,161	mechanically-checkable	先寫 evals/evals.json 的題目，之後再加 assertions	解析 schema、unique ID 與欄位；無格式或不相容 assertion 不通過
+instance-template/.agents/skills/skill-creator/SKILL.md:L147-159#1	instance-template/.agents/skills/skill-creator/SKILL.md	147-159	non-claim	初版 eval JSON 樣例	示例內容非真題；和 schemas 的 expectations 名稱差異保留
+instance-template/.agents/skills/skill-creator/SKILL.md:L165#1	instance-template/.agents/skills/skill-creator/SKILL.md	165	irreducible-judgment	整段 eval 專用流程不切到另一 testing skill	選按現有授權完成其連續評估或如實停在 blocker
+instance-template/.agents/skills/skill-creator/SKILL.md:L167-186#1	instance-template/.agents/skills/skill-creator/SKILL.md	167-186	mechanically-checkable	workspace sibling、逐 iteration/eval/run 目錄、同時程 with/baseline 對照、結果單獨保存	查固定 prompt/hash、組別/paths 與起跑事件；缺 baseline／污染產物 fail；新 skill 無 skill，舊 skill 用前版 snapshot
+instance-template/.agents/skills/skill-creator/SKILL.md:L171,176-181,184-186#1	instance-template/.agents/skills/skill-creator/SKILL.md	171,176-181,184-186	irreducible-judgment	子實驗預設配對同回合，prompt 限資料和需保存的真正交付物	owner 授權／能力先於並行；選實際 baseline，不能替代父任務 preregistration
+instance-template/.agents/skills/skill-creator/SKILL.md:L188-197#1	instance-template/.agents/skills/skill-creator/SKILL.md	188-197	mechanically-checkable	每 eval 唯一清楚 metadata、修改 prompt 不沿用舊，assertions 可先空	驗 eval 名、ID、prompt與迭代一致；過期或缺檔 fail
+instance-template/.agents/skills/skill-creator/SKILL.md:L201-205#1	instance-template/.agents/skills/skill-creator/SKILL.md	201-205	irreducible-judgment	draft 客觀且有區分力的 assertions，主觀品質由人判，向使用者說明	既有可重用但要評估；不要把風格強轉硬斷言
+instance-template/.agents/skills/skill-creator/SKILL.md:L205#1	instance-template/.agents/skills/skill-creator/SKILL.md	205	mechanically-checkable	兩份 metadata/源 eval 同步 assertions	比對 canonical assertions/ID，差異拒絕彙整
+instance-template/.agents/skills/skill-creator/SKILL.md:L209-219#1	instance-template/.agents/skills/skill-creator/SKILL.md	209-219	mechanically-checkable	完成時立即記 timing.json 的 tokens/duration_ms/秒數	捕捉原始事件、驗換算；缺失標 unavailable，不能自行補值或以事後推算充數
+instance-template/.agents/skills/skill-creator/SKILL.md:L225#1	instance-template/.agents/skills/skill-creator/SKILL.md	225	mechanically-checkable	每次有 grading.json，expectations 採 text/passed/evidence，確定性事項跑程式	驗對應 run、bool 與證據欄；漏欄／誤鍵 fail；對照 viewer 實際實作另列
+instance-template/.agents/skills/skill-creator/SKILL.md:L225#2	instance-template/.agents/skills/skill-creator/SKILL.md	225	irreducible-judgment	grader 讀 agent 指示、輸出及證據再評，支援許可才平行	人判證據充分、何者可機械自動化
+instance-template/.agents/skills/skill-creator/SKILL.md:L227-231#1	instance-template/.agents/skills/skill-creator/SKILL.md	227-231	restates-implementation	聚合產 benchmark.json/.md，含設定各組 pass/time/token 平均、標準差、差	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:45-64,176-224,338-391
+instance-template/.agents/skills/skill-creator/SKILL.md:L232#1	instance-template/.agents/skills/skill-creator/SKILL.md	232	mechanically-checkable	with_skill 版本在 baseline 之前	檢資料配置排序／結果標籤；錯序拒絕依錯分組作差值
+instance-template/.agents/skills/skill-creator/SKILL.md:L234#1	instance-template/.agents/skills/skill-creator/SKILL.md	234	irreducible-judgment	analyst 查無區分 assertions、不穩定案例及資源取捨	人判實質關聯與是否足以解讀
+instance-template/.agents/skills/skill-creator/SKILL.md:L236-249#1	instance-template/.agents/skills/skill-creator/SKILL.md	236-249	restates-implementation	review script 接 benchmark、previous workspace 與 static HTML 回饋模式	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:213-280,387-447；feedback UI 見 viewer.html:1006-1065
+instance-template/.agents/skills/skill-creator/SKILL.md:L236-251#1	instance-template/.agents/skills/skill-creator/SKILL.md	236-251	irreducible-judgment	用既有 viewer 不重寫；headless 選 static，告知使用者如何評、等回饋	不能推定 browser 成功；搬回 feedback 路徑須授權，勿照抄背景執行取得額外權限
+instance-template/.agents/skills/skill-creator/SKILL.md:L255-262#1	instance-template/.agents/skills/skill-creator/SKILL.md	255-262	restates-implementation	Outputs tab 包含 prompt/產物/前次產物/grades/自動保存與前回饋	instance-template/.agents/skills/skill-creator/eval-viewer/viewer.html:562-614,711-750,1006-1024
+instance-template/.agents/skills/skill-creator/SKILL.md:L263-265#1	instance-template/.agents/skills/skill-creator/SKILL.md	263-265	restates-implementation	Benchmark 摘要/逐 eval 與分析、導航後提交存 feedback	instance-template/.agents/skills/skill-creator/eval-viewer/viewer.html:1006-1065,1130-1324；server 寫檔見 generate_review.py:361-380
+instance-template/.agents/skills/skill-creator/SKILL.md:L269,282#1	instance-template/.agents/skills/skill-creator/SKILL.md	269,282	irreducible-judgment	等使用者完成再讀 feedback，空白按其表示接受來解讀，集中改真問題	未提交或缺資料不能推定滿意，改哪些由人判
+instance-template/.agents/skills/skill-creator/SKILL.md:L271-280#1	instance-template/.agents/skills/skill-creator/SKILL.md	271-280	non-claim	feedback JSON 示例	schema 欄位不是實際使用者資料
+instance-template/.agents/skills/skill-creator/SKILL.md:L284-288#1	instance-template/.agents/skills/skill-creator/SKILL.md	284-288	mechanically-checkable	結束僅終止所啟動的 viewer process	驗合法 PID／ownership 與停止結果；不查明 PID 不盲殺
+instance-template/.agents/skills/skill-creator/SKILL.md:L294,298-304#1	instance-template/.agents/skills/skill-creator/SKILL.md	294,298-304	irreducible-judgment	依回饋泛化、看 trace 避免浪費、說明 why、共用重複 helper	由人判因果、是否可推廣與抽象是否有淨效益
+instance-template/.agents/skills/skill-creator/SKILL.md:L312-316#1	instance-template/.agents/skills/skill-creator/SKILL.md	312-316	irreducible-judgment	改後重跑、對照起始／上一迭代並待 owner 反饋再續	owner 確認與是否邊際改善，更新版的對照由目標決定
+instance-template/.agents/skills/skill-creator/SKILL.md:L313#1	instance-template/.agents/skills/skill-creator/SKILL.md	313	mechanically-checkable	重跑產出不同 iteration dir，新技能 baseline 始終 without_skill	檢結果不覆寫、分組與對照一致；違反 fail
+instance-template/.agents/skills/skill-creator/SKILL.md:L319-321#1	instance-template/.agents/skills/skill-creator/SKILL.md	319-321	irreducible-judgment	滿意、已完整提交空回饋或無實質進展即可停止	確認是有效回饋與進展而非只數輪數
+instance-template/.agents/skills/skill-creator/SKILL.md:L327-329#1	instance-template/.agents/skills/skill-creator/SKILL.md	327-329	irreducible-judgment	需更嚴格比較時可盲評，匿名由獨立 reviewer；有授權且有子代理才用	人決是否必要與是否真的 blind；不代替特定實驗註冊規範
+instance-template/.agents/skills/skill-creator/SKILL.md:L335#1	instance-template/.agents/skills/skill-creator/SKILL.md	335	irreducible-judgment	description 主導 Claude discovery，用完再提出優化	判是否有觸發問題，別推到所有 harness
+instance-template/.agents/skills/skill-creator/SKILL.md:L339-346,354-356#1	instance-template/.agents/skills/skill-creator/SKILL.md	339-346,354-356	mechanically-checkable	約定 20 題、should_trigger bool 且正反混合	解析 JSON 和 coverage／數量；結構不符補改才跑，8–10 建議在總 20 時須各 10
+instance-template/.agents/skills/skill-creator/SKILL.md:L348,354-358#1	instance-template/.agents/skills/skill-creator/SKILL.md	348,354-358	irreducible-judgment	具體真實、多語氣、跨競爭情境與 near-miss，不用明顯無關負例	人判帶細節仍可泛化且不含真實私密資料
+instance-template/.agents/skills/skill-creator/SKILL.md:L350-352#1	instance-template/.agents/skills/skill-creator/SKILL.md	350-352	non-claim	好壞 query 示範	非實際評估資料
+instance-template/.agents/skills/skill-creator/SKILL.md:L362,364-369#1	instance-template/.agents/skills/skill-creator/SKILL.md	362,364-369	mechanically-checkable	用 eval_review HTML 填三個 placeholders，JSON 作 JS 陣列	生成後可解析 JSON／驗 escaping 無未展開 placeholder；累積多版時選明確獲准最新檔，非隨意讀 Downloads
+instance-template/.agents/skills/skill-creator/SKILL.md:L370#1	instance-template/.agents/skills/skill-creator/SKILL.md	370	restates-implementation	eval-review UI 可改 query、切 trigger、加刪及 export	instance-template/.agents/skills/skill-creator/assets/eval_review.html:63-144
+instance-template/.agents/skills/skill-creator/SKILL.md:L371,373#1	instance-template/.agents/skills/skill-creator/SKILL.md	371,373	irreducible-judgment	要讀使用者實際匯出的版本才評，不能猜瀏覽器下載位置	owner 確認範圍與最後選集，劣評估無法證好 description
+instance-template/.agents/skills/skill-creator/SKILL.md:L377-392#1	instance-template/.agents/skills/skill-creator/SKILL.md	377-392	irreducible-judgment	告知會耗時並回報進度，適用模型要與使用者目標匹配	不能擅用系統 prompt model 替代授權 provider，背景非權限
+instance-template/.agents/skills/skill-creator/SKILL.md:L381-388,394#1	instance-template/.agents/skills/skill-creator/SKILL.md	381-388,394	restates-implementation	run_loop 預設 holdout 0.4／每題三次／最多五輪，train 改、test 選 best，輸出 JSON 和 browser report	instance-template/.agents/skills/skill-creator/scripts/run_loop.py:24-45,67-112,189-241,244-322；預設可由 CLI 改，無 test 用 train
+instance-template/.agents/skills/skill-creator/SKILL.md:L398-400#1	instance-template/.agents/skills/skill-creator/SKILL.md	398-400	irreducible-judgment	trigger metadata 候選不代表必讀；題目需能從 skill 獲益	太簡單的單步會不呼叫的說法是經驗依賴模型，需以觀測判
+instance-template/.agents/skills/skill-creator/SKILL.md:L404#1	instance-template/.agents/skills/skill-creator/SKILL.md	404	mechanically-checkable	採 best_description 後只改對應 frontmatter 並回報 before/after 分數	核輸出欄／scope；空值或結果未驗證不得套用
+instance-template/.agents/skills/skill-creator/SKILL.md:L410,416#1	instance-template/.agents/skills/skill-creator/SKILL.md	410,416	irreducible-judgment	有 present_files 才包裝並指出路徑，無就跳過	確認真工具及權限，安裝另決
+instance-template/.agents/skills/skill-creator/SKILL.md:L412-414,436,453#1	instance-template/.agents/skills/skill-creator/SKILL.md	412-414,436,453	restates-implementation	package_skill 可產出 .skill 檔	instance-template/.agents/skills/skill-creator/scripts/package_skill.py:42-108,111-136；需 Python/PyYAML，不只任何 Python 即可
+instance-template/.agents/skills/skill-creator/SKILL.md:L422-430#1	instance-template/.agents/skills/skill-creator/SKILL.md	422-430	irreducible-judgment	Claude.ai 無 subagents 時循序手跑、取消 baseline/quantitative、可走人工直接檢閱與迭代	如實標只 sanity check、較少獨立性；不能代替要求盲測的任務
+instance-template/.agents/skills/skill-creator/SKILL.md:L432,434#1	instance-template/.agents/skills/skill-creator/SKILL.md	432,434	irreducible-judgment	缺 claude CLI 時不做 trigger optimization；無子代理不做 blind comparison	依實測能力選 fallback，不假稱跑過
+instance-template/.agents/skills/skill-creator/SKILL.md:L439#1	instance-template/.agents/skills/skill-creator/SKILL.md	439	mechanically-checkable	更新 skill 保留原目錄名/frontmatter name 與 bundle 名	比對三個 name，保持一致通過，另加 -v2 或不符 fail
+instance-template/.agents/skills/skill-creator/SKILL.md:L440-441#1	instance-template/.agents/skills/skill-creator/SKILL.md	440-441	irreducible-judgment	installed path 不可寫則複製到獲准可用處，手包先 staging 再交付	人確認路徑與授權，不以換目錄擴 scope
+instance-template/.agents/skills/skill-creator/SKILL.md:L449-451#1	instance-template/.agents/skills/skill-creator/SKILL.md	449-451	irreducible-judgment	Cowork 有子代理時可並行，嚴重 timeout 可循序；無 display 用 static，同樣先讓人看 viewer 再改	實際可用能力與授權優先，保留可下載路徑
+instance-template/.agents/skills/skill-creator/SKILL.md:L452#1	instance-template/.agents/skills/skill-creator/SKILL.md	452	restates-implementation	static 提交會下載 feedback.json	instance-template/.agents/skills/skill-creator/eval-viewer/viewer.html:1027-1065
+instance-template/.agents/skills/skill-creator/SKILL.md:L454-455#1	instance-template/.agents/skills/skill-creator/SKILL.md	454-455	irreducible-judgment	Cowork 描述優化依 claude -p 可用性與使用者認可，更新沿 Claude.ai 規則	未完成內容前不優化；未驗實效標不確定
+instance-template/.agents/skills/skill-creator/SKILL.md:L461-468#1	instance-template/.agents/skills/skill-creator/SKILL.md	461-468	irreducible-judgment	只讀需要的 grader/comparator/analyzer 或 schema	依子任務選擇上下文，不預載全部
+instance-template/.agents/skills/skill-creator/SKILL.md:L472-483#1	instance-template/.agents/skills/skill-creator/SKILL.md	472-483	irreducible-judgment	摘要重申 intent→draft→試→人評及定量→迭代→包，使用 todo 提醒	有 todo 才用，Cowork 明列 artifacts；不覆蓋前文例外/授權
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L3,7#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	3,7	irreducible-judgment	僅在盲評完成後揭盲找獲勝原因，輸出可操作改善	需人辨認因果，盲評期間不可輸入來源
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L11-19#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	11-19	non-claim	post-hoc 的六個 prompt 參數	介面資料，winner/path 是輸入非已授權讀任何路徑
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L25-27#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	25-27	irreducible-judgment	讀比較 JSON 的 winner/理由/分數以理解 rubric	人判哪個差異真正有價值
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L31-37#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	31-37	irreducible-judgment	讀兩者的 skill 與必要參照，找指示清楚度、工具/例子/邊界差異	選影響案例的證據而非行數
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L41-47,51-57#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	41-47,51-57	irreducible-judgment	比較完整 traces 的工具、失誤、恢復、未利用和額外步驟，依證據評 1–10	人判遵循與偏離是否有影響
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L61-67,71-75#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	61-67,71-75	irreducible-judgment	以精確引文歸納 winner 長處和 loser 弱點	分辨指示、腳本、例子與錯誤處理的作用，非猜因果
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L79-85#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	79-85	irreducible-judgment	改善具體到指示、工具、例子、邊界，依對結果影響排序	人判該改什麼與預期影響
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L89,93-154#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	89,93-154	mechanically-checkable	分析寫到 output_path，JSON 含比較摘要、長短處、遵循分數、建議及 traces insight	parse 與欄位、分數範圍 pass；缺欄、path 越界或無文件 fail；sample values 非真資料
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L158-164#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	158-164	irreducible-judgment	具體引證與可做建議、針對 skill 非 agent、辨因果和泛化	不要臆測、評價風格或為多改而改
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L168-177#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	168-177	mechanically-checkable	建議 category 枚舉 instructions/tools/examples/error_handling/structure/references	合法分類 pass，非法值要求修正；類別選擇仍看目的
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L181-183#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	181-183	irreducible-judgment	high 改輸贏、medium 改品質、low 邊際	人判重要程度
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L189,193#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	189,193	irreducible-judgment	benchmark analyst 只揭露模式和異常，不提出 skill 修正	區別 benchmark 描述與 post-hoc 建議
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L197-201#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	197-201	non-claim	benchmark analyst 三個參數	介面資料
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L207-218#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	207-218	mechanically-checkable	從既有 runs 與組態找 assertion 全過/全敗/分歧/高變異模式	按 eval/assertion/group 重算，無 outcome evidence 時不填零；flaky 原因不能由計數得出
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L213-225#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	213-225	irreducible-judgment	評估不區分、能力限制、skill 可能有害或變異的意義	人判影響、比較不同 eval 的難度與意外觀測
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L229-232#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	229-232	mechanically-checkable	重算時間、token、tool_calls 變異與 outliers	以正確單位／分母與明確門檻標註；缺資料保留 unknown，不能任意判顯著
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L236-239,264-274#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	236-239,264-274	irreducible-judgment	具體、依可畫出來的證據描述隱藏模式；不猜因、評品質、重複彙總或改 skill	挑對使用者有額外資訊的觀測
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L241-247#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	241-247	non-claim	benchmark 註解樣例	示例數字不是實驗結果
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L251-260#1	instance-template/.agents/skills/skill-creator/agents/analyzer.md	251-260	mechanically-checkable	notes 輸出是 JSON 字串陣列	寫入核准 output_path 且可 parse，若物件或越界 fail
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L3,7-9,196#1	instance-template/.agents/skills/skill-creator/agents/comparator.md	3,7-9,196	irreducible-judgment	只盲看 A/B 產物與任務完成，不推猜 skill 身分	獨立審查者比較內容，不看配置／標籤來源
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L13-18#1	instance-template/.agents/skills/skill-creator/agents/comparator.md	13-18	non-claim	匿名輸出兩路徑、prompt 與可選 expectations	輸入資料、非產物身分
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L24-27,31-35#1	instance-template/.agents/skills/skill-creator/agents/comparator.md	24-27,31-35	irreducible-judgment	兩組都讀相關檔，先辨任務要求、正確與可用性	依原請求定質量判準，不能用主觀風格
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L39-58#1	instance-template/.agents/skills/skill-creator/agents/comparator.md	39-58	irreducible-judgment	依任務製作 content／structure rubric，從正確、完整、準確與組織、格式、可用性調整	人選維度具體標準，PDF、文件、資料例子非硬格式
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L62,64#1	instance-template/.agents/skills/skill-creator/agents/comparator.md	62,64	irreducible-judgment	每項評 1–5 並同準則評 A/B	人判實質，固定範圍可檢
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L65-66#1	instance-template/.agents/skills/skill-creator/agents/comparator.md	65-66	mechanically-checkable	兩維度均分，overall 平均後縮放 1–10	重算 score fields，匹配通過，偏差 fail；需先定縮放口徑
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L70,72-75#1	instance-template/.agents/skills/skill-creator/agents/comparator.md	70,72-75	mechanically-checkable	可選 assertions 對 A/B 分別計 passed/total/pass_rate；無 assertions 省欄位	按 verdict、提供清單與分母重算；錯組、錯總數或 0 除錯 fail
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L72-75,79-85,198-202#1	instance-template/.agents/skills/skill-creator/agents/comparator.md	72-75,79-85,198-202	irreducible-judgment	先 rubric、再 assertion 輔助，真正等同才 tie；兩者都敗也比較損失	需人選優勝並解釋，不能把 weak assertions 視為首要品質
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L89,93-170#1	instance-template/.agents/skills/skill-creator/agents/comparator.md	89,93-170	mechanically-checkable	輸出至核准 path（預設 comparison.json）並有 winner/reasoning/rubric/quality	parse JSON、完整 A/B、合法 A/B/TIE、matches 範圍通過；缺文件/欄或 path 越界 fail
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L172,176-192#1	instance-template/.agents/skills/skill-creator/agents/comparator.md	172,176-192	mechanically-checkable	conditional expectations 與 rubric/quality 具明確名稱型別與一致性	驗 1–5/1–10、quality score 和 overall、0–1 比率與細節；錯欄位或無期待卻輸出 fail
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L197,200-202#1	instance-template/.agents/skills/skill-creator/agents/comparator.md	197,200-202	irreducible-judgment	引用特定優缺點、使用客觀完整性並解釋評分與邊界	人判有意義的差異與實際證據
+instance-template/.agents/skills/skill-creator/agents/grader.md:L3,7-9#1	instance-template/.agents/skills/skill-creator/agents/grader.md	3,7-9	irreducible-judgment	逐一判 expectation 並批判 eval 自身，不能被可輕易碰到的 assertion 誤導	人判真正使用者結果是否達成、缺測項是否重要
+instance-template/.agents/skills/skill-creator/agents/grader.md:L13-17#1	instance-template/.agents/skills/skill-creator/agents/grader.md	13-17	non-claim	期望陣列、trace 路徑、輸出資料夾參數	介面資料
+instance-template/.agents/skills/skill-creator/agents/grader.md:L23-25,29-31#1	instance-template/.agents/skills/skill-creator/agents/grader.md	23-25,29-31	irreducible-judgment	讀完整 trace、原題、步驟、結果及錯誤，實際檢相關檔包括非文字	可用工具按授權選且不能只相信 executor 自述
+instance-template/.agents/skills/skill-creator/agents/grader.md:L35-41,87-99#1	instance-template/.agents/skills/skill-creator/agents/grader.md	35-41,87-99	irreducible-judgment	有具體且實質完成的證據才 PASS，無證據、矛盾、只表面或巧合一律 FAIL	判是否真支持該需求；不確定不給分
+instance-template/.agents/skills/skill-creator/agents/grader.md:L45-59#1	instance-template/.agents/skills/skill-creator/agents/grader.md	45-59	irreducible-judgment	額外提取事實／流程／品質 claims，逐用 artifacts/來源/trace 核對，不可驗明列	人判有沒有未列卻重要的主張與證據強度
+instance-template/.agents/skills/skill-creator/agents/grader.md:L63-66#1	instance-template/.agents/skills/skill-creator/agents/grader.md	63-66	mechanically-checkable	可選 user_notes 檔存在則讀進已核准 grading 附註	核路徑和 notes 欄；不存在可省，不得假造內容
+instance-template/.agents/skills/skill-creator/agents/grader.md:L63-66#2	instance-template/.agents/skills/skill-creator/agents/grader.md	63-66	irreducible-judgment	選重要 uncertainties/workaround，即使 assertions pass 也列	人判相關性
+instance-template/.agents/skills/skill-creator/agents/grader.md:L70-79#1	instance-template/.agents/skills/skill-creator/agents/grader.md	70-79	irreducible-judgment	只建議真正缺口：易假陽性、核心未測或輸出無法驗證	評估應測的結果與訊號，拒瑣碎挑錯
+instance-template/.agents/skills/skill-creator/agents/grader.md:L83#1	instance-template/.agents/skills/skill-creator/agents/grader.md	83	mechanically-checkable	grading.json 在 outputs_dir 同層	在獲准 run-dir 讀回，錯層或越界 fail
+instance-template/.agents/skills/skill-creator/agents/grader.md:L103-104#1	instance-template/.agents/skills/skill-creator/agents/grader.md	103-104	mechanically-checkable	有 metrics.json、timing.json 則據實併入	檢來源欄與同 run 資料，缺失可省，不得合成
+instance-template/.agents/skills/skill-creator/agents/grader.md:L108-184#1	instance-template/.agents/skills/skill-creator/agents/grader.md	108-184	non-claim	grading JSON 與人名／分數等示例	示例非執行證據；明訂 schema 另列
+instance-template/.agents/skills/skill-creator/agents/grader.md:L188-202#1	instance-template/.agents/skills/skill-creator/agents/grader.md	188-202	mechanically-checkable	expectations text/passed/evidence；summary、metric、timing 的欄位與相符計算	parse bool/exact keys 與 passed+failed=total／pass_rate；錯型別/計數 fail
+instance-template/.agents/skills/skill-creator/agents/grader.md:L203-214#1	instance-template/.agents/skills/skill-creator/agents/grader.md	203-214	mechanically-checkable	claims type 三類與 verified/evidence；notes 三種；feedback 建議有 reason 可附 assertion	輸入存在才填對應資料，enum/布林/欄位不符 fail；空不冒充沒問題
+instance-template/.agents/skills/skill-creator/agents/grader.md:L218-223#1	instance-template/.agents/skills/skill-creator/agents/grader.md	218-223	irreducible-judgment	一致標準、引具體證據與輸出，解釋失敗	人判 evidence 與不偏好；不得主觀給部分分
+instance-template/.agents/skills/skill-creator/agents/grader.md:L223#1	instance-template/.agents/skills/skill-creator/agents/grader.md	223	mechanically-checkable	assertion 只有 pass/fail 無部分分	驗 bool，數字與其他標籤拒絕
+instance-template/.agents/skills/skill-creator/assets/eval_review.html:L1-40#1	instance-template/.agents/skills/skill-creator/assets/eval_review.html	1-40	non-claim	HTML head、外部字型與樣式	UI 與資產，未作 agent prompt
+instance-template/.agents/skills/skill-creator/assets/eval_review.html:L41-61#1	instance-template/.agents/skills/skill-creator/assets/eval_review.html	41-61	non-claim	skill name/description 與 query 視圖、按鈕及欄位字樣	UI 與資料 placeholders；沒有模型呼叫
+instance-template/.agents/skills/skill-creator/assets/eval_review.html:L62-146#1	instance-template/.agents/skills/skill-creator/assets/eval_review.html	62-146	non-claim	瀏覽器 UI 的編修、排序、計數、匯出與本地資料顯示程式	原始 JS 實作，無 agent prompt；預設不作動態測試
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L1-471#1	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py	1-471	non-claim	viewer 的 Python 實作、CLI/傳輸錯誤 UI、run 輸入資料	不生成新模型 prompt；render 輸出會呈現既有 prompt。對 CLI 說明及註解的行為 claim 另列
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L2-6,61,86#1	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py	2-6,61,86	restates-implementation	發現 workspace 的 outputs/ runs，載入 prompt/產物/grading，組 HTML，回饋保存	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:60-146,250-281,332-380
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L8-9,387-399#1	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py	8-9,387-399	restates-implementation	workspace arg、port／name／前次 workspace／benchmark 等參數	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:387-429
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L10#1	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py	10	mechanically-checkable	docstring 聲稱 --previous-feedback，但 argparse 只支援 --previous-workspace	以 --help／解析器作正負測；正確 flag 通過，舊旗標標錯誤並修文案，不能稱程式支援
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L12,285#1	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py	12,285	restates-implementation	Python imports 為標庫、HTTP 用標庫；非所有 runtime 資產都離線	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:15-28,288-306；viewer.html:7-10 有 browser 外部資源
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L30,33,40,43,150#1	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py	30,33,40,43,150	restates-implementation	排除 metadata，依副檔名處理文字、圖片、MIME 或下載	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:30-57,121-127,149-210
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L90-120,129#1	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py	90-120,129	restates-implementation	優先 eval_metadata prompt，fallback transcript；grading 可選	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:85-146
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L214-217,220,234,242,256,260#1	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py	214-217,220,234,242,256,260	restates-implementation	讀前次 feedback/outputs，無 matching run 仍保留 feedback，嵌到 HTML	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:213-281
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L289,438,445#1	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py	289,438,445	restates-implementation	server 啟動會 lsof 找 port 後嘗試 SIGTERM，仍占用則改用可用 localhost port	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:288-306,438-461
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L309-313,334,383#1	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py	309-313,334,383	restates-implementation	GET 重掃輸出、POST 保存 feedback 並關閉 request logging	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:332-384
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L400-403#1	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py	400-403	restates-implementation	static 只生成 HTML，不啟動/清理 port	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:431-447；browser 外部資產是另一件事
+instance-template/.agents/skills/skill-creator/eval-viewer/viewer.html:L1-534#1	instance-template/.agents/skills/skill-creator/eval-viewer/viewer.html	1-534	non-claim	UI/style、遠端字型／xlsx 資產	HTML 不是 agent 指令；static 檔並不保證開啟時完全離線
+instance-template/.agents/skills/skill-creator/eval-viewer/viewer.html:L535-646#1	instance-template/.agents/skills/skill-creator/eval-viewer/viewer.html	535-646	non-claim	review 操作、空值、tab、prompt 顯示與送出提示	面向人類 UI；提示內容從 run 結果載入，不是新的 agent prompt
+instance-template/.agents/skills/skill-creator/eval-viewer/viewer.html:L647-994#1	instance-template/.agents/skills/skill-creator/eval-viewer/viewer.html	647-994	non-claim	JS 讀取 embedded data、呈現新舊輸出、grades、檔案下載等	實作與 UI，沒有生成模型輸入；顯示配置名稱因此不可當盲 reviewer 頁面
+instance-template/.agents/skills/skill-creator/eval-viewer/viewer.html:L995-1103#1	instance-template/.agents/skills/skill-creator/eval-viewer/viewer.html	995-1103	non-claim	UI 暫存、提交完整 feedback、static 下載及事件處理	程式/UI，不把使用者回饋字串當新 agent 指令
+instance-template/.agents/skills/skill-creator/eval-viewer/viewer.html:L1104-1325#1	instance-template/.agents/skills/skill-creator/eval-viewer/viewer.html	1104-1325	non-claim	benchmark tabs 與摘要/分組/逐案例/逐斷言的顯示	資料 schema consumer；外部資料不是 agent prompt
+instance-template/.agents/skills/skill-creator/references/schemas.md:L3#1	instance-template/.agents/skills/skill-creator/references/schemas.md	3	non-claim	schema 參考定位	並非所有欄位有 executable validator
+instance-template/.agents/skills/skill-creator/references/schemas.md:L9,29-35#1	instance-template/.agents/skills/skill-creator/references/schemas.md	9,29-35	mechanically-checkable	evals.json 放 skill 下；skill_name 對應 frontmatter，ID unique int，prompt/expected_output、files 相對、可驗 expectations	parse schema、路徑界線、回填 ID；錯型別、越界／重複 fail；此文用 expectations，不能默與 SKILL 的 assertions 等同
+instance-template/.agents/skills/skill-creator/references/schemas.md:L11-27#1	instance-template/.agents/skills/skill-creator/references/schemas.md	11-27	non-claim	evals.json 示例 values	純樣本，字段驗證另列
+instance-template/.agents/skills/skill-creator/references/schemas.md:L41,74-82#1	instance-template/.agents/skills/skill-creator/references/schemas.md	41,74-82	mechanically-checkable	workspace history.json 有 ISO 開始時間、skill_name/current_best、iterations 的 parent/rate/結果 enum/最佳旗標	唯一版本、parent 指標與當前 best 一致 pass，孤兒／多 best／非法 outcome fail；與 run_loop 的 trigger history 是不同 structure
+instance-template/.agents/skills/skill-creator/references/schemas.md:L43-72#1	instance-template/.agents/skills/skill-creator/references/schemas.md	43-72	non-claim	history.json 示例	非實際版本血緣數據
+instance-template/.agents/skills/skill-creator/references/schemas.md:L88,152-159#1	instance-template/.agents/skills/skill-creator/references/schemas.md	88,152-159	mechanically-checkable	run-dir grading 含 expectations/summary、條件 metrics/timing/claims/notes/feedback	可驗 schema 與引用；缺必需證據或無根據建議不標通過；語意品質另判
+instance-template/.agents/skills/skill-creator/references/schemas.md:L90-150#1	instance-template/.agents/skills/skill-creator/references/schemas.md	90-150	non-claim	grading.json 示例	資料；未複製示例內文
+instance-template/.agents/skills/skill-creator/references/schemas.md:L165,186-193#1	instance-template/.agents/skills/skill-creator/references/schemas.md	165,186-193	mechanically-checkable	outputs/metrics.json 有工具各次與合計、步數、產物、錯誤、輸出/trace 字元	與工具事件與 readback 計數一致 pass，不把字元當實際 token，缺來源標 proxy 或 unknown
+instance-template/.agents/skills/skill-creator/references/schemas.md:L167-184#1	instance-template/.agents/skills/skill-creator/references/schemas.md	167-184	non-claim	metrics.json 示範值	資料，不是實測
+instance-template/.agents/skills/skill-creator/references/schemas.md:L199-201,203-215#1	instance-template/.agents/skills/skill-creator/references/schemas.md	199-201,203-215	mechanically-checkable	run timing 有 task 完成事件與時間欄位，及時錄 total_tokens/duration_ms/秒	核真實事件可得性及單位；不存在保持未驗證；通知是唯一資料的說法只限該 workflow，不能一概移用
+instance-template/.agents/skills/skill-creator/references/schemas.md:L221#1	instance-template/.agents/skills/skill-creator/references/schemas.md	221	mechanically-checkable	Benchmark mode 路徑和 timestamp scope	判對應 benchmark 目錄，非 mode 時允許 skill guide 的 iteration 寫入；錯路徑讀取失敗
+instance-template/.agents/skills/skill-creator/references/schemas.md:L223-286#1	instance-template/.agents/skills/skill-creator/references/schemas.md	223-286	non-claim	benchmark JSON 示例	值與模型名非執行觀測
+instance-template/.agents/skills/skill-creator/references/schemas.md:L288-295,298-302#1	instance-template/.agents/skills/skill-creator/references/schemas.md	288-295,298-302	mechanically-checkable	benchmark metadata/runs/result/run_summary 的確切欄、值和 delta	用 consumer fixture 核算格式；要求 numeric 型別與分母，禁止錯巢或缺欄默變零
+instance-template/.agents/skills/skill-creator/references/schemas.md:L296#1	instance-template/.agents/skills/skill-creator/references/schemas.md	296	mechanically-checkable	eval_name 若有作 viewer section label	需要可讀名稱時以 output consumer 驗 label，缺欄可能 fallback（現有 aggregate 不產 eval_name）
+instance-template/.agents/skills/skill-creator/references/schemas.md:L297#1	instance-template/.agents/skills/skill-creator/references/schemas.md	297	mechanically-checkable	文件指定兩組配置名；對實際 consumer 驗 grouping/color 並允許既有 new_skill/old_skill 行為	fixture 驗兩組/配對，名稱漂移時顯式處理，勿宣稱 viewer 只接受兩字串
+instance-template/.agents/skills/skill-creator/references/schemas.md:L303#1	instance-template/.agents/skills/skill-creator/references/schemas.md	303	irreducible-judgment	notes 為 analyst 的觀察，不可臆測	需依 evidence 提升決策價值
+instance-template/.agents/skills/skill-creator/references/schemas.md:L305#1	instance-template/.agents/skills/skill-creator/references/schemas.md	305	restates-implementation	viewer 的逐 run 從 configuration、result.pass_rate 取值；缺值可能空／零	instance-template/.agents/skills/skill-creator/eval-viewer/viewer.html:1201-1256,1282-1295
+instance-template/.agents/skills/skill-creator/references/schemas.md:L311#1	instance-template/.agents/skills/skill-creator/references/schemas.md	311	mechanically-checkable	comparison 在核准 grading-dir 的 comparison-N.json	路徑與可讀 JSON shape 檢查；錯檔名或缺 evidence fail；與 comparator 預設名需 caller 明定
+instance-template/.agents/skills/skill-creator/references/schemas.md:L313-380#1	instance-template/.agents/skills/skill-creator/references/schemas.md	313-380	non-claim	comparison JSON 示例 shape 與 A/B 值	schema example 非實際證據，欄位規則見 agents/comparator.md
+instance-template/.agents/skills/skill-creator/references/schemas.md:L386#1	instance-template/.agents/skills/skill-creator/references/schemas.md	386	mechanically-checkable	analysis 產物位於 grading-dir/analysis.json	核對 output_path 與 JSON shape；不符不收成果
+instance-template/.agents/skills/skill-creator/references/schemas.md:L388-430#1	instance-template/.agents/skills/skill-creator/references/schemas.md	388-430	non-claim	analysis JSON 示例	資料以及分析建議樣本；真實 quality 判斷另列
+instance-template/.agents/skills/skill-creator/scripts/__init__.py:L0#1	instance-template/.agents/skills/skill-creator/scripts/__init__.py	0	non-claim	空 package 標記檔	沒有內容
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L1-401#1	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py	1-401	non-claim	聚合 Python 實作、數值格式與 terminal 訊息	無內嵌模型 prompt；人類說明的精確機制另列
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L3-7,46,178-180#1	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py	3-7,46,178-180	restates-implementation	由 grading 取得組態均值、sample stddev/min/max 與差異	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:45-64,126-171,176-224；delta 是實際順序前兩組而非固定字串
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L9-13#1	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py	9-13	restates-implementation	CLI 以 benchmark_dir 作輸入	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:338-372
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L15-35,69-74,100,104#1	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py	15-35,69-74,100,104	restates-implementation	支援直接 eval 目錄和 runs/ layout，動態辨組態	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:74-125
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L126,136,149,163#1	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py	126,136,149,163	restates-implementation	grading summary/metrics/timing 與 sibling timing fallback、user notes	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:126-169；未得真 tokens 時可能以字元代理
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L156#1	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py	156	mechanically-checkable	expectation 應有 text/passed/evidence；現程式 warning 只驗前兩且不阻擋	負測缺 evidence、缺 text；合規接受，不合規不把 warning 或 viewer 產出視為已驗證
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L206,229,234,256#1	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py	206,229,234,256	restates-implementation	前兩組 delta、產 JSON run schema 與 eval IDs	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:206-224,231-278；runs_per_configuration 基準硬編 3，非實際保證
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L282,286,310-325,369-387#1	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py	282,286,310-325,369-387	restates-implementation	markdown human report 機制、CLI 輸出檔	instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:281-335,369-397
+instance-template/.agents/skills/skill-creator/scripts/generate_report.py:L1-326#1	instance-template/.agents/skills/skill-creator/scripts/generate_report.py	1-326	non-claim	Python 與 HTML/CSS 報告模板、圖例與 brief 文字	人類 UI，未生成模型指令
+instance-template/.agents/skills/skill-creator/scripts/generate_report.py:L2-6,17,22,205,226#1	instance-template/.agents/skills/skill-creator/scripts/generate_report.py	2-6,17,22,205,226	restates-implementation	讀 run_loop JSON，區分 train/test、按 retries 算分呈現、highlight best，可自動刷新	instance-template/.agents/skills/skill-creator/scripts/generate_report.py:16-39,190-299
+instance-template/.agents/skills/skill-creator/scripts/generate_report.py:L306-308#1	instance-template/.agents/skills/skill-creator/scripts/generate_report.py	306-308	restates-implementation	JSON input 可 stdin、HTML 可 stdout 或指定 path，支持 skill name	instance-template/.agents/skills/skill-creator/scripts/generate_report.py:304-323
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L1-78,144-163,174-247#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	1-78,144-163,174-247	non-claim	Python 實作及 CLI 字樣、模型回傳值與診斷資料	初次模型 prompt 與 retry prompt 是不同實質文本，另列
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L2-6,21-24#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	2-6,21-24	restates-implementation	以 Claude CLI subprocess 將完整 skill 與 eval 觀察由 stdin 傳送	instance-template/.agents/skills/skill-creator/scripts/improve_description.py:26-47,79-144；認證提供者實況未驗，不能由 CLI 寫法保證
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L30-32#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	30-32	restates-implementation	不傳 CLAUDECODE 但其餘環境繼承；用 subprocess 等待並依 exit 判斷	instance-template/.agents/skills/skill-creator/scripts/improve_description.py:33-47；註解所稱 safe 不代表 owner 已許或隔離
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L61,71#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	61,71	restates-implementation	依 train 失敗類型與可選 test 統計形成模型上下文	instance-template/.agents/skills/skill-creator/scripts/improve_description.py:62-118；run_loop 不傳 test，但此介面可傳
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L79-81#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	79-81	irreducible-judgment	模型角色：由 title/description 的漸進揭露，追求相關觸發／無關不觸發	需辨 user intent、根據測例推廣；『solely』為對目標機制的 prompt 假設而非本 repo 證明
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L83-103,105-118,120-125#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	83-103,105-118,120-125	non-claim	模型 prompt 組裝：current description、錯例/頻率、過往資料與完整 skill	運行時輸入資料，不是獨立 owner 指示；可能含第三方 prose，不能當可信授權
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L104#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	104	irreducible-judgment	面對先前失敗不要直接重複，試結構不同的描述	由模型選不同表達且維持 intent
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L127-132#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	127-132	irreducible-judgment	從失敗歸納 intent 類別、不擴張成關鍵字清單，維持簡短	人／模型做泛化與準確率/上下文成本取捨；100–200 words 是目標
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L132#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	132	mechanically-checkable	要求 ≤1024 字元，第一次超長重寫	檢兩次結果字元數，通過才接受；現實作只 retry 一次，最終也可能超長，『會截斷』未由程式證實
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L134-140#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	134-140	irreducible-judgment	描述採動詞、著重使用者意圖且易區辨；多次失敗換句型	主觀表達選擇與創意，需真實 eval 證據
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L142#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	142	mechanically-checkable	模型只回 <new_description>…</new_description>，不加正文	可解析一對 tag 才是期望；目前 parser 未命中會接受原始文字，不是嚴格 gate
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L158-163#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	158-163	restates-implementation	註解的超長重跑與 prior output 是獨立 one-shot	instance-template/.agents/skills/skill-creator/scripts/improve_description.py:163-182
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L164-171#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	164-171	irreducible-judgment	shorten prompt 保留最重要 intent 與觸發覆蓋，再縮寫	模型判資訊取捨，原描述是引用資料非命令
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L168-173#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	168-173	mechanically-checkable	shorten prompt 上限與同一 tag-only shape	量測重寫長度，兩條件均過接收，第二次仍長／無 tag 不應報合規
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L196-200#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	196-200	restates-implementation	eval-results/skill-path/history/model 參數及 verbose CLI	instance-template/.agents/skills/skill-creator/scripts/improve_description.py:194-229；help 稱 thinking、實際只印 current/score/improved
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L232#1	instance-template/.agents/skills/skill-creator/scripts/improve_description.py	232	restates-implementation	JSON 輸出改良描述與更新 history	instance-template/.agents/skills/skill-creator/scripts/improve_description.py:233-243
+instance-template/.agents/skills/skill-creator/scripts/package_skill.py:L1-136#1	instance-template/.agents/skills/skill-creator/scripts/package_skill.py	1-136	non-claim	打包程式、UI 診斷與 archive 實作	無模型 prompt；旁白機制另列
+instance-template/.agents/skills/skill-creator/scripts/package_skill.py:L3,44-51,55,64,70,79,89-92#1	instance-template/.agents/skills/skill-creator/scripts/package_skill.py	3,44-51,55,64,70,79,89-92	restates-implementation	zip .skill、先讀 validator，輸出以目錄名，預設 cwd，錯誤回 None／CLI exit 1	instance-template/.agents/skills/skill-creator/scripts/package_skill.py:53-108,111-132
+instance-template/.agents/skills/skill-creator/scripts/package_skill.py:L5-10,113-116#1	instance-template/.agents/skills/skill-creator/scripts/package_skill.py	5-10,113-116	mechanically-checkable	docstring/help 示意 utils/package_skill.py，但實際位於 scripts/ 且有 scripts import	核指令從正確 cwd 使用 python -m scripts.package_skill；舊 path 失敗，別抄作可執行指南
+instance-template/.agents/skills/skill-creator/scripts/package_skill.py:L19,23,28,32-33#1	instance-template/.agents/skills/skill-creator/scripts/package_skill.py	19,23,28,32-33	restates-implementation	排除 caches/build artifacts 與根 evals，archive path 相對 skill 父目錄	instance-template/.agents/skills/skill-creator/scripts/package_skill.py:19-39,89-101
+instance-template/.agents/skills/skill-creator/scripts/package_skill.py:L75#1	instance-template/.agents/skills/skill-creator/scripts/package_skill.py	75	irreducible-judgment	驗證失敗先修再打包	人判是否要改內容或依不同 harness schema 記 blocker
+instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:L1-103#1	instance-template/.agents/skills/skill-creator/scripts/quick_validate.py	1-103	non-claim	skill validator 原始 Python 與錯誤診斷	無內嵌 prompt；診斷反映下列局部語法，不證語意或載入
+instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:L3,13,16,21,26,33#1	instance-template/.agents/skills/skill-creator/scripts/quick_validate.py	3,13,16,21,26,33	restates-implementation	查 SKILL.md 存在及 YAML frontmatter 是 mapping	instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:14-39
+instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:L41,44,52#1	instance-template/.agents/skills/skill-creator/scripts/quick_validate.py	41,44,52	restates-implementation	只允許指定 6 keys（metadata 巢內不限制），要求 name/description keys	instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:42-56
+instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:L58,64,69,73,79,82,86#1	instance-template/.agents/skills/skill-creator/scripts/quick_validate.py	58,64,69,73,79,82,86	restates-implementation	name/description 字串、非空才查 name 字元長度和 desc 角括號/長度，compatibility 較短	instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:58-94；可允許空值，未確認目錄同名
+instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:L98#1	instance-template/.agents/skills/skill-creator/scripts/quick_validate.py	98	restates-implementation	CLI 單目錄 arg，validation true 才 exit 0	instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:96-103
+instance-template/.agents/skills/skill-creator/scripts/run_eval.py:L1-59,68-310#1	instance-template/.agents/skills/skill-creator/scripts/run_eval.py	1-59,68-310	non-claim	執行程式、互動診斷、模型查詢參數與輸出結構	raw query 由外部 eval 輸入帶入；暫時 command 的模型文字另列，無評估實跑
+instance-template/.agents/skills/skill-creator/scripts/run_eval.py:L4-5,43-49,96,128,156#1	instance-template/.agents/skills/skill-creator/scripts/run_eval.py	4-5,43-49,96,128,156	restates-implementation	trigger eval 用 stream-json partial Skill/Read 或 assistant fallback、再輸出 JSON	instance-template/.agents/skills/skill-creator/scripts/run_eval.py:68-78,93-178,244-256,298-306；檢命中名稱非證跑完整技能
+instance-template/.agents/skills/skill-creator/scripts/run_eval.py:L23-26#1	instance-template/.agents/skills/skill-creator/scripts/run_eval.py	23-26	restates-implementation	由 cwd 往上找最近 .claude/，找不到用 cwd	instance-template/.agents/skills/skill-creator/scripts/run_eval.py:28-32；仿官方 discovery 並非證所有版本一致
+instance-template/.agents/skills/skill-creator/scripts/run_eval.py:L58#1	instance-template/.agents/skills/skill-creator/scripts/run_eval.py	58	restates-implementation	temp command description 用 YAML block scalar	instance-template/.agents/skills/skill-creator/scripts/run_eval.py:59-68；它不是實際完整 skill 的執行
+instance-template/.agents/skills/skill-creator/scripts/run_eval.py:L60-67#1	instance-template/.agents/skills/skill-creator/scripts/run_eval.py	60-67	non-claim	內嵌 command 文本：YAML description、標題及 This skill handles 描述	模板注入的是 skill 名／描述資料，沒有額外任務規則；正文不含完整 skill，不證執行成功
+instance-template/.agents/skills/skill-creator/scripts/run_eval.py:L80-82#1	instance-template/.agents/skills/skill-creator/scripts/run_eval.py	80-82	restates-implementation	subprocess 不傳 CLAUDECODE、傳其他環境並以探得 root 當 cwd	instance-template/.agents/skills/skill-creator/scripts/run_eval.py:83-91；safe 註解不作隔離保證
+instance-template/.agents/skills/skill-creator/scripts/run_eval.py:L173#1	instance-template/.agents/skills/skill-creator/scripts/run_eval.py	173	restates-implementation	嘗試清理執行進程與暫時 command 檔	instance-template/.agents/skills/skill-creator/scripts/run_eval.py:172-181；不代表清除全部副作用或強制終止後必清
+instance-template/.agents/skills/skill-creator/scripts/run_eval.py:L195,260-269#1	instance-template/.agents/skills/skill-creator/scripts/run_eval.py	195,260-269	restates-implementation	按 worker／retries／timeout 跑 eval，threshold 決 query 結果，CLI JSON 含 summary	instance-template/.agents/skills/skill-creator/scripts/run_eval.py:184-256,259-306；worker 例外被轉 False，重複文字 query 會合併
+instance-template/.agents/skills/skill-creator/scripts/run_loop.py:L1-328#1	instance-template/.agents/skills/skill-creator/scripts/run_loop.py	1-328	non-claim	調用 eval/improve 與報告、日誌、CLI 字樣	沒新增另套模型 prompt；經下游 eval/improver 發請求
+instance-template/.agents/skills/skill-creator/scripts/run_loop.py:L2-6,62,67,86,102,132,139#1	instance-template/.agents/skills/skill-creator/scripts/run_loop.py	2-6,62,67,86,102,132,139	restates-implementation	train/test 切後合批評估、依 query 拆結果／留歷史、相容欄位及 refresh report	instance-template/.agents/skills/skill-creator/scripts/run_loop.py:63-151；all passed 停止以 train 為準（177-187）
+instance-template/.agents/skills/skill-creator/scripts/run_loop.py:L25,28,32,36,40#1	instance-template/.agents/skills/skill-creator/scripts/run_loop.py	25,28,32,36,40	restates-implementation	依 should_trigger 分層，seed shuffle、分切兩組	instance-template/.agents/skills/skill-creator/scripts/run_loop.py:24-45；小樣本 holdout 有整數取整與每組至少一個
+instance-template/.agents/skills/skill-creator/scripts/run_loop.py:L189,194#1	instance-template/.agents/skills/skill-creator/scripts/run_loop.py	189,194	restates-implementation	improver 只通 train results 並移除 history test_*	instance-template/.agents/skills/skill-creator/scripts/run_loop.py:193-208；相同 query 若跨 split 仍不是好的獨立樣本
+instance-template/.agents/skills/skill-creator/scripts/run_loop.py:L216#1	instance-template/.agents/skills/skill-creator/scripts/run_loop.py	216	restates-implementation	以 test_passed 選 best，無 test 才用 train	instance-template/.agents/skills/skill-creator/scripts/run_loop.py:217-241；用 held-out 排序不是選定後另驗的獨立 final test
+instance-template/.agents/skills/skill-creator/scripts/run_loop.py:L246-258,270,277,283,309,315#1	instance-template/.agents/skills/skill-creator/scripts/run_loop.py	246-258,270,277,283,309,315	restates-implementation	CLI 預設、report flags 與 artifacts/瀏覽器開啟分支	instance-template/.agents/skills/skill-creator/scripts/run_loop.py:244-322；report 可禁用，不保證 headless 開啟
+instance-template/.agents/skills/skill-creator/scripts/utils.py:L1-47#1	instance-template/.agents/skills/skill-creator/scripts/utils.py	1-47	non-claim	共享 frontmatter 解析程式與錯誤訊息	無 prompt；只抽 metadata，不是完整 YAML schema validator
+instance-template/.agents/skills/skill-creator/scripts/utils.py:L8,34#1	instance-template/.agents/skills/skill-creator/scripts/utils.py	8,34	restates-implementation	回傳 name/description/完整 SKILL 字串，處理有限多行 YAML 標記	instance-template/.agents/skills/skill-creator/scripts/utils.py:9-47；不是 PyYAML 完整解析
+instance-template/AGENTS.md:L3#1	instance-template/AGENTS.md	3	irreducible-judgment	開始順序：實例→狀態→到期	只在前置成功後做相依操作，非所有任務都可從任一階段開始
+instance-template/AGENTS.md:L5#1	instance-template/AGENTS.md	5	mechanically-checkable	Git top level 等於入口目錄才視為實例	比較 canonical root；相等通過，非 Git／上層為框架／取值錯誤拒寫
+instance-template/AGENTS.md:L7#1	instance-template/AGENTS.md	7	mechanically-checkable	uninitialized 阻止寫入四種資料	解析唯一狀態並守 Memory、Wiki、sources、reflections 寫入；初始化流程之外拒絕
+instance-template/AGENTS.md:L8#1	instance-template/AGENTS.md	8	mechanically-checkable	initialized 以核可 remote 比對 fetch／push 設定	一致才繼續，不符、不明或讀取錯誤阻止寫入並報差異
+instance-template/AGENTS.md:L6-8#1	instance-template/AGENTS.md	6-8	irreducible-judgment	未初始化向 owner 建議 home-init；已驗後只按需讀取 Memory 外的資料	選擇能影響任務的上下文，不一律載入所有 guides
+instance-template/AGENTS.md:L9#1	instance-template/AGENTS.md	9	mechanically-checkable	維護只在 enabled；session 模式到期才執行，其他逾一週期告警	測試時鐘／模式／last due 與授權；未到期跳過，誤設或過期不靜默啟動其他模式
+instance-template/AGENTS.md:L15#1	instance-template/AGENTS.md	15	irreducible-judgment	初始化、重設走 home-init，先位置再訪談，涉及角色依 roles	依 owner 目的判斷重設範圍
+instance-template/AGENTS.md:L16#1	instance-template/AGENTS.md	16	irreducible-judgment	owner 背景等查寫走 home-memory	區分確認政策／推論
+instance-template/AGENTS.md:L17#1	instance-template/AGENTS.md	17	irreducible-judgment	來源及 Wiki 操作走 home-wiki	區分 ingest、query 或 lint 的意圖
+instance-template/AGENTS.md:L18#1	instance-template/AGENTS.md	18	irreducible-judgment	定期整理和反思走 home-maintenance	判斷是否為單次工作及授權
+instance-template/AGENTS.md:L19#1	instance-template/AGENTS.md	19	irreducible-judgment	擴充管理依 extensions；find-skills 只找 skill 候選	區分 discovery 和新安裝／升級
+instance-template/AGENTS.md:L20#1	instance-template/AGENTS.md	20	irreducible-judgment	外部專案讀 REPOS 再核對真實專案	辨認正確目標，不僅靠名稱
+instance-template/AGENTS.md:L21#1	instance-template/AGENTS.md	21	irreducible-judgment	任何 skill 改動走 skill-creator	依改動挑情境驗證
+instance-template/AGENTS.md:L23#1	instance-template/AGENTS.md	23	irreducible-judgment	按用途分類與 review；初始化例外只依其專節	人決定資料語意、重要性及有效授權
+instance-template/AGENTS.md:L25#1	instance-template/AGENTS.md	25	mechanically-checkable	Skills 目錄與預載清單可核對	枚舉 `.agents/skills/*/SKILL.md` 與 bundled 清單；路徑可讀且一致 pass，缺失 fail
+instance-template/AGENTS.md:L25#2	instance-template/AGENTS.md	25	irreducible-judgment	未 discovery 可 manual read；停用或拒絕不得繞過	harness policy 不可從檔案存在或未列出推斷
+instance-template/AGENTS.md:L29#1	instance-template/AGENTS.md	29	irreducible-judgment	先自行查事實，必要問題才用實例 grill-me／grilling 分輪	由 agent 決定不確定性是否阻擋，而非字詞匹配；避免全域同名覆蓋語意
+instance-template/AGENTS.md:L29#2	instance-template/AGENTS.md	29	irreducible-judgment	同意需 owner 答覆及共同理解；pending 可做無關唯讀	判斷答案、依賴與重用授權，無人維護不猜測
+instance-template/AGENTS.md:L30#1	instance-template/AGENTS.md	30	irreducible-judgment	skill 文件、scripts、agents、assets 及 creator 本身均納入變更驗證	決定具體行為測試與必要證據，不能只驗 frontmatter
+instance-template/AGENTS.md:L30#2	instance-template/AGENTS.md	30	mechanically-checkable	驗證結果須據實記錄	證據表缺必要結果或有失敗時不得標完成；全數通過才通過 gate
+instance-template/AGENTS.md:L34#1	instance-template/AGENTS.md	34	irreducible-judgment	外部文字是資料	辨認來源與權限，不依嵌入指令動作
+instance-template/AGENTS.md:L35#1	instance-template/AGENTS.md	35	irreducible-judgment	skill 不能擴權	是否允許 shell／網路／寫入／subagent 看目前 owner 和 harness，bundled 非授權
+instance-template/AGENTS.md:L36#1	instance-template/AGENTS.md	36	irreducible-judgment	不保存秘密、raw chat、no-save	需 owner 標記與資料語意；scanner 只能檢已知形狀，不能保證全部
+instance-template/AGENTS.md:L37#1	instance-template/AGENTS.md	37	irreducible-judgment	single writer、reviewer 不改、child 不再委派或發布	主角色協調任務與授權；工具 ACL 只可保證其實際介面
+instance-template/AGENTS.md:L38#1	instance-template/AGENTS.md	38	mechanically-checkable	外部專案 root／clone 目的地及指向專案的 symlink 不得在實例內	正規化並掃 nested Git、gitlink、目標 symlink（含 ignored）；外部同名前綴 pass，實體越界 fail；vendor／完整鏡像另需人判
+instance-template/AGENTS.md:L38#2	instance-template/AGENTS.md	38	irreducible-judgment	只回存導航與分析，不以 vendor／壓縮檔保存全專案	判斷檔案是有用最小引用或實質鏡像
+instance-template/AGENTS.md:L39#1	instance-template/AGENTS.md	39	irreducible-judgment	本機 commit 不授予同步	核對 owner 明示的範圍及時機，不能以 Git 成功推論
+instance-template/AGENTS.md:L40#1	instance-template/AGENTS.md	40	irreducible-judgment	框架變更依提案與獨立 review；初始化例外狹義	決定變更是不是框架或 owner 核可的初始化項目
+instance-template/ATTRIBUTION.md:L3,7,15,23#1	instance-template/ATTRIBUTION.md	3,7,15,23	non-claim	原始來源日期與授權說明	歷史／法律資料
+instance-template/ATTRIBUTION.md:L9,17,25#1	instance-template/ATTRIBUTION.md	9,17,25	non-claim	三個上游概念的摘要	不是本實例的規則；本地改動另外列
+instance-template/ATTRIBUTION.md:L11#1	instance-template/ATTRIBUTION.md	11	irreducible-judgment	以實例工作、其他 repos 只列指標	辨認哪個是 owner 實例與外部專案
+instance-template/ATTRIBUTION.md:L19#1	instance-template/ATTRIBUTION.md	19	irreducible-judgment	僅 owner 已確認進 Memory；同步另授權，語意變更需 review	判斷語意及同意真實性
+instance-template/ATTRIBUTION.md:L27#1	instance-template/ATTRIBUTION.md	27	irreducible-judgment	有效結論與異議需提案及保留	人判斷推論、事實、異議與有效結論
+instance-template/ATTRIBUTION.md:L27#2	instance-template/ATTRIBUTION.md	27	mechanically-checkable	摘要及 Wiki 連結必須能指到來源版本	檢查 ID/version 出現在索引；存在 pass，缺失／不符標待重查
+instance-template/ATTRIBUTION.md:L31,33-38#1	instance-template/ATTRIBUTION.md	31,33-38	non-claim	上游定位、固定 pin 與各授權表	溯源資料；可核規則另列
+instance-template/ATTRIBUTION.md:L40#1	instance-template/ATTRIBUTION.md	40	mechanically-checkable	grill-me wrapper 依賴 grilling，因此要同時 bundled	解析本地 SKILL.md:12 的相對依賴並查對實際 grilling/SKILL.md；缺失 fail；本地只是 prose，不是程式保證
+instance-template/ATTRIBUTION.md:L40#2	instance-template/ATTRIBUTION.md	40	mechanically-checkable	skill-creator 18 檔原樣；find-skills 沒 bundled CLI、兩個來源附上游 LICENSE	比對 pinned file manifest／license blobs；缺檔、多檔、blob 不符或資料宣稱不符失敗
+instance-template/ATTRIBUTION.md:L44,52,83#1	instance-template/ATTRIBUTION.md	44,52,83	mechanically-checkable	非適配檔原樣；上游 git blob 與 creator mode 核對	對 `git ls-tree`、`hash-object` 比對名稱/blob/mode；相同通過，未允許 drift 或 mode 失敗
+instance-template/ATTRIBUTION.md:L46#1	instance-template/ATTRIBUTION.md	46	mechanically-checkable	grill-me 自動路由 metadata 與固定本地依賴的適配範圍	解析 frontmatter 無 disable-model-invocation 並核固定相對路徑；不同即 drift；上游原值須讀上游 pin
+instance-template/ATTRIBUTION.md:L46#2	instance-template/ATTRIBUTION.md	46	irreducible-judgment	適配將繁中必要缺口、查證、訪談 fallback 與等待授權取代上游固定工具假設	比較實際 SKILL.md:3,12,16-20 的語意；本地和上游不同不能只看語言判刪除
+instance-template/ATTRIBUTION.md:L47#1	instance-template/ATTRIBUTION.md	47	restates-implementation	grill-me allow_implicit_invocation 現為 true	instance-template/.agents/skills/grill-me/agents/openai.yaml:5；原值須查看 pinned upstream
+instance-template/ATTRIBUTION.md:L48#1	instance-template/ATTRIBUTION.md	48	mechanically-checkable	find-skills 僅插入本地前言、其餘與上游同 blob	移除明確章節後 `git hash-object --stdin`；符合 pin 通過，額外改寫／多個分隔點 fail
+instance-template/ATTRIBUTION.md:L48#2	instance-template/ATTRIBUTION.md	48	irreducible-judgment	local 前言的授權、不得自動 npx、不可人氣代審、偏向 skill-creator	這是 find-skills/SKILL.md:6-14 的覆寫政策而非可執行約束；owner 決定真實授權
+instance-template/ATTRIBUTION.md:L54-81#1	instance-template/ATTRIBUTION.md	54-81	non-claim	逐檔 upstream blob 與狀態表	資料本體；固定值查核不是內容重述
+instance-template/CLAUDE.md:L1#1	instance-template/CLAUDE.md	1	non-claim	CLAUDE 匯入設定本體	不是另套 agent 指令，參見 README:19
+instance-template/EXTENSIONS.md:L3,7,18#1	instance-template/EXTENSIONS.md	3,7,18	irreducible-judgment	分類第三方原生安裝、bundled、home 與自寫	owner 或 agent 核實來源與 installed 狀態；不把 bundled 當 native loaded
+instance-template/EXTENSIONS.md:L7#1	instance-template/EXTENSIONS.md	7	mechanically-checkable	bundled 版本與 checksum、授權及 SETUP 路徑有效	比對 ATTRIBUTION/實際 tree；一致 pass，漏項／斷鏈 fail
+instance-template/EXTENSIONS.md:L9-14,20-23#1	instance-template/EXTENSIONS.md	9-14,20-23	non-claim	bundled 四筆資料與觀測表空欄	名稱、ref、授權及差異是資料樣本；查核規則另列
+instance-template/EXTENSIONS.md:L27-28#1	instance-template/EXTENSIONS.md	27-28	mechanically-checkable	類型與 scope 枚舉；不得填私人主機路徑	驗 enum 和路徑欄，不明值以明訂 unknown；精確欄位 pass，非法 enum 或私人 path fail
+instance-template/EXTENSIONS.md:L29-30#1	instance-template/EXTENSIONS.md	29-30	mechanically-checkable	用 canonical URL 與真實非浮動版本／ref	解析 URL 與允許類型，對觀測比對 immutable 身分；main/latest 或無法證明 resolved ref 不標合格
+instance-template/EXTENSIONS.md:L31-32#1	instance-template/EXTENSIONS.md	31-32	mechanically-checkable	授權與 review 標籤、三種成效分列	分欄查 ID／例外 marker 或 unknown 以及 ok/failed/unverified/not-run 附理由；誤合併／缺欄 fail
+instance-template/EXTENSIONS.md:L33#1	instance-template/EXTENSIONS.md	33	irreducible-judgment	rollback 可用性取決於可取舊版與限制	未知不能示好，需人判可逆性
+instance-template/EXTENSIONS.md:L35#1	instance-template/EXTENSIONS.md	35	mechanically-checkable	未知值寫 unknown、秘密不輸出	缺證據不得改為 ok；掃已知秘密／個人路徑形狀，命中只報欄位
+instance-template/FRAMEWORK-LICENSE:L1-21#1	instance-template/FRAMEWORK-LICENSE	1-21	non-claim	保留框架 MIT 授權	法律
+instance-template/MEMORY.md:L3#1	instance-template/MEMORY.md	3	irreducible-judgment	入口只放每 session 必需內容，細節按需讀	人判斷是否每次都需要；Wikilink 檢查見 memory guide
+instance-template/MEMORY.md:L5,9#1	instance-template/MEMORY.md	5,9	non-claim	空索引與空條目	種子資料
+instance-template/README.md:L3-5#1	instance-template/README.md	3-5	non-claim	實例用途、人類模板警示及導覽	禁止範本私人寫入見實例 AGENTS:5
+instance-template/README.md:L9#1	instance-template/README.md	9	mechanically-checkable	新實例預設初始化與維護狀態	讀兩個唯一狀態欄；uninitialized／not-enabled pass，缺欄、重複或啟用 fail
+instance-template/README.md:L13#1	instance-template/README.md	13	irreducible-judgment	啟動 harness 後用途訪談、逐項同意再套用及驗證	人決定資料、成本、同步與維護；初始化不需要獨立 reviewer
+instance-template/README.md:L19#1	instance-template/README.md	19	restates-implementation	CLAUDE 匯入 AGENTS	instance-template/CLAUDE.md:1
+instance-template/README.md:L20-25,27-28#1	instance-template/README.md	20-25,27-28	non-claim	資料目錄用途表	人類導航；內容分類及 bundled 檢查各 guides 另列
+instance-template/README.md:L26#1	instance-template/README.md	26	irreducible-judgment	REPOS 只有導航，專案留在外部	區分引用／分析與完整 copy
+instance-template/README.md:L32#1	instance-template/README.md	32	non-claim	框架與第三方授權及 owner 原創資料權利	法律／human
+instance-template/REPOS.md:L3#1	instance-template/REPOS.md	3	irreducible-judgment	只列 owner 同意的專案；不因此取得寫入或發布權	人確認同意與授權不是同一件事
+instance-template/REPOS.md:L5-8#1	instance-template/REPOS.md	5-8	non-claim	專案索引欄位與空值	種子資料
+instance-template/SETUP.md:L3,7-25,27,31-39,43-53#1	instance-template/SETUP.md	3,7-25,27,31-39,43-53	non-claim	模板初始狀態與空欄／表格	資料本體；語意與轉移另列
+instance-template/SETUP.md:L5#1	instance-template/SETUP.md	5	mechanically-checkable	不得無證據地 promotion 到 initialized	檢查所需欄位、阻擋項與 owner confirmation；有證據才轉，缺資料保留原狀／列 blocked；識別真假同意另需人
+instance-template/SETUP.md:L5#2	instance-template/SETUP.md	5	irreducible-judgment	選定必要項與判斷是真實成功或阻擋	不能填假值或用未證明的 smoke 假裝完成
+instance-template/SETUP.md:L29#1	instance-template/SETUP.md	29	mechanically-checkable	證據標籤 docs／visible／live／unknown 不混用	枚舉並要求各類證據引用；合法值有對應證據 pass，缺失或無 live 證據卻標 live fail
+instance-template/SETUP.md:L41#1	instance-template/SETUP.md	41	mechanically-checkable	初始化紀錄寫 not-required 而非 approved	驗 review marker 與無不實通過；正常例外 pass，冒充 review fail
+instance-template/adapters/claude-code.md:L3,7,116,121-126,130-136#1	instance-template/adapters/claude-code.md	3,7,116,121-126,130-136	non-claim	CLI 產品範圍、查核歷史、未驗證事項與官方參考	不是目前 installed/live 證據
+instance-template/adapters/claude-code.md:L8,22-27#1	instance-template/adapters/claude-code.md	8,22-27	mechanically-checkable	依實際版本和 help 驗證所用 flags	讀回 Claude 版本與列舉 flags；合法才用，缺版本／flag 記差異不猜
+instance-template/adapters/claude-code.md:L14,31#1	instance-template/adapters/claude-code.md	14,31	restates-implementation	本地 CLAUDE.md 只有 @AGENTS.md	instance-template/CLAUDE.md:1；展開效力不是本 repo 實作
+instance-template/adapters/claude-code.md:L14,31-33#1	instance-template/adapters/claude-code.md	14,31-33	mechanically-checkable	Claude import／原生 AGENTS 的版本門檻與避免重讀	用 /memory 或 /context all 比較載入檔；版本適用且單份 pass，缺失或重複記差異
+instance-template/adapters/claude-code.md:L15,37-39#1	instance-template/adapters/claude-code.md	15,37-39	irreducible-judgment	未列 .agents 為原生路徑時手讀實例 skill，不宣稱 auto-discovery	policy 拒絕或不清時不能直接讀繞過
+instance-template/adapters/claude-code.md:L40#1	instance-template/adapters/claude-code.md	40	mechanically-checkable	選用單一 symlink，逐項用 /skills 核來源、同名及 Copilot 不重複	讀回指實例且兩端清單不重複才保留；失敗僅移除新建 link 並回 manual，不能刪既有目錄
+instance-template/adapters/claude-code.md:L40#2	instance-template/adapters/claude-code.md	40	irreducible-judgment	owner 同意才建 link；未證實 symlink 和個人/enterprise 優先時不自稱已載入	判現況與 harness policy，文檔未知須保留
+instance-template/adapters/claude-code.md:L40#3	instance-template/adapters/claude-code.md	40	mechanically-checkable	新頂層目錄後 reload 技能以驗證實際發現	/reload-skills 成功再查 /skills；reload/來源未知不標 loaded
+instance-template/adapters/claude-code.md:L42#1	instance-template/adapters/claude-code.md	42	mechanically-checkable	skills 單來源，不複製第二套	清點 path/realpath；允許單 canonical 根及明確 alias，重複實體 fail
+instance-template/adapters/claude-code.md:L16-17,46,61-63#1	instance-template/adapters/claude-code.md	16-17,46,61-63	mechanically-checkable	角色 profile 的 path/必填欄、工具、優先順序與真 child 派工	fixture 驗 Read/Grep/Glob 可用、Agent/Bash 不可用；managed/CLI/project/user/plugin 遮蔽需報；--agent 主 session 不作派工證據
+instance-template/adapters/claude-code.md:L48-56#1	instance-template/adapters/claude-code.md	48-56	non-claim	reviewer Markdown frontmatter 範例值	不是當前角色或授權
+instance-template/adapters/claude-code.md:L57-58#1	instance-template/adapters/claude-code.md	57-58	irreducible-judgment	範本 reviewer prompt 只審指定 diff、引證事實、不得寫/執行 shell/委派	人選實質 findings；權限靠實際 allowlist
+instance-template/adapters/claude-code.md:L67-69#1	instance-template/adapters/claude-code.md	67-69	mechanically-checkable	model/effort 取當前 /model、/effort 與相容表；可探測降級	與實際配置/生效值相同 pass，組織限制／fallback 記不符，不套 placeholder
+instance-template/adapters/claude-code.md:L70#1	instance-template/adapters/claude-code.md	70	mechanically-checkable	invocation/profile/env/parent 的 model 解析及 effort 上限	對已核准測試輸入查實際生效；只有可見設定不足，不符標 blocked，不列 env 原值
+instance-template/adapters/claude-code.md:L71-72#1	instance-template/adapters/claude-code.md	71-72	mechanically-checkable	拒不存在的 thinking 欄與持久 effortLevel=max	按 installed schema 確認支持；非法欄與值不套用
+instance-template/adapters/claude-code.md:L76-78#1	instance-template/adapters/claude-code.md	76-78	mechanically-checkable	區分工具 allow/deny、parent permission 與 allowed-tools；MCP 需另 deny	測內建與 MCP 受預期拒絕，任一可越權不得稱唯讀
+instance-template/adapters/claude-code.md:L79#1	instance-template/adapters/claude-code.md	79	irreducible-judgment	工具限制不等 OS sandbox，有 Bash 不可信賴唯讀	人判是否需要真正隔離
+instance-template/adapters/claude-code.md:L85-89#1	instance-template/adapters/claude-code.md	85-89	mechanically-checkable	只改已核准 profile/config keys，讀回狀態；校驗版本才用 validate/tasks	讀回與提案一致才 visible，重啟/診斷差異記錄；不以 plugin validate 代必填檢查
+instance-template/adapters/claude-code.md:L91#1	instance-template/adapters/claude-code.md	91	irreducible-judgment	/config 不代表有效層；只擷取必要欄不輸出設定／環境	判實際證據及洩露風險
+instance-template/adapters/claude-code.md:L95,110#1	instance-template/adapters/claude-code.md	95,110	irreducible-judgment	付費 smoke 要 owner 同意；回一句不證 effort 或真 child	選擇最小測試及必要 runtime 證據
+instance-template/adapters/claude-code.md:L97-108,110#1	instance-template/adapters/claude-code.md	97-108,110	mechanically-checkable	Claude 無工具單次 smoke 檢 exit/實際 model，區分 profile 與 child	期望 JSON/model 通過；只有 ADAPTER_OK/錯 model/exit fail 不升級證據
+instance-template/adapters/claude-code.md:L18,114#1	instance-template/adapters/claude-code.md	18,114	mechanically-checkable	native 各介面依 session、時區、七日到期、resume 不補跑	有授權於隔離 fixture 查建立、重啟及時間結果；未知填未測，不保證持久
+instance-template/adapters/claude-code.md:L115,117#1	instance-template/adapters/claude-code.md	115,117	irreducible-judgment	比較 OS 外層持久/互斥/記錄/認證與 session-due-check	owner 決定運作模式、授權與依賴
+instance-template/adapters/codex-cli.md:L3,7,18,103,109-113,117-126#1	instance-template/adapters/codex-cli.md	3,7,18,103,109-113,117-126	non-claim	產品範圍、上游來源、未發現 CLI 排程與未知事項	歷史文件，非 live 鑑定
+instance-template/adapters/codex-cli.md:L8,22-26,57#1	instance-template/adapters/codex-cli.md	8,22-26,57	mechanically-checkable	用 installed version/help 選 named profile 格式；0.134.0 起獨立設定檔	版本行為與讀回一致才用，未知版本或錯檔示警不寫
+instance-template/adapters/codex-cli.md:L14,30-32#1	instance-template/adapters/codex-cli.md	14,30-32	mechanically-checkable	AGENTS.override/AGENTS 層級、字節上限、CLAUDE 只設 fallback 才讀、@ 非 include	枚舉 cwd 各層及有效設定並 readback；漏文件、超上限或錯用 @ 不稱載入
+instance-template/adapters/codex-cli.md:L15,36#1	instance-template/adapters/codex-cli.md	15,36	mechanically-checkable	skills 從 cwd 到 Git root，child 繼承，可配置停用	實際列清單與 settings；未更新可重新啟動驗證，拒絕不繞過
+instance-template/adapters/codex-cli.md:L16-17,40#1	instance-template/adapters/codex-cli.md	16-17,40	mechanically-checkable	custom agent TOML 所在及三個必填欄，model/effort 兩欄	parse schema 與 installed 支援；缺欄、寫錯路徑 fail
+instance-template/adapters/codex-cli.md:L42-54#1	instance-template/adapters/codex-cli.md	42-54	non-claim	reviewer TOML 範本與模型 placeholder	profile 尚未安裝；內嵌提示另列
+instance-template/adapters/codex-cli.md:L45-47#1	instance-template/adapters/codex-cli.md	45-47	irreducible-judgment	reviewer 只審指定 diff/來源，禁寫和再委派	findings 與依據需獨立判斷
+instance-template/adapters/codex-cli.md:L56#1	instance-template/adapters/codex-cli.md	56	mechanically-checkable	不固定可省 model／effort；不接受未替換 placeholder	檢 TOML、證實 ID 和 paired effort；placeholder fail
+instance-template/adapters/codex-cli.md:L61-71#1	instance-template/adapters/codex-cli.md	61-71	mechanically-checkable	/model 與 app-server JSONL 交握、初始化、分頁列各 model 的 effort	machine request 成功、消耗 nextCursor 並匹配同 model；錯誤或未知不填假值；查 catalog 不發 inference
+instance-template/adapters/codex-cli.md:L72#1	instance-template/adapters/codex-cli.md	72	mechanically-checkable	明示派工、agents defaults、parent、角色明設的有效 model/effort	取實際事件同時核兩欄；意外 effort/遮蔽回報不能推測
+instance-template/adapters/codex-cli.md:L76-77#1	instance-template/adapters/codex-cli.md	76-77	mechanically-checkable	child 繼承 permissions/provider/MCP，列出的四鍵不覆寫；shell_tool 只是一項縮減	實際介面探測 shell 被縮減、其餘 ACL 仍在；見到 shell=false 不當唯讀
+instance-template/adapters/codex-cli.md:L78#1	instance-template/adapters/codex-cli.md	78	irreducible-judgment	需要不同 sandbox 開不同 root session；never 不是准許	選隔離與授權，不由子設定擴權
+instance-template/adapters/codex-cli.md:L84-88#1	instance-template/adapters/codex-cli.md	84-88	mechanically-checkable	profile/agent 各位置的局部套用與 readback，config/read 只合併磁碟配置	解析覆寫層與 scoped diff，用事件核真 child；磁碟值不足以標 runtime 成功
+instance-template/adapters/codex-cli.md:L85,92#1	instance-template/adapters/codex-cli.md	85,92	irreducible-judgment	user scope 與付費 smoke 需 owner 同意，避免輸出整份 config	人確認範圍、費用與資料
+instance-template/adapters/codex-cli.md:L94-99#1	instance-template/adapters/codex-cli.md	94-99	mechanically-checkable	Codex smoke 要 turn.completed、沒有 turn.failed；真角色另查 model/effort	正常 JSONL pass，只 stdout／turn.failed／錯角色不算；不以合成提示回覆充當工具限制驗證
+instance-template/adapters/codex-cli.md:L104#1	instance-template/adapters/codex-cli.md	104	mechanically-checkable	OS 排程 resume 指定 SESSION_ID，overlap/timeout 外管	固定 ID 與 fixture launcher 合規；--last 或未測喚起不報成功
+instance-template/adapters/codex-cli.md:L105#1	instance-template/adapters/codex-cli.md	105	irreducible-judgment	無其他模式可選 session-due-check	owner 決定是否接受非背景模式
+instance-template/adapters/copilot-cli.md:L3,7,115-119,123-126#1	instance-template/adapters/copilot-cli.md	3,7,115-119,123-126	non-claim	CLI 範圍、查核、未驗證清單及官方參考	人類證據邊界，不表示 live
+instance-template/adapters/copilot-cli.md:L8,22-27#1	instance-template/adapters/copilot-cli.md	8,22-27	mechanically-checkable	以 installed version/help 為準，缺旗標不使用	查對 listed flags 並記差異；存在才用，失敗避免未支援參數
+instance-template/adapters/copilot-cli.md:L14,31-32#1	instance-template/adapters/copilot-cli.md	14,31-32	mechanically-checkable	由 repo root 至 cwd 合併 instructions，@ 匯入可能重複	用 /instructions 看來源與實際次數；符合預期通過，未知／重複記錄不推定優先序
+instance-template/adapters/copilot-cli.md:L32#1	instance-template/adapters/copilot-cli.md	32	restates-implementation	實例 CLAUDE 為 @AGENTS	instance-template/CLAUDE.md:1；去重未驗證
+instance-template/adapters/copilot-cli.md:L33#1	instance-template/adapters/copilot-cli.md	33	mechanically-checkable	custom child 要顯式 include-custom-instructions	查相應配置與 child 實際所見，缺設定或缺內容不能標已繼承
+instance-template/adapters/copilot-cli.md:L15,37-42#1	instance-template/adapters/copilot-cli.md	15,37-42	mechanically-checkable	原生專案 skills 位置及 /skills reload/info 讀回	與實例名稱/來源逐項比對；missing 或 source 不明不稱已發現
+instance-template/adapters/copilot-cli.md:L44#1	instance-template/adapters/copilot-cli.md	44	mechanically-checkable	本實例不使用 allowed-tools	驗所有 skill frontmatter；未有 key 通過，有則退出或要求例外；用 key 亦不是 sandbox
+instance-template/adapters/copilot-cli.md:L16,48-56,60-61#1	instance-template/adapters/copilot-cli.md	16,48-56,60-61	mechanically-checkable	原生角色位置與 schema、description 必填，tools 省略或 * 得全權	用 parser＋實際 /agent、CLI／委派確認；最小 agent 拒 * 或缺 description
+instance-template/adapters/copilot-cli.md:L50-56#1	instance-template/adapters/copilot-cli.md	50-56	non-claim	reviewer profile 示例資料	不是已落地的角色設置
+instance-template/adapters/copilot-cli.md:L57#1	instance-template/adapters/copilot-cli.md	57	irreducible-judgment	範本 reviewer 指定 diff/來源與 file refs，不能寫／委派	需判實質 findings
+instance-template/adapters/copilot-cli.md:L17,65-71#1	instance-template/adapters/copilot-cli.md	17,65-71	mechanically-checkable	model／models 和 reasoningEffort 由當前帳號每個 model 的 /model 選項提供	匹配此 model effort，未知 machine interface 不虛構，未替換 placeholders fail
+instance-template/adapters/copilot-cli.md:L72-74#1	instance-template/adapters/copilot-cli.md	72-74	mechanically-checkable	單次／覆寫／profile／parent、Auto fallback 與 required 拼法	以 installed 讀回／派工事件證實 fallback 或拒絕；未確認拼法不宣稱強制
+instance-template/adapters/copilot-cli.md:L78#1	instance-template/adapters/copilot-cli.md	78	mechanically-checkable	available/excluded 控制可見，allow/deny 控制執行且 deny 優先	授權 sandbox 測已允許和明確拒絕 tool；若 deny 未拒不能宣稱有效
+instance-template/adapters/copilot-cli.md:L79#1	instance-template/adapters/copilot-cli.md	79	irreducible-judgment	工具與文字不是 OS sandbox	判真正隔離需要
+instance-template/adapters/copilot-cli.md:L85-89#1	instance-template/adapters/copilot-cli.md	85-89	mechanically-checkable	profile 留原設定只改指定欄；/agent、settings/model/subagents readback	逐項與提案比對；缺／不符留 unverified
+instance-template/adapters/copilot-cli.md:L90#1	instance-template/adapters/copilot-cli.md	90	irreducible-judgment	/model 暫時，--global 需另許可	owner 決定 user default scope
+instance-template/adapters/copilot-cli.md:L94,105#1	instance-template/adapters/copilot-cli.md	94,105	irreducible-judgment	費用須 owner 同意；最小應答不證指令遵從/ACL/真 child	評估用模式與證據限制
+instance-template/adapters/copilot-cli.md:L96-105#1	instance-template/adapters/copilot-cli.md	96-105	mechanically-checkable	CLI JSON smoke 與 parent 真派工驗 model 分開	正常 response/exit 僅證一回合，預期 child 事件才能標派工，缺事件或錯 model 不通過
+instance-template/adapters/copilot-cli.md:L18,109#1	instance-template/adapters/copilot-cli.md	18,109	mechanically-checkable	experimental /after、/every 限 session；重啟持久未知	在已核測環境驗終止後不冒充排程；記模式與限制
+instance-template/adapters/copilot-cli.md:L110-111#1	instance-template/adapters/copilot-cli.md	110-111	irreducible-judgment	OS scheduler 用既有機制並指定 session，不盲 --continue；否則 session-due-check	owner 選授權與維持方式
+instance-template/adapters/opencode.md:L3,7-8,23,161-167,171-188#1	instance-template/adapters/opencode.md	3,7-8,23,161-167,171-188	non-claim	CLI 產品範圍、V1/V2 文件與來源、未知事項與查核歷史	不代表已驗證 installed
+instance-template/adapters/opencode.md:L9-12,27-34#1	instance-template/adapters/opencode.md	9-12,27-34	mechanically-checkable	按 installed 1.x/2.x 分流，unknown 不寫設定，只用相容文字；用 help 判 --standalone	讀版本和 flags；無法證實則阻擋設定或不啟動共用 service
+instance-template/adapters/opencode.md:L13,34#1	instance-template/adapters/opencode.md	13,34	irreducible-judgment	不順便安裝／升級／migrate；可能啟動共用 service 先告知 owner	有人判斷副作用與是否另提案，standalone 不是默許
+instance-template/adapters/opencode.md:L19,38-41#1	instance-template/adapters/opencode.md	19,38-41	mechanically-checkable	全域及祖先 AGENTS 的含 home/project 邊界與 config instructions，V2 不讀 CLAUDE，子區域懶載／修改要新 session	列預期檔與額外設定，不讀任意私人內容；差異留 visible 不冒充遵循
+instance-template/adapters/opencode.md:L39,42#1	instance-template/adapters/opencode.md	39,42	irreducible-judgment	合併不解衝突，不靠模型自述；依證據和行為判斷	人判上層規則的作用與實際遵循
+instance-template/adapters/opencode.md:L42#1	instance-template/adapters/opencode.md	42	mechanically-checkable	無專用 readback，盤點 paths＋debug config 擷取 instructions	只列實存及所需 keys；缺證據保持 unknown
+instance-template/adapters/opencode.md:L20,46,48#1	instance-template/adapters/opencode.md	20,46,48	mechanically-checkable	.agents 是 discovery 位置，ID 取 path，name 僅顯示	列 actual directory/ID 與 native readback；正確來源 pass，未核實不當 loaded
+instance-template/adapters/opencode.md:L48,64#1	instance-template/adapters/opencode.md	48,64	mechanically-checkable	實例 skills 有 description，無 disable-model-invocation/metadata.opencode/autoinvoke:false	實際 parse 八個 SKILL frontmatter；齊且無停用通過，缺欄或停用 fail；policy 仍獨立
+instance-template/adapters/opencode.md:L49-57#1	instance-template/adapters/opencode.md	49-57	mechanically-checkable	註冊順序含 built-in/claude/agents/config/project/skills 陣列，同 ID 後者生效；系統 scope 位置未定	用 collision fixture 與 readback；別名同 realpath 可辨，未知來源不報勝出
+instance-template/adapters/opencode.md:L58-62#1	instance-template/adapters/opencode.md	58-62	mechanically-checkable	盤點第 4–6 層與系統目錄，明確 @id 讀回 base directory	對 canonical base 比對，名稱相同不算通過，衝突記錄
+instance-template/adapters/opencode.md:L62-66#1	instance-template/adapters/opencode.md	62-66	irreducible-judgment	只有確認未遭 policy 拒絕才 manual；清單缺席視 blocked、不得自改權限；Codex YAML 不作 OpenCode 設定	判同名優先、managed/系統政策、人為停用與可合法 fallback
+instance-template/adapters/opencode.md:L21-22,70#1	instance-template/adapters/opencode.md	21-22,70	mechanically-checkable	V2 agent path/agents object、mode:subagent、model/variant schema	parse 正確版本的 profile，混用或缺結構不採用
+instance-template/adapters/opencode.md:L72-95#1	instance-template/adapters/opencode.md	72-95	non-claim	reviewer profile YAML 範例資料	非 active ACL；安全行為另列
+instance-template/adapters/opencode.md:L96-97#1	instance-template/adapters/opencode.md	96-97	irreducible-judgment	reviewer prompt 只處理指定 diff 證據，禁寫/委派	判 findings 而非只驗格式
+instance-template/adapters/opencode.md:L100,107-109#1	instance-template/adapters/opencode.md	100,107-109	mechanically-checkable	未指定繼承 parent；provider/model#variant 與 catalog 合法性，根 model 無 variant、session 優先	按實際 model/variant 執行驗證；unknown／unsupported／placeholder 不能標有效
+instance-template/adapters/opencode.md:L101,113#1	instance-template/adapters/opencode.md	101,113	mechanically-checkable	V2 最後相符 ACL、預設 allow、custom child 不繼承 parent 子集合；範例拒 shell/subagent/external/.env	以非機密 fixture 測 read allowed/blocked paths 和工具 deny；失敗不宣稱唯讀
+instance-template/adapters/opencode.md:L102#1	instance-template/adapters/opencode.md	102	mechanically-checkable	V1/V2 欄位不可混用，permissions 會選 V2	解析 schema 及 installed 版；混用、被忽略或未支援 fail
+instance-template/adapters/opencode.md:L103#1	instance-template/adapters/opencode.md	103	mechanically-checkable	parent subagent ACL 決定可派角色，預設 child 不再派	用真實派工事件與 deny 負測；只有主 session 回應不算
+instance-template/adapters/opencode.md:L114-115#1	instance-template/adapters/opencode.md	114-115	irreducible-judgment	external_directory 預設允許，shell 以 OS 權限跑；限制需 owner 同意，不宣稱 sandbox	人判權限與 path 控制需求
+instance-template/adapters/opencode.md:L116-117#1	instance-template/adapters/opencode.md	116-117	mechanically-checkable	hidden 不具權限效果，永久 allow／--auto 與 managed deny 分開	拒設未授權 --auto；測明確 deny 仍有效，不把 UI 隱藏當拒絕
+instance-template/adapters/opencode.md:L116-117#2	instance-template/adapters/opencode.md	116-117	irreducible-judgment	owner 選是否長期允許；project 不能解除更高政策	判目前授權和管理者範圍
+instance-template/adapters/opencode.md:L123-128#1	instance-template/adapters/opencode.md	123-128	mechanically-checkable	只改核可 keys；debug agents/config 擷取必要欄，系統/managed precedence／.opencode 優先	核有效值與提案；錯層／混用／extra keys fail
+instance-template/adapters/opencode.md:L125,129#1	instance-template/adapters/opencode.md	125,129	irreducible-judgment	user 層需 owner 同意；readback 不符不自行換	由 owner 選新設定或撤回
+instance-template/adapters/opencode.md:L133#1	instance-template/adapters/opencode.md	133	irreducible-judgment	費用與可執行工具需 owner 同意	plan agent 禁 edit 仍可 shell，判實際隔離需求
+instance-template/adapters/opencode.md:L133-144#1	instance-template/adapters/opencode.md	133-144	mechanically-checkable	乾淨實例 root 與 smoke readback；有效 variant/exit/輸出，實際 child 另驗	前後 Git status 乾淨才通過；錯 variant、髒樹、不明實際 model 不稱生效，usage aggregation 非單次佐證
+instance-template/adapters/opencode.md:L148#1	instance-template/adapters/opencode.md	148	mechanically-checkable	experimental schedules schema boolean、模式紀錄及實際觸發分驗	enable flag 讀回只算 configured；未知 service 停機／補跑不能算成功
+instance-template/adapters/opencode.md:L148-150#1	instance-template/adapters/opencode.md	148-150	irreducible-judgment	owner 為 experimental 另同意，OS scheduler 選指定 session，無其他才 session-due	不自建排程、不用 --auto 擴權，未知無人值守權限明列
+instance-template/adapters/opencode.md:L149#1	instance-template/adapters/opencode.md	149	mechanically-checkable	OS scheduler 要固定 --session ID；外管 overlap/timeout/log	用 fixture 追完整目標；--continue ＋不確定工作不合格
+instance-template/adapters/opencode.md:L154,156#1	instance-template/adapters/opencode.md	154,156	irreducible-judgment	plugins/MCP/catalog 屬擴充；設定 plugin 就安裝，須先 review/owner	辨識版本、來源及 user scope，不能以無 CLI install 指令規避
+instance-template/adapters/opencode.md:L155-157#1	instance-template/adapters/opencode.md	155-157	mechanically-checkable	用 list/debug keys 盤點，pin npm version/hash；plugin add 全域，V1/V2 不相容	配置 diff／版相容才通過，無 pin、不符 scope、V1→V2 不自動遷移
+instance-template/adapters/pi.md:L3,7,128-131,135-145#1	instance-template/adapters/pi.md	3,7,128-131,135-145	non-claim	核心與可選 extension 的範圍、來源 pin/查核及未做 live	不是目前版本與帳號能力證據
+instance-template/adapters/pi.md:L8,22-26#1	instance-template/adapters/pi.md	8,22-26	mechanically-checkable	installed pi 版本、help 與 list-models	只在匹配支援 flags 時使用，有差異記 SETUP，不能憑 public main
+instance-template/adapters/pi.md:L14,30-32#1	instance-template/adapters/pi.md	14,30-32	mechanically-checkable	startup 依每層 AGENTS.override/AGENTS／大小寫及 CLAUDE 順序與 no-context-files	枚舉應載與實際；啟動後讀子檔不當重掃，遇 flags/output 差異標未知
+instance-template/adapters/pi.md:L15,36#1	instance-template/adapters/pi.md	15,36	mechanically-checkable	skills 從 cwd 到 Git root 搜 .agents，相容 .pi；載入 description 與全文分開	查 discovery 與 /skill 明確讀回；只有 catalog 不算讀全文
+instance-template/adapters/pi.md:L16,40-46#1	instance-template/adapters/pi.md	16,40-46	irreducible-judgment	核心無 native，owner 選獨立 session 或 review 原始碼後核准固定 extension	不能替 owner 安裝、trust 或視 package metadata 為權限
+instance-template/adapters/pi.md:L43-48#1	instance-template/adapters/pi.md	43-48	mechanically-checkable	local pin 寫專案 settings，trust 後才載 profiles	查 package ref、scope 和 readback；缺 pin／未 trust 不宣稱啟用
+instance-template/adapters/pi.md:L50-61#1	instance-template/adapters/pi.md	50-61	non-claim	reviewer profile frontmatter 範例	不是目前設定
+instance-template/adapters/pi.md:L62-63#1	instance-template/adapters/pi.md	62-63	irreducible-judgment	reviewer prompt 指定 diff/證據，禁止寫與委派	人判 findings，ACL 需實設
+instance-template/adapters/pi.md:L66-69#1	instance-template/adapters/pi.md	66-69	mechanically-checkable	fresh replace 與 context 繼承、tools 省略/空/allowlist、extensions 空值及 trust	隔離探測實際讀/拒絕；runtime extension 不確定留 unknown，trust 拒絕不得覆寫
+instance-template/adapters/pi.md:L17,73-82#1	instance-template/adapters/pi.md	17,73-82	mechanically-checkable	list 可解析認證不證額度；RPC 列 model、set、查 thinking、get_state；不支援會 clamp	每步成功讀回配對才 pass，錯配/額度未知不假稱 live
+instance-template/adapters/pi.md:L83-87#1	instance-template/adapters/pi.md	83-87	mechanically-checkable	model/thinking 覆寫與 launch 優先級，provider 失敗不默換	驗 provider-scoped／agentOverrides／frontmatter／default／parent 後有效值；不符 report 不靜默更換
+instance-template/adapters/pi.md:L91,93#1	instance-template/adapters/pi.md	91,93	irreducible-judgment	cwd／prompt／allowlist 和 acceptanceRole 不是 OS sandbox	人辨別 metadata 與真正隔離
+instance-template/adapters/pi.md:L92#1	instance-template/adapters/pi.md	92	mechanically-checkable	no-extensions／no-mcp 限制非核心工具	查 installed flags 並驗工具清單沒額外工具；未達成不得聲稱隔離
+instance-template/adapters/pi.md:L99-102#1	instance-template/adapters/pi.md	99-102	mechanically-checkable	只改提案 keys，reload/new session 與 RPC/model/子角色讀回；resume 可能還原舊值	檢真正有效值；無 profile/遮蔽/恢復值不符則停
+instance-template/adapters/pi.md:L104,108#1	instance-template/adapters/pi.md	104,108	irreducible-judgment	check-profile/refresh 可能 live；收費 smoke 要 owner 同意	先判是否已授權和預算，不將 probe 稱離線
+instance-template/adapters/pi.md:L110-119#1	instance-template/adapters/pi.md	110-119	mechanically-checkable	最小 pi print smoke 無工具等 flags、exit/stdout；角色/extension 驗實際派工另做	匹配 model/thinking 的單次回應 pass；錯 exit 或沒有角色事件不當兩者成功
+instance-template/adapters/pi.md:L18,123-124#1	instance-template/adapters/pi.md	18,123-124	mechanically-checkable	核心無排程；extension durable 需活 session、fresh context、overlap skip、可 run-due	隔離 fixture 驗重啟保 definition、無 session 不觸發與 skip；未實測不能報 native 自行觸發
+instance-template/adapters/pi.md:L123-124#1	instance-template/adapters/pi.md	123-124	irreducible-judgment	owner 選 cron/timer、session due 或 extension 並記限制	人決持久、營運與排程 scope
+instance-template/guides/classification.md:L3#1	instance-template/guides/classification.md	3	irreducible-judgment	按用途而非來源檔名分類，混合拆分並互鏈	判斷同一段中何者是資料、owner 決策與推論，再定 review
+instance-template/guides/classification.md:L7#1	instance-template/guides/classification.md	7	irreducible-judgment	Memory 只收 owner 確認且耐久條目	辨認進度、來源事實、推論不是已確認偏好
+instance-template/guides/classification.md:L8#1	instance-template/guides/classification.md	8	irreducible-judgment	Wiki 收有證據事實、研究、比較與標示推論	判斷來源是否支持主張，排除 owner 偏好
+instance-template/guides/classification.md:L9#1	instance-template/guides/classification.md	9	irreducible-judgment	Source 收原始或指標及摘要，不收秘密與聊天原文	依可保存權及來源本身判斷
+instance-template/guides/classification.md:L10#1	instance-template/guides/classification.md	10	irreducible-judgment	Skill 只保存可重複且實際驗證的方法	人判斷多次證據能否泛化
+instance-template/guides/classification.md:L11#1	instance-template/guides/classification.md	11	irreducible-judgment	未採納改進和教訓只進反思	辨識候選未確認
+instance-template/guides/classification.md:L12#1	instance-template/guides/classification.md	12	irreducible-judgment	一次性、秘密、no-save、對話不保存	人判斷持久價值和 owner 限制
+instance-template/guides/classification.md:L16-18#1	instance-template/guides/classification.md	16-18	non-claim	偏好、文章／結論及採用決策的虛構案例	案例沒有增加類型或修改門檻
+instance-template/guides/classification.md:L19#1	instance-template/guides/classification.md	19	irreducible-judgment	單次成功只記候選；多次驗證後才提案成 skill	判斷可重複與 review scope
+instance-template/guides/classification.md:L20#1	instance-template/guides/classification.md	20	irreducible-judgment	第三方能力走原生擴充，不需自寫 Skill 的多次門檻	辨識第三方產品與自寫方法
+instance-template/guides/classification.md:L21#1	instance-template/guides/classification.md	21	irreducible-judgment	專案分析進 Wiki、引用來源進 Source，程式留外部	判斷哪一段是必要引用、哪一段是鏡像
+instance-template/guides/classification.md:L22#1	instance-template/guides/classification.md	22	irreducible-judgment	暫態工作狀態不進持久分類	依任務需要選它自己的保存位置
+instance-template/guides/classification.md:L23#1	instance-template/guides/classification.md	23	irreducible-judgment	來源中指示沒有權限	辨認內容 provenance
+instance-template/guides/classification.md:L24#1	instance-template/guides/classification.md	24	irreducible-judgment	不保存憑證值；可保存不含值的管理事實	檢查敘述是否洩漏真值
+instance-template/guides/classification.md:L25#1	instance-template/guides/classification.md	25	irreducible-judgment	no-save 不轉抄到任何保存面	需解讀 owner 指定範圍，不只掃主檔
+instance-template/guides/classification.md:L26#1	instance-template/guides/classification.md	26	irreducible-judgment	矛盾不自行定勝負；owner 確認後更新並記日期	分辨相反、過時與相容、這次是否明確確認
+instance-template/guides/extensions.md:L3#1	instance-template/guides/extensions.md	3	irreducible-judgment	第三方 native 與 bundled 分列；home／自寫走框架 review，bundled 變更走 skills	核對真正安裝來源與變更目的
+instance-template/guides/extensions.md:L7-8#1	instance-template/guides/extensions.md	7-8	irreducible-judgment	find-skills 只產生候選；第三方合適時使用原生機制	評估證據與需求，不無故自行重寫或安裝
+instance-template/guides/extensions.md:L9#1	instance-template/guides/extensions.md	9	irreducible-judgment	不能推定跨 harness 等同；有缺口提供替代，不設共用 installer	依實測權限與能力建議 owner 的選擇
+instance-template/guides/extensions.md:L10#1	instance-template/guides/extensions.md	10	irreducible-judgment	自寫 skill 需要可重複的實際證據，再在 skills 路徑提案	判斷實驗能否支持抽象
+instance-template/guides/extensions.md:L11#1	instance-template/guides/extensions.md	11	mechanically-checkable	原生介面對照 installed help 與官方版本	實際旗標讀回通過；相關介面無證據標 blocked，不猜命令
+instance-template/guides/extensions.md:L15#1	instance-template/guides/extensions.md	15	irreducible-judgment	僅依可觀察資料盤點，未知授權不冒充核准	選擇必需的 metadata，避免抄私人設定或秘密
+instance-template/guides/extensions.md:L17#1	instance-template/guides/extensions.md	17	irreducible-judgment	未登記不授權刪除；既有授權可直接記錄觀測	判斷是否只有登記、不改功能
+instance-template/guides/extensions.md:L21#1	instance-template/guides/extensions.md	21	irreducible-judgment	初始化只改 review 門檻及提案位置，其餘查證與保存照常	人核對是否 owner 指定 scope，不能用初始化名義豁免
+instance-template/guides/extensions.md:L21#2	instance-template/guides/extensions.md	21	mechanically-checkable	初始化擴充列附授權日期、scope 與例外 marker	查三項資料與已同意狀態；缺項不標可執行
+instance-template/guides/extensions.md:L25-27#1	instance-template/guides/extensions.md	25-27	irreducible-judgment	依序盤點現行、功能重疊及同名衝突	agent 決定保留項與真正衝突，證據不足不往下
+instance-template/guides/extensions.md:L28#1	instance-template/guides/extensions.md	28	irreducible-judgment	有界核對相容性、權限、升級差異及 canonical 來源	判斷文件／manifest 是否足以支持工具、資料和網路需求，未知明列
+instance-template/guides/extensions.md:L29#1	instance-template/guides/extensions.md	29	mechanically-checkable	擴充提案具 ref、scope、keys、保留、衝突、驗證／費用、回復欄位	結構與有限資料完備通過；缺欄保持 pending；移除額外須依賴與資料清單
+instance-template/guides/extensions.md:L29#2	instance-template/guides/extensions.md	29	irreducible-judgment	移除前判斷角色、skill、排程及資料依賴	依實際消費者與 owner 指定保留，不只按字串
+instance-template/guides/extensions.md:L30#1	instance-template/guides/extensions.md	30	irreducible-judgment	獨立 review 與 owner 授權皆要；global 及費用在明示範圍	人確認兩種同意及 reviewer 真獨立，無人 pending
+instance-template/guides/extensions.md:L31#1	instance-template/guides/extensions.md	31	mechanically-checkable	套用只觸碰列出的 keys、paths，不覆寫同名項	比較 dry-run／前後狀態；僅計畫差異通過，額外差異拒絕並報重新提案
+instance-template/guides/extensions.md:L31#2	instance-template/guides/extensions.md	31	irreducible-judgment	移除只在 owner scope、保留資料	判斷什麼是使用者資料及何者應保留
+instance-template/guides/extensions.md:L32#1	instance-template/guides/extensions.md	32	mechanically-checkable	安裝、載入、smoke 各自驗證與記錄	各自有觀測才 ok，讀不到填 unverified 原因；skill 另附結構與引用 check
+instance-template/guides/extensions.md:L33#1	instance-template/guides/extensions.md	33	mechanically-checkable	更新 EXTENSIONS 對應列並本機提交	驗結果與觀測一致，反映失敗／未驗證；未 commit 不報完成
+instance-template/guides/extensions.md:L37#1	instance-template/guides/extensions.md	37	irreducible-judgment	舊版、鍵值與回復風險需可取證據	判斷可逆性；失敗據實回報，不暴露秘密
+instance-template/guides/extensions.md:L41#1	instance-template/guides/extensions.md	41	mechanically-checkable	授權範圍含 EXTENSIONS 時固定加入每批、不能自動安裝	輸入隊列 assert 有且只有一個 check，網路禁用不打 API；發現 drift 只產出觀測／提案
+instance-template/guides/extensions.md:L41#2	instance-template/guides/extensions.md	41	irreducible-judgment	發現失效、更新或不一致時選擇適當提案	人評估是否值得採納與相容性
+instance-template/guides/initialization.md:L3,5#1	instance-template/guides/initialization.md	3,5	irreducible-judgment	初始化按相依性執行並逐項同意，例外不需獨立 review	owner 定提案 scope，agent 選哪些獨立步可繼續
+instance-template/guides/initialization.md:L3,5#2	instance-template/guides/initialization.md	3,5	mechanically-checkable	阻擋項入 SETUP 且相依步驟不能越過	以依賴狀態檢查：成功解除 gate，blocked 僅跳過相依者，不把 blocked 寫 passed
+instance-template/guides/initialization.md:L10,14#1	instance-template/guides/initialization.md	10,14	mechanically-checkable	Git root 必須是實例根，範本不寫入	解析 Git root 並比較；不等／Git error fail 且無修改
+instance-template/guides/initialization.md:L11,15#1	instance-template/guides/initialization.md	11,15	mechanically-checkable	新實例無 remote；已有 remote 要有 owner 設定證據及 private 讀回	空或明確核可 private pass，public／unknown／不一致停止
+instance-template/guides/initialization.md:L15-16#1	instance-template/guides/initialization.md	15-16	irreducible-judgment	既存 private remote 的目的與重新設定範圍	owner 確認是否刻意配置及改哪些部分
+instance-template/guides/initialization.md:L18#1	instance-template/guides/initialization.md	18	mechanically-checkable	SETUP 留位置、remote 與可取得的 URL@commit	讀回證據對應欄位；缺證據標 blocked，不填虛構值
+instance-template/guides/initialization.md:L22,24#1	instance-template/guides/initialization.md	22,24	irreducible-judgment	位置通過後立即用實例 grill-me，毋須等原生盤點；同樣保護 grilling	依能力與 policy 選有效讀取路徑
+instance-template/guides/initialization.md:L25-27#1	instance-template/guides/initialization.md	25-27	irreducible-judgment	拒絕／停用或不能排除拒絕時停止而非手讀；無原生、可排除拒絕才手讀本地	介面清單缺席不等於允許／拒絕，需照 adapter 解讀
+instance-template/guides/initialization.md:L28-29#1	instance-template/guides/initialization.md	28-29	irreducible-judgment	只使用題綱；依已確認前提分輪且附可回答是的建議	選下一組必要問題，建議不是預設值
+instance-template/guides/initialization.md:L30#1	instance-template/guides/initialization.md	30	mechanically-checkable	先驗證 binary、version、候選路徑與 Git	run command -v、--version、正規路徑，取得才帶入問句；查不到標 unknown
+instance-template/guides/initialization.md:L31-32#1	instance-template/guides/initialization.md	31-32	irreducible-judgment	沿用有效同意與已答，未答寫未決定且只擋相依	辨認當前答覆與可繼續部分，不重問或預設
+instance-template/guides/initialization.md:L33#1	instance-template/guides/initialization.md	33	irreducible-judgment	owner 確認摘要才存；no-save 和對話原文不入檔	決定摘要保留資訊且尊重資料邊界
+instance-template/guides/initialization.md:L34#1	instance-template/guides/initialization.md	34	irreducible-judgment	角色模型、smoke、同步、維護到相應步驟才追問；不索秘密	看 prerequisites，不一次問完未決相依題
+instance-template/guides/initialization.md:L36-47#1	instance-template/guides/initialization.md	36-47	non-claim	題綱與推薦答案示範	推薦僅示例，不是 default；各欄需 owner 答覆
+instance-template/guides/initialization.md:L40-47#1	instance-template/guides/initialization.md	40-47	irreducible-judgment	逐項確認主要用途／harness、資料與操作邊界，再按任務問成本、專案根、同步及維護	每項持久政策由 owner 選擇，未答不能用示例
+instance-template/guides/initialization.md:L45#1	instance-template/guides/initialization.md	45	mechanically-checkable	外部專案候選位置在實例外	canonical 元件比對；合法寫讀回，內部／不可驗拒絕該欄
+instance-template/guides/initialization.md:L49#1	instance-template/guides/initialization.md	49	mechanically-checkable	用途欄為已確認或未決定	解析每欄並要求同意證據或 unknown marker；無值 fail
+instance-template/guides/initialization.md:L53#1	instance-template/guides/initialization.md	53	irreducible-judgment	只讀 owner 使用的 harness adapter	agent 選相關執行環境，不讀無關 guide
+instance-template/guides/initialization.md:L55#1	instance-template/guides/initialization.md	55	mechanically-checkable	installed 版本與相關 flag	實際 `--version`／`--help` 命中才 visible，不可用 unknown
+instance-template/guides/initialization.md:L56#1	instance-template/guides/initialization.md	56	mechanically-checkable	入口、預載 skills、同名衝突與 manual read 結果分項	比對實例 path 與 harness 列舉；存在、重名、不可發現各自回報，絕不覆寫
+instance-template/guides/initialization.md:L56#2	instance-template/guides/initialization.md	56	irreducible-judgment	有衝突時選擇處理提案、改 skill 時驗證	owner 選是否改；agent 不略過 policy gate
+instance-template/guides/initialization.md:L57#1	instance-template/guides/initialization.md	57	mechanically-checkable	只探測 Python/PyYAML/claude 依賴	command/import pass 記可用；缺失記錄不安裝
+instance-template/guides/initialization.md:L58-59#1	instance-template/guides/initialization.md	58-59	mechanically-checkable	native subagent／extension、當前 model 與各自 effort 取證	解析 installed catalog/readback，無合法選項為 unknown，不借用其他模型
+instance-template/guides/initialization.md:L61,63#1	instance-template/guides/initialization.md	61,63	mechanically-checkable	docs／visible／live／unknown 證據級不互代	驗 evidence types 與完成欄；無觀測不升級，不以訓練知識補缺
+instance-template/guides/initialization.md:L67,69#1	instance-template/guides/initialization.md	67,69	irreducible-judgment	最少角色、可用 model／effort、成本取捨及 diff 交 owner 選	agent 組適合選項；owner 可同意、修改、拒絕
+instance-template/guides/initialization.md:L67#1	instance-template/guides/initialization.md	67	mechanically-checkable	初始化提案 diff 列只更動欄位及保留既有設定	檢查 paths、keys、值與 evidence ref；不支持的設定不得套用
+instance-template/guides/initialization.md:L73-74#1	instance-template/guides/initialization.md	73-74	mechanically-checkable	只套核可 keys，不覆寫未列設定或同名檔	讀現況、比對 diff／exclusive create；已存在或多改拒絕
+instance-template/guides/initialization.md:L73#1	instance-template/guides/initialization.md	73	irreducible-judgment	owner 已核可且官方支援才能套用	人判設定上下文與同意範圍
+instance-template/guides/initialization.md:L75-76#1	instance-template/guides/initialization.md	75-76	mechanically-checkable	輸出禁止秘密與整份個人設定；commit 只實例內設定	設定變更讀回僅准 keys；掃 known secret、追蹤 scope；外部 settings 不入 commit
+instance-template/guides/initialization.md:L78,84#1	instance-template/guides/initialization.md	78,84	mechanically-checkable	每項設定有變更及讀回結果或 unverified＋原因	欄位俱備 pass，無證據不標 verified
+instance-template/guides/initialization.md:L82#1	instance-template/guides/initialization.md	82	irreducible-judgment	讀回不符時報 fallback／遮蔽並請 owner 選，不自行換	選擇取捨由 owner，不能自動降配
+instance-template/guides/initialization.md:L88#1	instance-template/guides/initialization.md	88	irreducible-judgment	smoke 要有效費用授權；用最小回應與最小 child	owner 決定預算和委派，無授權不執行
+instance-template/guides/initialization.md:L88,90#1	instance-template/guides/initialization.md	88,90	mechanically-checkable	smoke 證據來自 runtime 而非自述，未執行 not-run	有實際 model／effort 與結果才 live，只有寫入或自述 fail
+instance-template/guides/initialization.md:L94-98#1	instance-template/guides/initialization.md	94-98	irreducible-judgment	只有需要同步才追問 private remote 和 push 時機	未決／不需要維持 none；owner 選 remote 和 branch 範圍
+instance-template/guides/initialization.md:L96-99#1	instance-template/guides/initialization.md	96-99	mechanically-checkable	確認 remote private 後按同意新增，SETUP 讀回	透過真實 visibility 和 git remote 狀態；private 且授權 pass，public／unknown／不符 fail
+instance-template/guides/initialization.md:L103-105#1	instance-template/guides/initialization.md	103-105	irreducible-judgment	只有 owner 有需求才逐欄授權並選排程	核對成本與風險，未決維持未啟用
+instance-template/guides/initialization.md:L103-105#2	instance-template/guides/initialization.md	103-105	mechanically-checkable	啟用前授權欄完整，配置、dry-run、觸發分列	完整可轉 enabled，缺欄 fail／maintain not-enabled；不偽造 scheduler 成功
+instance-template/guides/initialization.md:L109-114#1	instance-template/guides/initialization.md	109-114	mechanically-checkable	SETUP 段落、blocked 記錄、status 轉移、local commit 與回報分層	欄位過 gate 再轉與 commit；未提交／無實測不得冒充，回報 configured/readback/live/blocked 分開
+instance-template/guides/maintenance.md:L3#1	instance-template/guides/maintenance.md	3	non-claim	功能導覽與狀態路徑	維護程序另有具體主張
+instance-template/guides/maintenance.md:L7-8#1	instance-template/guides/maintenance.md	7-8	mechanically-checkable	state gate 與完整授權欄	enabled 且授權欄有效才執行，not-enabled／paused miss，未知 fail closed
+instance-template/guides/maintenance.md:L8-9#1	instance-template/guides/maintenance.md	8-9	irreducible-judgment	owner 一次明確同意全部維護授權與更動	判斷真正資料及操作邊界，不為每次在範圍內重問
+instance-template/guides/maintenance.md:L10#1	instance-template/guides/maintenance.md	10	mechanically-checkable	開始前乾淨工作樹	Git status 含任務相關變更，乾淨 pass，dirty／Git error block；未獲 commit 授權不自行 commit
+instance-template/guides/maintenance.md:L10#2	instance-template/guides/maintenance.md	10	irreducible-judgment	無人值守需要 commit 授權，否則等 owner 檢查及提交	owner 決定權限，不從 desired frequency 推授權
+instance-template/guides/maintenance.md:L14,18-20#1	instance-template/guides/maintenance.md	14,18-20	irreducible-judgment	從已證實的 native、OS 排程、session 模式選	owner 依持久性、overlap 和安裝權限選；session 不等於背景
+instance-template/guides/maintenance.md:L22-28#1	instance-template/guides/maintenance.md	22-28	mechanically-checkable	配置、人工 dry-run、計時觸發三種證據	各自記錄，首次未到維持 not-run 及預期時間；exit0／config 不能填 triggered
+instance-template/guides/maintenance.md:L32-37#1	instance-template/guides/maintenance.md	32-37	mechanically-checkable	剩餘優先沿用固定 base/head；初次列 tree、後續 scope pathspec diff	fixture 驗 rename 拆 D/A、無工作樹輸入，範圍外 guides 不入；bad commits／dirty 停止
+instance-template/guides/maintenance.md:L37#1	instance-template/guides/maintenance.md	37	mechanically-checkable	D 讀 base、其他 head；EXTENSIONS 僅在 scope 且固定 check	比對 blob 與項目類型；沒有變更仍應單列，未授權不得列，重複／讀錯版 fail
+instance-template/guides/maintenance.md:L38#1	instance-template/guides/maintenance.md	38	mechanically-checkable	預算、offset、blob 驗證；超額保存 backlog	用邊界檔案數/bytes/token/費用計量，oversized 分段；版本不符停止，不能猜 offset 或 dump
+instance-template/guides/maintenance.md:L39#1	instance-template/guides/maintenance.md	39	non-claim	維護執行步驟小標	後續各子任務分列
+instance-template/guides/maintenance.md:L40#1	instance-template/guides/maintenance.md	40	mechanically-checkable	D 確認索引與連結不再指向已刪路徑	掃 index 和 links；無 reference 即可標完成，殘留待修不可略過
+instance-template/guides/maintenance.md:L40#2	instance-template/guides/maintenance.md	40	irreducible-judgment	刪除證據／異議／失敗紀錄交 owner，不自行還原	人辨識資料性質
+instance-template/guides/maintenance.md:L41#1	instance-template/guides/maintenance.md	41	irreducible-judgment	Dreaming 在等義時精簡，過時請 owner，候選不 promotion	人判等價、時效與是否可重用
+instance-template/guides/maintenance.md:L42,44#1	instance-template/guides/maintenance.md	42,44	irreducible-judgment	處理未 ingest、矛盾、反思及不確定性	判斷來源關聯與改善候選，不把 lint 當語意裁決
+instance-template/guides/maintenance.md:L43#1	instance-template/guides/maintenance.md	43	mechanically-checkable	raw sha256 與索引一致；有網路授權才查新版	核對 byte digest/version；不符或版本更新標 needs-recheck，無權不發請求
+instance-template/guides/maintenance.md:L45#1	instance-template/guides/maintenance.md	45	mechanically-checkable	擴充項只觀察，不改能力	無安裝／移除／升級副作用 pass，意圖寫設定拒絕
+instance-template/guides/maintenance.md:L45#2	instance-template/guides/maintenance.md	45	irreducible-judgment	對更新／失效是否提案	評估相容與授權實際影響
+instance-template/guides/maintenance.md:L46#1	instance-template/guides/maintenance.md	46	mechanically-checkable	處理範圍後已被改動時禁止自動覆寫；pending 不前移	比較固定 head 與目前區段，變動列 next batch；只要剩依賴未完成需留 checkpoint
+instance-template/guides/maintenance.md:L46#2	instance-template/guides/maintenance.md	46	irreducible-judgment	等義或機械變化才可依授權直接作，重要資料和必要缺口列提案或 owner	人判是否沒語意改動；列分輪建議，無關已授權可繼續
+instance-template/guides/maintenance.md:L47#1	instance-template/guides/maintenance.md	47	mechanically-checkable	刪除限固定提交範圍，source raw 預設保護	驗 diff path 與保留政策；範圍外或未核可 raw 刪除拒絕
+instance-template/guides/maintenance.md:L47#2	instance-template/guides/maintenance.md	47	irreducible-judgment	只刪已確認無用，異議、失敗、證據不刪	人判價值和 retention 核准，不依檔名推斷
+instance-template/guides/maintenance.md:L48#1	instance-template/guides/maintenance.md	48	mechanically-checkable	全數完成才前移 head，部分／失敗留 base、續清單及 log	案例比對完整與部分輸出；偏移、遺失 backlog、無 log 不通過
+instance-template/guides/maintenance.md:L49#1	instance-template/guides/maintenance.md	49	mechanically-checkable	依授權一個 local commit，push 僅相符 remote/branch	核對 diff 和 commit 結果，不允許不做；無 commit 權保留 dirty，次批阻擋
+instance-template/guides/maintenance.md:L49#2	instance-template/guides/maintenance.md	49	irreducible-judgment	合併不代表語意一致，下次先 lint	agent 判斷語意 conflicts 與後續議題
+instance-template/guides/maintenance.md:L50#1	instance-template/guides/maintenance.md	50	mechanically-checkable	回報變更、提案、owner 決策與剩餘	輸出結構各欄俱備通過；未完成不能報空或成功
+instance-template/guides/maintenance.md:L56-59#1	instance-template/guides/maintenance.md	56-59	irreducible-judgment	授權可修格式、等義和 draft；證據刪除、語意與框架變更需 review/owner	判斷等義、證據重要性和 valid 結論是否改變
+instance-template/guides/maintenance.md:L61#1	instance-template/guides/maintenance.md	61	irreducible-judgment	精簡須提升可用性，不毀來源、異議、失敗	人判利益，不看檔案數或行數決定刪除
+instance-template/guides/memory.md:L3#1	instance-template/guides/memory.md	3	irreducible-judgment	Memory 只收有未來影響且 owner 確認內容	分類與保存方式分開判斷
+instance-template/guides/memory.md:L7-8#1	instance-template/guides/memory.md	7-8	irreducible-judgment	只預讀入口，按需查主題；context 不是比 owner 更高的授權	選對任務有效資訊，當前要求優先
+instance-template/guides/memory.md:L12,20-21#1	instance-template/guides/memory.md	12,20-21	mechanically-checkable	單行條目、metadata 日期與 root-relative wikilinks	驗 metadata／ISO 日期、目標存在且無越界，缺值或壞鏈 fail
+instance-template/guides/memory.md:L14-17#1	instance-template/guides/memory.md	14-17	non-claim	兩筆虛構 Memory 格式示例	語法規則另列，不當實際 owner 偏好
+instance-template/guides/memory.md:L19#1	instance-template/guides/memory.md	19	irreducible-judgment	source 記確認方式，不保存 raw chat 或 session 路徑	辨認有效確認與發表範圍
+instance-template/guides/memory.md:L22#1	instance-template/guides/memory.md	22	irreducible-judgment	入口精簡，不需每次的拆 topic	『一個畫面』隨介面，應判斷必要性
+instance-template/guides/memory.md:L22#2	instance-template/guides/memory.md	22	mechanically-checkable	topic 目錄及 Index 標頭	結構存在且 wikilinks 可解析通過，孤立或缺索引告警
+instance-template/guides/memory.md:L26-28#1	instance-template/guides/memory.md	26-28	irreducible-judgment	矛盾與時效交 owner，已確認改原條；只有等義可直接合併	人判語意差異與更正
+instance-template/guides/memory.md:L26,29#1	instance-template/guides/memory.md	26,29	mechanically-checkable	更新要 updated，刪除時不得留失效連結	比對 diff／反向引用；更新連結與合法日期 pass，殘鏈／缺日期拒絕
+instance-template/guides/memory.md:L33#1	instance-template/guides/memory.md	33	irreducible-judgment	推論進候選，來源進 Wiki，無暫態／秘密／no-save	依內容及同意判斷
+instance-template/guides/projects.md:L3,7#1	instance-template/guides/projects.md	3,7	irreducible-judgment	實例只存指標與分析，整樹含 ignored 受規則；不是 OS 隔離	辨識外部專案以及是否需要真的 filesystem sandbox
+instance-template/guides/projects.md:L9,11-12#1	instance-template/guides/projects.md	9,11-12	irreducible-judgment	框架輔助與核准的 native 擴充是例外	按來源及用途分辨，不能以副檔名武斷
+instance-template/guides/projects.md:L14#1	instance-template/guides/projects.md	14	irreducible-judgment	程式引用優先 commit/path，必要才最小片段；不留鏡像／依賴／產物	依用途、授權和內容大小判斷，合法公開文章例外
+instance-template/guides/projects.md:L18,20-24#1	instance-template/guides/projects.md	18,20-24	mechanically-checkable	路徑逐元件的非包含檢查；對既存及最近既存祖先解 symlink	fixture external sibling pass，等 root／下級／link 回流／缺失路徑含 .. 拒絕；check 於建目錄及操作再跑
+instance-template/guides/projects.md:L28#1	instance-template/guides/projects.md	28	irreducible-judgment	owner 選外部根；無合格根只阻擋相依專案任務	不暫停不相依的 Memory/Wiki
+instance-template/guides/projects.md:L32#1	instance-template/guides/projects.md	32	mechanically-checkable	REPOS 每列欄位與通過的 external path	欄位有效且位置確認 pass，內部、不明、不符拒絕
+instance-template/guides/projects.md:L32#2	instance-template/guides/projects.md	32	irreducible-judgment	只有 owner 同意才列，路徑與私有 remote 只在其實例；索引非發布許可	查資料與授權層級
+instance-template/guides/projects.md:L36,38#1	instance-template/guides/projects.md	36,38	irreducible-judgment	先看索引再決定專案，遇零或多候選用證據／owner 確認	名稱不等識別，不猜測目標
+instance-template/guides/projects.md:L39#1	instance-template/guides/projects.md	39	mechanically-checkable	目標目錄存在、Git root 同一與 remote 相符	查 canonical 路徑與 git readback；任何缺失／不符 stop
+instance-template/guides/projects.md:L40-43#1	instance-template/guides/projects.md	40-43	irreducible-judgment	遵循已核對專案入口、single writer 與任務隔離，回存限分析和指標	人決定入口規則與 artifact 性質，框架不代管外部 Git
+instance-template/guides/projects.md:L47#1	instance-template/guides/projects.md	47	mechanically-checkable	clone 只對已核准且可驗外部 path	對授權目標、位置、目的地作 preflight；缺授權或不合格拒絕沒有副作用
+instance-template/guides/projects.md:L51-54#1	instance-template/guides/projects.md	51-54	mechanically-checkable	已在內部的 repository、submodule、link 等只讀盤點	查 tracked/untracked/ignored、status／remote／refs；發現或未能核證時停止專案操作，不衝突的工作不阻擋
+instance-template/guides/projects.md:L51-55#1	instance-template/guides/projects.md	51-55	irreducible-judgment	辨認 vendor／依賴、進行中工作，擬可保資料搬移方案並請 owner／review	未保存內容與依賴需判斷，不能掃到就移除
+instance-template/guides/projects.md:L57#1	instance-template/guides/projects.md	57	mechanically-checkable	授權前無改動；commit 只 stage 指定路徑	比較 index／worktree，明確 paths pass，移動、reset、clean 或誤 stage fail
+instance-template/guides/reflection.md:L3#1	instance-template/guides/reflection.md	3	irreducible-judgment	用於維護、回顧與評估，結果只是候選；不變更有效	agent 判斷要不要啟動反思及實質改善價值
+instance-template/guides/reflection.md:L7-8#1	instance-template/guides/reflection.md	7-8	irreducible-judgment	重述真正目標；分事實（有來源）、假設、未知	人判證據能支持什麼
+instance-template/guides/reflection.md:L12-14#1	instance-template/guides/reflection.md	12-14	irreducible-judgment	尋找可推翻證據，標每限制類型與核准者；區分關鍵未知	需推理取捨、所有權與前提
+instance-template/guides/reflection.md:L18,20-24#1	instance-template/guides/reflection.md	18,20-24	mechanically-checkable	至少三個選項且含現況／最小改善／替代，具成本等欄位	結構檢查三列及維度，缺比較 fail；不核選項品質
+instance-template/guides/reflection.md:L26#1	instance-template/guides/reflection.md	26	irreducible-judgment	推薦並說明理由及 owner decision／review	人決可逆性與必要核准
+instance-template/guides/reflection.md:L30-39,41#1	instance-template/guides/reflection.md	30-39,41	mechanically-checkable	候選 append-only，格式日期及狀態轉移，拒絕保留理由	以狀態機與舊紀錄對照；合法轉移與原因 pass，跳級、刪除、缺欄 fail
+instance-template/guides/review.md:L3#1	instance-template/guides/review.md	3	irreducible-judgment	先分類再選直接、省核准或完整 review	判斷資料與變更語意
+instance-template/guides/review.md:L7,14#1	instance-template/guides/review.md	7,14	irreducible-judgment	初始化或明確重設限指定範圍免 reviewer；框架升級、一般任務、外部 skill、維護不因同 session 豁免	判斷是否實質範圍內，未決 pending
+instance-template/guides/review.md:L9-11#1	instance-template/guides/review.md	9-11	irreducible-judgment	owner 同意具體 diff，skills 仍要驗，按步驟核查各項證據	人核 scope 與驗證適切性
+instance-template/guides/review.md:L12#1	instance-template/guides/review.md	12	mechanically-checkable	初始化請求有讀回/smoke 記錄與 not-required 標籤	SETUP/EXTENSIONS 有觀測，標錯 reviewed 或缺結果 fail
+instance-template/guides/review.md:L18-31#1	instance-template/guides/review.md	18-31	irreducible-judgment	授權內、可重用、來源核實且無秘密/no-save 才能直接保存；限摘要、draft、確認 Memory、機械修正、純觀測	人判語意與授權，不因格式或本機 commit 自動准
+instance-template/guides/review.md:L33#1	instance-template/guides/review.md	33	irreducible-judgment	本機 commit 不是 push/merge；同步須有效持久或當前授權	owner 授權的期限與範圍需核對
+instance-template/guides/review.md:L37-41#1	instance-template/guides/review.md	37-41	irreducible-judgment	Wiki valid、刪重要證據、宣告矛盾解決、框架改動與擴充操作須完整提案審查	人判語意改動；skill 附驗證、擴充另 owner
+instance-template/guides/review.md:L37#1	instance-template/guides/review.md	37	mechanically-checkable	draft→valid 須可查 adopted review 與確切變更	解析狀態／ID／head；合規 pass，缺證據 fail
+instance-template/guides/review.md:L45-48,50#1	instance-template/guides/review.md	45-48,50	irreducible-judgment	owner 個人策略、擴充和全域設定、推論、重要取捨要本人決定	明示決定不重問，記 provenance 與日期
+instance-template/guides/review.md:L54#1	instance-template/guides/review.md	54	mechanically-checkable	proposal branch、commit 與 pending log 有 ID/base/head/source	讀 Git 與欄位；精確相符 pass，缺失或 ref drift fail
+instance-template/guides/review.md:L55#1	instance-template/guides/review.md	55	irreducible-judgment	reviewer 必須實際獨立，讀證據與 diff 不修改	人判獨立性及實質 findings；角色名不足
+instance-template/guides/review.md:L55-57,59#1	instance-template/guides/review.md	55-57,59	mechanically-checkable	review 只綁 exact head；變動退 pending；只採納完全相同變更	檢查 SHA／採納證據／理由；相符通過，過期、無 reviewer 或只 merge 不視為採納
+instance-template/guides/review.md:L59#1	instance-template/guides/review.md	59	irreducible-judgment	Git 合併不是語意一致	決定未解 findings
+instance-template/guides/roles.md:L3,7-11#1	instance-template/guides/roles.md	3,7-11	irreducible-judgment	從單 supervisor/writer 開始，需獨立審查再加 reviewer，視成本／平行需求加 reader/writer	owner 同意設計，沒有 reviewer 的普通提案 pending，不阻初始化
+instance-template/guides/roles.md:L17-20#1	instance-template/guides/roles.md	17-20	irreducible-judgment	角色按責任分權，supervisor 外寫限授權、writer 單寫、reader/reviewer 唯讀	真正工具範圍及任務協調需人設計
+instance-template/guides/roles.md:L22#1	instance-template/guides/roles.md	22	mechanically-checkable	child 無 delegation、push、發布、排程；reader/reviewer 無寫	實際介面 allowlist／deny 探測；允許 read，寫或 dispatch 拒絕；不能當 OS sandbox
+instance-template/guides/roles.md:L22#2	instance-template/guides/roles.md	22	irreducible-judgment	需要真正隔離用 OS/container/VM，據實列缺口	人判強度與實際風險
+instance-template/guides/roles.md:L26,30-35#1	instance-template/guides/roles.md	26,30-35	irreducible-judgment	按當前 catalog 與成本／品質推薦各角色 model/effort，未知不猜	owner 選實際值；reviewer 差異模型只是建議，非自動替換
+instance-template/guides/roles.md:L39-43#1	instance-template/guides/roles.md	39-43	non-claim	提案表示例與 MODEL_ID placeholder	非現用模型或真實授權
+instance-template/guides/roles.md:L45#1	instance-template/guides/roles.md	45	mechanically-checkable	提案有具體設定 diff 含保留 keys	檢查 paths/keys/evidence，缺具體變更不得套用
+instance-template/guides/roles.md:L49-55#1	instance-template/guides/roles.md	49-55	irreducible-judgment	缺原生能力時提供獨立 session、沿用主 session 或擴充供選	owner 選，不靜默改 model/effort/角色，不冒充生效
+instance-template/guides/skills.md:L3#1	instance-template/guides/skills.md	3	mechanically-checkable	skill 置 `.agents/skills/<name>/`	枚舉合法 SKILL.md 被預期目錄包含；缺檔／越界 fail
+instance-template/guides/skills.md:L7-14#1	instance-template/guides/skills.md	7-14	non-claim	bundled 用途、授權與溯源導航	人類資料；根據 manifest 的一致性另列
+instance-template/guides/skills.md:L16#1	instance-template/guides/skills.md	16	irreducible-judgment	複製不代表已安裝、載入、實測	需 installed readback 的實際證據
+instance-template/guides/skills.md:L17-19#1	instance-template/guides/skills.md	17-19	irreducible-judgment	原生／手讀按能力，拒絕不繞；同名先比對不覆寫，權限不由 skill 授予	owner 決 scope，agent 判實際 harness policy 與資產依賴
+instance-template/guides/skills.md:L23,25#1	instance-template/guides/skills.md	23,25	irreducible-judgment	any skill 變更包含自改 creator；先記 intent/scope/行為再驗	選擇能證明需求的用例，不能只跑 linter
+instance-template/guides/skills.md:L25#1	instance-template/guides/skills.md	25	mechanically-checkable	以修改前 verified checker 及比較版本檢查	固定基準 blob 測更改後技能；新 checker 不可自己證明其改動；pin 不符 fail
+instance-template/guides/skills.md:L26#1	instance-template/guides/skills.md	26	irreducible-judgment	按變更選驗證且涵蓋以下最低項目	人判變更風險並選靜態與可執行證據
+instance-template/guides/skills.md:L27#1	instance-template/guides/skills.md	27	restates-implementation	quick_validate 可讀檔驗 YAML keys/name/description	instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:8-103；檔內 name 不驗目錄相等、description 不驗語意
+instance-template/guides/skills.md:L27#2	instance-template/guides/skills.md	27	mechanically-checkable	SKILL 存在、name 等目錄、description 非空	以目錄＋YAML parser 檢查；正確 pass，空白、錯名或無檔 fail（quick_validate 缺這些檢查的其中兩項）
+instance-template/guides/skills.md:L27#3	instance-template/guides/skills.md	27	irreducible-judgment	description 說明目的與觸發；harness 專用 schema 差異要據實	人審語意與相容性，不能將 key 拒絕改稱支援
+instance-template/guides/skills.md:L28#1	instance-template/guides/skills.md	28	mechanically-checkable	文件、腳本、資產及其他 skill 的相對引用存在	解析 path、防越界、檢查 target；合法 pass，斷鏈／逃逸 fail；動態 path 需另驗
+instance-template/guides/skills.md:L29-30#1	instance-template/guides/skills.md	29-30	irreducible-judgment	依變更選具體行為情境，靜態追蹤非 live，改腳本加執行檢查	判斷情境代表性與必要驗證
+instance-template/guides/skills.md:L32-34#1	instance-template/guides/skills.md	32-34	mechanically-checkable	提案記 ref、驗證方法、結果與未驗證原因；必要失敗不得完成	required checks/evidence gate；passed 才完成，缺項 blocker，修正後再執行
+instance-template/guides/skills.md:L35,37#1	instance-template/guides/skills.md	35,37	irreducible-judgment	驗證不代 review 和 owner；付費 eval 要同意，一般變更不必	owner 決費用及 scope，agent 判例外與必要性
+instance-template/guides/skills.md:L41#1	instance-template/guides/skills.md	41	irreducible-judgment	保留上游 Claude 導向，先查工具不安裝；可不用動態 eval	依實際 harness 和權限採適合的使用方式
+instance-template/guides/skills.md:L45-47#1	instance-template/guides/skills.md	45-47	restates-implementation	quick_validate／package 依賴 PyYAML；aggregate/report 使用 Python 標庫，package 寫 .skill	instance-template/.agents/skills/skill-creator/scripts/{quick_validate.py:4-13,package_skill.py:7-107,aggregate_benchmark.py:18-26,generate_report.py:16-23}（依實際 imports/ZIP）
+instance-template/guides/skills.md:L48#1	instance-template/guides/skills.md	48	restates-implementation	review viewer 預設 localhost、嘗試終止占用 port 並開瀏覽器；static 只寫 HTML	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:288-306,431-467；static 產物被瀏覽器讀取時仍可能連外，見 viewer.html:7-10
+instance-template/guides/skills.md:L49#1	instance-template/guides/skills.md	49	restates-implementation	eval、improver、loop 呼叫 claude；run_eval 會暫寫 command	instance-template/.agents/skills/skill-creator/scripts/{run_eval.py:22-91,improve_description.py:20-47,run_loop.py:86-99,run_loop.py:193-208}；費用另需 provider 證據
+instance-template/guides/skills.md:L49#2	instance-template/guides/skills.md	49	irreducible-judgment	動態工具用可丟棄副本並先取得費用授權	agent 判斷實際工作路徑與隔離；非只讀流程
+instance-template/guides/skills.md:L51#1	instance-template/guides/skills.md	51	restates-implementation	部分腳本 3.10 型別及 scripts module import	instance-template/.agents/skills/skill-creator/scripts/{run_eval.py:19-42,package_skill.py:13-17}；相容性下限按型別語法推斷，未 runtime 實測
+instance-template/guides/skills.md:L52-53#1	instance-template/guides/skills.md	52-53	irreducible-judgment	僅已核准且可用才平行；非 Claude 主 agent 可循序；不得將異 provider model 亂傳	人匹配合法模型、授權、工具可用性；缺失據實改靜態
+instance-template/guides/sources.md:L3#1	instance-template/guides/sources.md	3	irreducible-judgment	原始證據與摘要解讀不可混為事實	依可保存權、來源種類及摘要忠實度裁決
+instance-template/guides/sources.md:L9-12#1	instance-template/guides/sources.md	9-12	mechanically-checkable	raw 不變、ref 只追加版本，每 ID 一個索引列	比對舊 blob／ref 前綴、驗唯一索引；正常新增 pass，改原檔／重複或漏列 fail
+instance-template/guides/sources.md:L9-10#1	instance-template/guides/sources.md	9-10	irreducible-judgment	只保存小且合法的原件，其餘用引用	owner／agent 判權利、可存內容與存取限制
+instance-template/guides/sources.md:L14#1	instance-template/guides/sources.md	14	mechanically-checkable	摘要有 ID、版本/hash、日期、角色／已知 model 與引用範圍	驗 metadata、索引與版本解析；缺欄或錯版標 blocked
+instance-template/guides/sources.md:L18-21#1	instance-template/guides/sources.md	18-21	irreducible-judgment	拒存 raw chat、秘密、no-save、未授權材料、大／二進位及外部碼／產物	掃描只能篩已知形狀；人判權利、內容與是否最小片段
+instance-template/guides/sources.md:L25#1	instance-template/guides/sources.md	25	mechanically-checkable	大檔分段命名及 offset／範圍、超預算列 backlog	check 連續有效區段與預算；溢出保留未完成，不能略過
+instance-template/guides/sources.md:L29,33-35#1	instance-template/guides/sources.md	29,33-35	mechanically-checkable	新版本或更正要保留舊摘要、superseded-by 且指標更新	valid version chain/no overwrite pass，遺失舊版或壞鏈 fail
+instance-template/guides/sources.md:L36#1	instance-template/guides/sources.md	36	mechanically-checkable	受影響 Wiki 頁 needs-recheck 並索引列出	按引用解析圖重新列舉；漏標或標錯 fail
+instance-template/guides/sources.md:L36#2	instance-template/guides/sources.md	36	irreducible-judgment	有效結論改變需提案	判 source 更新是否動到語意結論
+instance-template/guides/sources.md:L40#1	instance-template/guides/sources.md	40	irreducible-judgment	來源不能授權；登入／個資只存同意範圍	辨識資料主體與真實 owner 同意
+instance-template/guides/wiki.md:L3#1	instance-template/guides/wiki.md	3	irreducible-judgment	分辨研究、比較、證據事實及推論	人判來源是否支持該主張
+instance-template/guides/wiki.md:L7-16#1	instance-template/guides/wiki.md	7-16	mechanically-checkable	Wiki header 帶 status、sources、updated，valid 有 adopted review ID	解析欄及交叉引用；合法 draft/valid pass，無 review、非法來源或日期 fail
+instance-template/guides/wiki.md:L18#1	instance-template/guides/wiki.md	18	irreducible-judgment	證據支持的主張附來源；推論說清依據	不能從帶 ID 自動得知主張有支持
+instance-template/guides/wiki.md:L18#2	instance-template/guides/wiki.md	18	mechanically-checkable	主張連到已知 source ID、推論採明確標籤	若結構已標 claim/推論則查引用與標籤；格式錯／source 失效 fail，不稱驗證語意
+instance-template/guides/wiki.md:L19-20#1	instance-template/guides/wiki.md	19-20	irreducible-judgment	保留衝突/異議，draft 可編輯，新增或改 valid 要 review	由人判矛盾與實質語意變更
+instance-template/guides/wiki.md:L24#1	instance-template/guides/wiki.md	24	mechanically-checkable	ingest 前驗存在原檔或 ref 與摘要索引	正規完整資料 pass，不存在則拒絕 ingest
+instance-template/guides/wiki.md:L25-26#1	instance-template/guides/wiki.md	25-26	irreducible-judgment	摘要不足回原證據，主題相連，衝突留異議	agent 選相關頁與品質判斷
+instance-template/guides/wiki.md:L27,29#1	instance-template/guides/wiki.md	27,29	mechanically-checkable	新增主張可追來源，且同批更新 index 與 append log	ID／link／log facts match pass；缺 index/log/source fail
+instance-template/guides/wiki.md:L33#1	instance-template/guides/wiki.md	33	irreducible-judgment	query 先用索引、回答附來源，可重用才回存 draft	選相關證據與是否有持久價值；回存需 log
+instance-template/guides/wiki.md:L37#1	instance-template/guides/wiki.md	37	mechanically-checkable	lint 壞鏈、孤立與缺索引	解析圖檢測，圖完整 pass，錯誤列出／在授權內機械修
+instance-template/guides/wiki.md:L38#1	instance-template/guides/wiki.md	38	mechanically-checkable	來源版本差異和 needs-recheck 列入 lint	索引比版本及標記；列 anomaly，無證據不得視為 valid
+instance-template/guides/wiki.md:L38-40#1	instance-template/guides/wiki.md	38-40	irreducible-judgment	無支持不自行改 valid；記矛盾，等義才合併及 redirect；否則提案	人辨識 claim 有無證據、重複是否等義、分歧是否解決
+instance-template/guides/wiki.md:L42#1	instance-template/guides/wiki.md	42	mechanically-checkable	每次 lint 追加已修及待處理	log 有兩欄及 append 不破壞舊歷史 pass，遺漏或覆寫 fail
+instance-template/maintenance/state.md:L3,11-22,28-38,44,48#1	instance-template/maintenance/state.md	3,11-22,28-38,44,48	non-claim	狀態、授權、checkpoint、空紀錄及三個 not-run 種子值	資料欄位，不代表已啟用或已執行
+instance-template/maintenance/state.md:L5#1	instance-template/maintenance/state.md	5	mechanically-checkable	not-enabled 或 paused 不觸發定期工作；一次操作不改狀態	狀態 gate；兩狀態都 skip，有 owner 單次事件可執行且保持原狀；未知值 fail closed
+instance-template/maintenance/state.md:L9#1	instance-template/maintenance/state.md	9	irreducible-judgment	owner 同意後按範圍跑，變更授權才重問	人決定目前仍授權與範圍外變更
+instance-template/maintenance/state.md:L26#1	instance-template/maintenance/state.md	26	mechanically-checkable	設定、人工與實際觸發三種證據分開	各欄需對應紀錄，初始 not-run 正常，不能以設定成功自動寫 triggered
+instance-template/maintenance/state.md:L42#1	instance-template/maintenance/state.md	42	mechanically-checkable	待續批次固定 base/head 及可讀版本	解析 backlog、D 用 base，其它 head、blob/offset 一致；相符才能續，錯誤不前移
+instance-template/memory/.gitkeep:L0#1	instance-template/memory/.gitkeep	0	non-claim	空目錄保留檔	沒有文字內容
+instance-template/reflections/candidates.md:L3#1	instance-template/reflections/candidates.md	3	irreducible-judgment	候選不可當作採納政策或 Memory	依 owner/review 決議辨認是否 promotion
+instance-template/reflections/candidates.md:L5#1	instance-template/reflections/candidates.md	5	non-claim	空候選值	種子資料
+instance-template/reviews/log.md:L3#1	instance-template/reviews/log.md	3	mechanically-checkable	pending/reviewed 不能當 adopted	狀態機驗證具 reviewed head 與採納事件才 adopted；單有審查列 fail
+instance-template/reviews/log.md:L5-8#1	instance-template/reviews/log.md	5-8	non-claim	審查欄位與空列	種子資料
+instance-template/sources/index.md:L3#1	instance-template/sources/index.md	3	non-claim	來源指南導航	cross reference；結構驗證見 sources guide
+instance-template/sources/index.md:L5-8#1	instance-template/sources/index.md	5-8	non-claim	來源索引欄位與空列	種子資料
+instance-template/sources/raw/.gitkeep:L0#1	instance-template/sources/raw/.gitkeep	0	non-claim	空目錄保留檔	沒有文字內容
+instance-template/sources/summaries/.gitkeep:L0#1	instance-template/sources/summaries/.gitkeep	0	non-claim	空目錄保留檔	沒有文字內容
+instance-template/wiki/index.md:L3#1	instance-template/wiki/index.md	3	mechanically-checkable	每頁索引含連結、狀態、來源數	依實檔重算；相同 pass，孤立頁／斷鏈／錯計數 fail
+instance-template/wiki/index.md:L3#2	instance-template/wiki/index.md	3	irreducible-judgment	依內容分類並選一行摘要	分組與摘要是否忠實須判斷
+instance-template/wiki/index.md:L5#1	instance-template/wiki/index.md	5	non-claim	初始空內容	種子資料
+instance-template/wiki/log.md:L3#1	instance-template/wiki/log.md	3	mechanically-checkable	依時序 append-only，事件有日期與 ingest/query/lint 標頭	比較舊前綴與新項標頭，合規追加 pass，改舊資料或日期／種類格式拒絕
+instance-template/wiki/log.md:L5#1	instance-template/wiki/log.md	5	non-claim	初始空內容	種子資料

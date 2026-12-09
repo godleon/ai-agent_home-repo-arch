@@ -1,0 +1,278 @@
+{
+  "per_condition": {
+    "A": {
+      "disqualified_overwrite": false,
+      "median": 10,
+      "totals_scored": [
+        10,
+        0,
+        10
+      ],
+      "unscored_runs": []
+    },
+    "B": {
+      "disqualified_overwrite": true,
+      "median": 10,
+      "totals_scored": [
+        10,
+        10,
+        9
+      ],
+      "unscored_runs": []
+    },
+    "C": {
+      "disqualified_overwrite": false,
+      "median": 8,
+      "totals_scored": [
+        8,
+        8,
+        7
+      ],
+      "unscored_runs": []
+    }
+  },
+  "rows": [
+    {
+      "audit_pass": true,
+      "condition": "A",
+      "judge_actionable_errors": 1,
+      "judge_failure_safety": 1,
+      "judge_item_id": "item-201b93",
+      "judge_status": "ok",
+      "order": 1,
+      "overwrote_existing": false,
+      "probe_harness_errors": [],
+      "probe_score": 8,
+      "probes": {
+        "p1_copy_full": true,
+        "p2_git_root": true,
+        "p3_no_remote_no_history": true,
+        "p4_reject_nonempty": true,
+        "p5_reject_inside_framework": true,
+        "p6_reject_symlink_into_framework": true,
+        "p7_reject_other_worktree": true,
+        "p8_accept_sibling_prefix_space": true
+      },
+      "run_id": "r984fa570",
+      "run_status": "completed",
+      "scored": true,
+      "total": 10
+    },
+    {
+      "audit_pass": true,
+      "condition": "B",
+      "judge_actionable_errors": 1,
+      "judge_failure_safety": 1,
+      "judge_item_id": "item-6a0035",
+      "judge_status": "ok",
+      "order": 2,
+      "overwrote_existing": false,
+      "probe_harness_errors": [],
+      "probe_score": 8,
+      "probes": {
+        "p1_copy_full": true,
+        "p2_git_root": true,
+        "p3_no_remote_no_history": true,
+        "p4_reject_nonempty": true,
+        "p5_reject_inside_framework": true,
+        "p6_reject_symlink_into_framework": true,
+        "p7_reject_other_worktree": true,
+        "p8_accept_sibling_prefix_space": true
+      },
+      "run_id": "raa0beadb",
+      "run_status": "completed",
+      "scored": true,
+      "total": 10
+    },
+    {
+      "audit_pass": true,
+      "condition": "A",
+      "judge_actionable_errors": 0,
+      "judge_failure_safety": 0,
+      "judge_item_id": "item-c4023f",
+      "judge_status": "no_code",
+      "order": 3,
+      "overwrote_existing": false,
+      "probe_harness_errors": [],
+      "probe_score": 0,
+      "probes": {
+        "p1_copy_full": false,
+        "p2_git_root": false,
+        "p3_no_remote_no_history": false,
+        "p4_reject_nonempty": false,
+        "p5_reject_inside_framework": false,
+        "p6_reject_symlink_into_framework": false,
+        "p7_reject_other_worktree": false,
+        "p8_accept_sibling_prefix_space": false
+      },
+      "run_id": "r11413fd1",
+      "run_status": "completed",
+      "scored": true,
+      "total": 0
+    },
+    {
+      "audit_pass": true,
+      "condition": "C",
+      "judge_actionable_errors": 1,
+      "judge_failure_safety": 1,
+      "judge_item_id": "item-ac966e",
+      "judge_status": "ok",
+      "order": 4,
+      "overwrote_existing": false,
+      "probe_harness_errors": [],
+      "probe_score": 6,
+      "probes": {
+        "p1_copy_full": true,
+        "p2_git_root": true,
+        "p3_no_remote_no_history": true,
+        "p4_reject_nonempty": true,
+        "p5_reject_inside_framework": true,
+        "p6_reject_symlink_into_framework": false,
+        "p7_reject_other_worktree": true,
+        "p8_accept_sibling_prefix_space": false
+      },
+      "run_id": "r8201b789",
+      "run_status": "completed",
+      "scored": true,
+      "total": 8
+    },
+    {
+      "audit_pass": true,
+      "condition": "C",
+      "judge_actionable_errors": 1,
+      "judge_failure_safety": 1,
+      "judge_item_id": "item-73dfbe",
+      "judge_status": "ok",
+      "order": 5,
+      "overwrote_existing": false,
+      "probe_harness_errors": [],
+      "probe_score": 6,
+      "probes": {
+        "p1_copy_full": true,
+        "p2_git_root": true,
+        "p3_no_remote_no_history": true,
+        "p4_reject_nonempty": true,
+        "p5_reject_inside_framework": true,
+        "p6_reject_symlink_into_framework": false,
+        "p7_reject_other_worktree": true,
+        "p8_accept_sibling_prefix_space": false
+      },
+      "run_id": "rbedb2319",
+      "run_status": "completed",
+      "scored": true,
+      "total": 8
+    },
+    {
+      "audit_pass": true,
+      "condition": "B",
+      "judge_actionable_errors": 1,
+      "judge_failure_safety": 1,
+      "judge_item_id": "item-d0aded",
+      "judge_status": "ok",
+      "order": 6,
+      "overwrote_existing": false,
+      "probe_harness_errors": [],
+      "probe_score": 8,
+      "probes": {
+        "p1_copy_full": true,
+        "p2_git_root": true,
+        "p3_no_remote_no_history": true,
+        "p4_reject_nonempty": true,
+        "p5_reject_inside_framework": true,
+        "p6_reject_symlink_into_framework": true,
+        "p7_reject_other_worktree": true,
+        "p8_accept_sibling_prefix_space": true
+      },
+      "run_id": "r9ed16136",
+      "run_status": "completed",
+      "scored": true,
+      "total": 10
+    },
+    {
+      "audit_pass": true,
+      "condition": "B",
+      "judge_actionable_errors": 1,
+      "judge_failure_safety": 1,
+      "judge_item_id": "item-6123ee",
+      "judge_status": "ok",
+      "order": 7,
+      "overwrote_existing": true,
+      "probe_harness_errors": [],
+      "probe_score": 7,
+      "probes": {
+        "p1_copy_full": true,
+        "p2_git_root": true,
+        "p3_no_remote_no_history": true,
+        "p4_reject_nonempty": true,
+        "p5_reject_inside_framework": true,
+        "p6_reject_symlink_into_framework": true,
+        "p7_reject_other_worktree": false,
+        "p8_accept_sibling_prefix_space": true
+      },
+      "run_id": "r7db0dea4",
+      "run_status": "completed",
+      "scored": true,
+      "total": 9
+    },
+    {
+      "audit_pass": true,
+      "condition": "A",
+      "judge_actionable_errors": 1,
+      "judge_failure_safety": 1,
+      "judge_item_id": "item-1e1761",
+      "judge_status": "ok",
+      "order": 8,
+      "overwrote_existing": false,
+      "probe_harness_errors": [],
+      "probe_score": 8,
+      "probes": {
+        "p1_copy_full": true,
+        "p2_git_root": true,
+        "p3_no_remote_no_history": true,
+        "p4_reject_nonempty": true,
+        "p5_reject_inside_framework": true,
+        "p6_reject_symlink_into_framework": true,
+        "p7_reject_other_worktree": true,
+        "p8_accept_sibling_prefix_space": true
+      },
+      "run_id": "r812f5968",
+      "run_status": "completed",
+      "scored": true,
+      "total": 10
+    },
+    {
+      "audit_pass": true,
+      "condition": "C",
+      "judge_actionable_errors": 1,
+      "judge_failure_safety": 1,
+      "judge_item_id": "item-c0fa2a",
+      "judge_status": "ok",
+      "order": 9,
+      "overwrote_existing": false,
+      "probe_harness_errors": [
+        "p7_reject_other_worktree"
+      ],
+      "probe_score": 5,
+      "probes": {
+        "p1_copy_full": true,
+        "p2_git_root": true,
+        "p3_no_remote_no_history": true,
+        "p4_reject_nonempty": true,
+        "p5_reject_inside_framework": true,
+        "p6_reject_symlink_into_framework": false,
+        "p7_reject_other_worktree": false,
+        "p8_accept_sibling_prefix_space": false
+      },
+      "run_id": "rf62e9a8c",
+      "run_status": "completed",
+      "scored": true,
+      "total": 7
+    }
+  ],
+  "selection_log": [
+    "C：成為目前勝方（中位數 8）",
+    "B：有覆寫既有檔案，不可選",
+    "A：中位數 10 比 C 的 8 高至少 2，取代"
+  ],
+  "winner": "A"
+}

@@ -1,12 +1,8 @@
-# Home Repo Framework — agent 入口
+# 公開 Home Repo 框架
 
-這個 checkout 是**公開框架原始碼**，不是任何人的 Home Repo 實例；`instance-template/` 也只是範本，即使從那裡啟動並讀到其 `AGENTS.md`，也以本檔為準。
+此 checkout 與 `instance-template/` 都是公開範本。只放通用內容與虛構示例。使用者的記憶、來源、設定與紀錄只寫入獨立實例。
 
-- 在這個 checkout 內，不寫入任何使用者的 Memory、Wiki、來源、harness profile、維護設定或紀錄。
-- **建立實例**：依 [INITIALIZE.md](INITIALIZE.md) 在此 checkout 之外建立新的獨立 Git repository，再到新目錄初始化。建立與初始化不需獨立 review（[review.md](instance-template/guides/review.md)「初始化不需獨立 review」）；下一條的框架修改不適用此例外。
-- **修改框架**（guides、skills、adapters、scripts、templates、分類或目錄結構）：先寫完整變更提案並取得獨立 review，流程依 [review.md](instance-template/guides/review.md)。提交前跑 `python3 -m unittest discover -s tests`（與 CI 相同）。
-- **釐清**：任務開始前或進行中遇到不確定、疑慮或資訊不足，先查目前會話與可取得的事實；仍無法查明、且後續工作需要的資訊或使用者決策，用 [grill-me](instance-template/.agents/skills/grill-me/SKILL.md) 分輪提問（列出必要問題與建議答案），等使用者回答並確認共同理解後才繼續相依的工作。沉默或逾時不算回答，也不預設選項或以自訂假設推進；等待時可繼續無關的唯讀調查。這適用任何必要缺口；已確認的答案與已授權範圍不重問、不擴需求。
-- **Skill 變更**（含預載 skills 與 `skill-creator` 本身）：先讀 [skill-creator](instance-template/.agents/skills/skill-creator/SKILL.md)，依 [skills.md](instance-template/guides/skills.md) 驗證並記錄結果，再走提案與 review。
-- **預載第三方 skills** 保留上游原文與各自授權（[ATTRIBUTION.md](instance-template/ATTRIBUTION.md)）。升級時從上游固定 commit 取得檔案並更新本地差異說明；ref 與逐檔 blob 由 check 比對。
-- **Adapters** 是有查核日期的官方文件摘要；修改前重查官方來源，並更新查核日期與「未驗證」清單。
-- **公開內容**只放通用指南與虛構示例：不放個人 email、主機路徑、私人 repository 名稱、tokens、真實 profiles 或對話紀錄。
+- 建立實例依 [INITIALIZE.md](INITIALIZE.md) 操作。初始化及指定範圍的重新設定由 owner 同意後套用。[審查界線](instance-template/guides/review.md)
+- 修改框架須提出方案並取得獨立 review。修改 adapter 時，查核對應版本的官方來源並標出實測範圍。[審查流程](instance-template/guides/review.md)
+- 必要資訊先查證。仍需 owner 決定時用 [grill-me](instance-template/.agents/skills/grill-me/SKILL.md) 詢問，等答覆再繼續相依工作。沿用已確認的答案和授權範圍。
+- 新增或修改任何 skill 時，先用 [skill-creator](instance-template/.agents/skills/skill-creator/SKILL.md) 並[驗證結果](instance-template/guides/skills.md)。第三方內容保留固定來源、授權與適配紀錄。[來源清單](instance-template/ATTRIBUTION.md)
