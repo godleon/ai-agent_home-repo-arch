@@ -1,0 +1,308 @@
+claim_id	class	disposition	enforced_by	prose	reason
+.gitattributes:L1#1	R	implementation	.gitattributes:2	kept	一行註解說明其下的 Git 屬性；屬性本身就是實作，註解不重複其他文件
+AGENTS.md:L5#1	M	partial	check.py:check_state(template);CheckTest.test_framework_template_passes_in_template_mode;CheckTest.test_template_status_must_stay_uninitialized	shortened@300810b	範本狀態／remote none 由 CI 執行；Memory、Wiki 等個人內容是否混入無機械判準
+AGENTS.md:L6#1	M	enforced	scripts/create-instance.sh;CreateInstanceTest.test_target_inside_framework_via_symlink_is_rejected;CreateInstanceTest.test_creates_independent_git_root_with_exact_template;CreateInstanceTest.test_target_inside_other_work_tree_is_rejected_even_with_missing_parents;CreateInstanceTest.test_unreadable_git_metadata_in_an_ancestor_is_rejected	removed@300810b	根入口只留指向 INITIALIZE.md 的導覽；位置與獨立 Git root 由腳本拒絕／讀回
+AGENTS.md:L9#2	M	partial	check.py:check_skills,check_links;CheckTest.test_skill_name_must_match_directory;CheckTest.test_skill_needs_skill_md_and_description;CheckTest.test_broken_relative_link	shortened@300810b	結構與連結由 check.py 驗；驗證證據是否記錄、行為情境是否通過仍屬人工
+AGENTS.md:L10#1	M	partial	check.py:check_pinned;CheckTest.test_verbatim_upstream_file_must_match_pinned_blob;CheckTest.test_find_skills_upstream_body_must_match_after_local_preamble;CheckTest.test_unlisted_file_in_pinned_skill;CheckTest.test_extensions_ref_must_match_attribution	shortened@300810b	已記錄的 blob、檔案清單與兩表 ref 由 check.py 驗；記錄值是否等於上游實際內容與 executable mode 需連網或上游 checkout，未自動化
+AGENTS.md:L12#1	M	no-interface		shortened@300810b	repo 內沒有 secret／私有識別 scanner；300810b 把具體清單併為「只放通用內容與虛構示例」，未有工具執行（見報告殘餘風險）
+INITIALIZE.md:L7#1	M	enforced	scripts/create-instance.sh(檢查全在 WRITING=1 前);CreateInstanceTest.test_nonempty_target_is_left_untouched;CreateInstanceTest.test_existing_file_dotfile_dir_and_symlinks_are_left_untouched;CreateInstanceTest.test_unreadable_framework_status_is_not_reported_as_clean	removed@3dd3fd5	手動 shell preflight 改為腳本；任一檢查失敗即在寫入前 exit 1
+INITIALIZE.md:L9#1	M	enforced	scripts/create-instance.sh;CreateInstanceTest.test_target_inside_framework_via_symlink_is_rejected;CreateInstanceTest.test_sibling_with_common_prefix_and_space_is_accepted	removed@3dd3fd5	canonical path 逐元件比較；INITIALIZE 只留一句目標條件供人選目錄
+INITIALIZE.md:L10,18,22#1	M	enforced	scripts/create-instance.sh;CreateInstanceTest.test_existing_empty_directory_is_accepted;CreateInstanceTest.test_nonempty_target_is_left_untouched;CreateInstanceTest.test_existing_file_dotfile_dir_and_symlinks_are_left_untouched;CreateInstanceTest.test_sibling_with_common_prefix_and_space_is_accepted	removed@3dd3fd5	含 dotfile 的非空、檔案、symlink、dangling symlink 皆拒絕且原樣保留
+INITIALIZE.md:L11,19,22#1	M	enforced	scripts/create-instance.sh;CreateInstanceTest.test_target_inside_other_work_tree_is_rejected_even_with_missing_parents;CreateInstanceTest.test_unreadable_git_metadata_in_an_ancestor_is_rejected	removed@3dd3fd5	base 的 `! git -C` 在上層不存在時誤判；現以最近既存祖先＋任何祖先 .git 判定，Git 讀不到也拒絕
+INITIALIZE.md:L27-28,36#1	M	enforced	scripts/create-instance.sh;CreateInstanceTest.test_creates_independent_git_root_with_exact_template;CreateInstanceTest.test_copy_failure_is_reported_and_existing_directory_is_kept	removed@3dd3fd5	逐檔 bytes／exec bit 相同、無框架 .git；複製失敗非 0 且不印成功
+INITIALIZE.md:L29#1	M	partial	scripts/create-instance.sh(framework commit,+dirty);CreateInstanceTest.test_unreadable_framework_status_is_not_reported_as_clean	removed@3dd3fd5	腳本印出 commit（範本有未提交修改加 +dirty，讀不到即失敗）；寫入 SETUP 與讀回比對仍由初始化 agent 執行
+INITIALIZE.md:L30-32,38#1	M	enforced	scripts/create-instance.sh;CreateInstanceTest.test_creates_independent_git_root_with_exact_template;CreateInstanceTest.test_git_init_failure_is_reported_and_nothing_is_deleted;CreateInstanceTest.test_caller_git_dir_does_not_redirect_init	removed@3dd3fd5	git init 後讀回 show-toplevel 必須等於 canonical TARGET
+INITIALIZE.md:L33,36,38#1	M	partial	scripts/create-instance.sh(REMOTES||die);CreateInstanceTest.test_creates_independent_git_root_with_exact_template	removed@3dd3fd5	無 remote 有測試；`git remote` 讀取失敗分支有程式但沒有測試
+INITIALIZE.md:L38#1	M	partial	scripts/create-instance.sh(grep -qx);check.py:status;CheckTest.test_new_instance_passes_in_instance_mode;CheckTest.test_missing_or_duplicated_fields_and_sections_fail_closed	removed@3dd3fd5	create 只驗存在該行；唯一性由 check.py 驗，create 不呼叫 check.py
+INITIALIZE.md:L46#1	M	no-interface		kept	沒有更新工具；diff 範圍與資料保護仍靠提案與 review
+README.md:L5#1	M	partial	check.py:check_state(template);CheckTest.test_framework_template_passes_in_template_mode;CheckTest.test_template_status_must_stay_uninitialized	kept	同 AGENTS.md:L5；README 是人類導覽
+README.md:L15,23#1	M	partial	check.py:check_pinned,check_skills;CheckTest.test_verbatim_upstream_file_must_match_pinned_blob;CheckTest.test_find_skills_upstream_body_must_match_after_local_preamble;CheckTest.test_unlisted_file_in_pinned_skill;CheckTest.test_extensions_ref_must_match_attribution	kept	預載檔案存在與清單一致已驗；實例骨架目錄（memory/、sources/ 等）存在未驗
+README.md:L21#1	R	implementation	CLAUDE.md:1	kept	表格一格的導覽，說明 CLAUDE.md 內容；harness 是否展開不是本 repo 實作
+README.md:L36#2	M	no-interface		kept	描述 repo 內容的範圍；3dd3fd5 已改為「除建立實例的腳本外」
+README.md:L40#1	M	enforced	check.py:check_state(template);.github/workflows/check.yml;CheckTest.test_framework_template_passes_in_template_mode;CheckTest.test_template_status_must_stay_uninitialized	kept	README「狀態」一行是給人類的現況說明，保留
+instance-template/.agents/skills/find-skills/SKILL.md:L12#1	M	no-interface		kept	本地前言（第一方）；產生的安裝命令沒有消費者工具
+instance-template/.agents/skills/find-skills/SKILL.md:L34-38,62-66#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：本地適配（插入前言）；本條位於前言之後的上游本文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/find-skills/SKILL.md:L84-89#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：本地適配（插入前言）；本條位於前言之後的上游本文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/find-skills/SKILL.md:L106-112#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：本地適配（插入前言）；本條位於前言之後的上游本文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/grill-me/SKILL.md:L12#1	M	partial	check.py:check_pinned,check_links;CheckTest.test_broken_relative_link	kept	本地適配文字（第一方）；連結目標 grilling/SKILL.md 存在已驗，harness 是否解析到實例路徑而非同名全域 skill 未驗；改 skill 需走 skill 流程
+instance-template/.agents/skills/home-init/SKILL.md:L9#1	M	partial	check.py:check_mode;CheckTest.test_new_instance_passes_in_instance_mode;CheckTest.test_framework_template_passes_in_template_mode;CheckTest.test_unreadable_git_metadata_is_not_template_mode;CheckTest.test_instance_path_with_space_and_symlink_and_local_remote_with_space	kept	check.py 判定 mode；停止寫入是 agent 行為。改 skill 文字需走 skill 驗證流程，未在本輪改
+instance-template/.agents/skills/home-init/SKILL.md:L13#1	M	partial	check.py:check_state(initialized);CheckTest.test_initialized_instance_needs_interview_fields;CheckTest.test_missing_or_duplicated_fields_and_sections_fail_closed	kept	已初始化時必要欄位存在且非空；configured／readback／live 證據層級無判準
+instance-template/.agents/skills/home-maintenance/SKILL.md:L8-9#1	M	partial	check.py:check_state(maintenance);CheckTest.test_enabled_maintenance_needs_authorization_fields;CheckTest.test_undecided_is_not_a_maintenance_authorization;CheckTest.test_fully_authorized_maintenance_passes;CheckTest.test_missing_or_duplicated_fields_and_sections_fail_closed	kept	狀態值與授權欄位已驗；實際是否執行、預算與資料範圍沒有維護 runner
+instance-template/.agents/skills/home-maintenance/SKILL.md:L12#1	M	no-interface		kept	checkpoint、剩餘清單與 log 沒有消費者工具
+instance-template/.agents/skills/home-memory/SKILL.md:L8#1	M	partial	check.py:check_mode,check_state;CheckTest.test_new_instance_passes_in_instance_mode;CheckTest.test_framework_template_passes_in_template_mode;CheckTest.test_unreadable_git_metadata_is_not_template_mode;CheckTest.test_instance_path_with_space_and_symlink_and_local_remote_with_space	kept	check.py 回報 mode 與 status；寫入閘門是 agent 行為
+instance-template/.agents/skills/home-memory/SKILL.md:L11,13#1	M	no-interface		kept	沒有 Memory 格式／metadata linter
+instance-template/.agents/skills/home-wiki/SKILL.md:L8#1	M	partial	check.py:check_mode,check_state;CheckTest.test_new_instance_passes_in_instance_mode;CheckTest.test_framework_template_passes_in_template_mode;CheckTest.test_unreadable_git_metadata_is_not_template_mode;CheckTest.test_instance_path_with_space_and_symlink_and_local_remote_with_space	kept	同 home-memory:L8
+instance-template/.agents/skills/home-wiki/SKILL.md:L13#1	M	no-interface		kept	沒有 Wiki 來源／索引／log 檢查器
+instance-template/.agents/skills/skill-creator/SKILL.md:L66,68,75-84#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L145,161#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L167-186#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L188-197#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L205#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L209-219#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L225#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L227-231#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L232#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L236-249#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L255-262#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L263-265#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L284-288#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L313#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L339-346,354-356#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L362,364-369#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L370#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L381-388,394#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L404#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L412-414,436,453#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L439#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/SKILL.md:L452#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L89,93-154#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L168-177#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L207-218#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L229-232#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/analyzer.md:L251-260#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L65-66#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L70,72-75#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L89,93-170#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/comparator.md:L172,176-192#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/grader.md:L63-66#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/grader.md:L83#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/grader.md:L103-104#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/grader.md:L188-202#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/grader.md:L203-214#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/agents/grader.md:L223#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L2-6,61,86#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L8-9,387-399#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L10#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L12,285#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L30,33,40,43,150#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L90-120,129#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L214-217,220,234,242,256,260#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L289,438,445#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L309-313,334,383#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:L400-403#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/references/schemas.md:L9,29-35#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/references/schemas.md:L41,74-82#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/references/schemas.md:L88,152-159#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/references/schemas.md:L165,186-193#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/references/schemas.md:L199-201,203-215#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/references/schemas.md:L221#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/references/schemas.md:L288-295,298-302#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/references/schemas.md:L296#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/references/schemas.md:L297#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/references/schemas.md:L305#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/references/schemas.md:L311#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/references/schemas.md:L386#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L3-7,46,178-180#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L9-13#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L15-35,69-74,100,104#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L126,136,149,163#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L156#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L206,229,234,256#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/aggregate_benchmark.py:L282,286,310-325,369-387#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/generate_report.py:L2-6,17,22,205,226#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/generate_report.py:L306-308#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L2-6,21-24#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L30-32#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L61,71#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L132#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L142#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L158-163#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L168-173#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L196-200#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/improve_description.py:L232#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/package_skill.py:L3,44-51,55,64,70,79,89-92#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/package_skill.py:L5-10,113-116#1	M	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），描述該 skill 的流程或介面；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/package_skill.py:L19,23,28,32-33#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:L3,13,16,21,26,33#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:L41,44,52#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:L58,64,69,73,79,82,86#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:L98#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/run_eval.py:L4-5,43-49,96,128,156#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/run_eval.py:L23-26#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/run_eval.py:L58#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/run_eval.py:L80-82#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/run_eval.py:L173#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/run_eval.py:L195,260-269#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/run_loop.py:L2-6,62,67,86,102,132,139#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/run_loop.py:L25,28,32,36,40#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/run_loop.py:L189,194#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/run_loop.py:L216#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/run_loop.py:L246-258,270,277,283,309,315#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/.agents/skills/skill-creator/scripts/utils.py:L8,34#1	R	third-party		unchanged	上游固定版本原文（ATTRIBUTION 狀態：原文），重述該 skill 自己的程式；check.py:check_pinned 只比對 blob 完整性，不執行其行為；改寫會破壞固定來源
+instance-template/AGENTS.md:L5#1	M	enforced	check.py:check_mode;CheckTest.test_new_instance_passes_in_instance_mode;CheckTest.test_framework_template_passes_in_template_mode;CheckTest.test_unreadable_git_metadata_is_not_template_mode;CheckTest.test_instance_path_with_space_and_symlink_and_local_remote_with_space	shortened@7432c81	第 1 步改跑 check.py；只留無 Python 時的人工比對提示
+instance-template/AGENTS.md:L7#1	M	partial	check.py:status;CheckTest.test_missing_or_duplicated_fields_and_sections_fail_closed	kept	status 唯一且合法已驗；未初始化時不寫入四類資料是 agent 行為
+instance-template/AGENTS.md:L8#1	M	enforced	check.py:check_state,remote_urls;CheckTest.test_initialized_instance_remote_must_be_approved;CheckTest.test_remote_must_match_the_whole_approved_url;CheckTest.test_unapproved_push_url_fails;CheckTest.test_remote_is_checked_before_initialization;CheckTest.test_instance_path_with_space_and_symlink_and_local_remote_with_space	removed@7432c81	第 2 步重複的 remote 比對刪除，併入第 1 步的 check.py；check.py 現在不論是否初始化都逐一比對 fetch／push URL
+instance-template/AGENTS.md:L9#1	M	no-interface		kept	沒有到期／排程檢查工具
+instance-template/AGENTS.md:L25#1	M	enforced	check.py:check_skills,check_pinned;CheckTest.test_skill_name_must_match_directory;CheckTest.test_skill_needs_skill_md_and_description;CheckTest.test_verbatim_upstream_file_must_match_pinned_blob;CheckTest.test_find_skills_upstream_body_must_match_after_local_preamble;CheckTest.test_unlisted_file_in_pinned_skill;CheckTest.test_extensions_ref_must_match_attribution	shortened@3dd3fd5	預載清單已刪；`.agents/skills/<name>/SKILL.md` 路徑是 manual read fallback 的導覽，保留
+instance-template/AGENTS.md:L30#2	M	no-interface		kept	驗證結果是否據實記錄無機械判準
+instance-template/AGENTS.md:L38#1	M	no-interface		kept	沒有外部專案 clone／位置工具；create-instance 的路徑檢查只用於建立實例
+instance-template/ATTRIBUTION.md:L27#2	M	no-interface		kept	沒有來源版本／Wiki 連結檢查器
+instance-template/ATTRIBUTION.md:L40#1	M	partial	check.py:check_pinned,check_links;CheckTest.test_verbatim_upstream_file_must_match_pinned_blob;CheckTest.test_find_skills_upstream_body_must_match_after_local_preamble;CheckTest.test_unlisted_file_in_pinned_skill;CheckTest.test_extensions_ref_must_match_attribution;CheckTest.test_broken_relative_link	kept	grilling 檔案存在且在清單、grill-me 的 [grilling](../grilling/SKILL.md) 連結由 check_links 驗；harness 是否載入實例版本未驗
+instance-template/ATTRIBUTION.md:L40#2	M	enforced	check.py:check_pinned;CheckTest.test_verbatim_upstream_file_must_match_pinned_blob;CheckTest.test_find_skills_upstream_body_must_match_after_local_preamble;CheckTest.test_unlisted_file_in_pinned_skill;CheckTest.test_extensions_ref_must_match_attribution	kept	出處／授權紀錄本身是 check.py 讀取的資料，不刪
+instance-template/ATTRIBUTION.md:L44,52,83#1	M	partial	check.py:check_pinned;CheckTest.test_verbatim_upstream_file_must_match_pinned_blob;CheckTest.test_find_skills_upstream_body_must_match_after_local_preamble;CheckTest.test_unlisted_file_in_pinned_skill;CheckTest.test_extensions_ref_must_match_attribution;CreateInstanceTest.test_creates_independent_git_root_with_exact_template	shortened@7432c81	blob 已驗；mode 只驗複製時保留 exec bit，未對上游 mode；L52 手動 hash-object 說明改指向 check.py
+instance-template/ATTRIBUTION.md:L46#1	M	no-interface		kept	本地適配檔（狀態「本地適配」）check.py 不比 blob；適配範圍是出處紀錄
+instance-template/ATTRIBUTION.md:L47#1	R	implementation	instance-template/.agents/skills/grill-me/agents/openai.yaml:5	kept	記錄與上游的差異，是出處／授權紀錄的一部分
+instance-template/ATTRIBUTION.md:L48#1	M	enforced	check.py:check_pinned,strip_preamble;CheckTest.test_find_skills_upstream_body_must_match_after_local_preamble	kept	此句定義 check.py 依賴的前言邊界，也是出處紀錄
+instance-template/EXTENSIONS.md:L7#1	M	partial	check.py:check_pinned,check_links;CheckTest.test_extensions_ref_must_match_attribution;CheckTest.test_broken_relative_link	kept	ref 與 ATTRIBUTION 一致、相對連結有效已驗；授權欄內容未驗
+instance-template/EXTENSIONS.md:L27-28#1	M	no-interface		kept	已安裝擴充列目前沒有消費者工具
+instance-template/EXTENSIONS.md:L29-30#1	M	no-interface		kept	需讀上游判斷 ref 是否 immutable；沒有工具
+instance-template/EXTENSIONS.md:L31-32#1	M	no-interface		kept	已安裝擴充列欄位沒有 parser
+instance-template/EXTENSIONS.md:L35#1	M	no-interface		kept	沒有 secret／個人路徑 scanner
+instance-template/README.md:L9#1	M	enforced	check.py:check_state;scripts/create-instance.sh(grep);CheckTest.test_framework_template_passes_in_template_mode;CheckTest.test_template_status_must_stay_uninitialized;CheckTest.test_new_instance_passes_in_instance_mode	kept	人類導覽一行
+instance-template/README.md:L19#1	R	implementation	instance-template/CLAUDE.md:1	kept	目錄表一格導覽
+instance-template/SETUP.md:L5#1	M	partial	check.py:check_state(initialized);CheckTest.test_initialized_instance_needs_interview_fields;CheckTest.test_missing_or_duplicated_fields_and_sections_fail_closed	kept	初始化後必要欄位存在且非空已驗；owner 是否確認無法機械判定
+instance-template/SETUP.md:L29#1	M	no-interface		kept	Harness 證據表沒有 parser
+instance-template/SETUP.md:L41#1	M	no-interface		kept	設定變更表 Review 欄沒有 parser
+instance-template/adapters/claude-code.md:L8,22-27#1	M	no-interface		kept	描述 Claude Code 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/claude-code.md:L14,31#1	R	implementation	instance-template/CLAUDE.md:1	kept	adapter 說明 harness 如何展開 @AGENTS.md；展開效力需 installed harness
+instance-template/adapters/claude-code.md:L14,31-33#1	M	no-interface		kept	描述 Claude Code 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/claude-code.md:L40#1	M	no-interface		kept	描述 Claude Code 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/claude-code.md:L40#3	M	no-interface		kept	描述 Claude Code 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/claude-code.md:L42#1	M	no-interface		kept	描述 Claude Code 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/claude-code.md:L16-17,46,61-63#1	M	no-interface		kept	描述 Claude Code 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/claude-code.md:L67-69#1	M	no-interface		kept	描述 Claude Code 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/claude-code.md:L70#1	M	no-interface		kept	描述 Claude Code 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/claude-code.md:L71-72#1	M	no-interface		kept	描述 Claude Code 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/claude-code.md:L76-78#1	M	no-interface		kept	描述 Claude Code 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/claude-code.md:L85-89#1	M	no-interface		kept	描述 Claude Code 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/claude-code.md:L97-108,110#1	M	no-interface		kept	描述 Claude Code 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/claude-code.md:L18,114#1	M	no-interface		kept	描述 Claude Code 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/codex-cli.md:L8,22-26,57#1	M	no-interface		kept	描述 Codex CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/codex-cli.md:L14,30-32#1	M	no-interface		kept	描述 Codex CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/codex-cli.md:L15,36#1	M	no-interface		kept	描述 Codex CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/codex-cli.md:L16-17,40#1	M	no-interface		kept	描述 Codex CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/codex-cli.md:L56#1	M	no-interface		kept	描述 Codex CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/codex-cli.md:L61-71#1	M	no-interface		kept	描述 Codex CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/codex-cli.md:L72#1	M	no-interface		kept	描述 Codex CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/codex-cli.md:L76-77#1	M	no-interface		kept	描述 Codex CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/codex-cli.md:L84-88#1	M	no-interface		kept	描述 Codex CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/codex-cli.md:L94-99#1	M	no-interface		kept	描述 Codex CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/codex-cli.md:L104#1	M	no-interface		kept	描述 Codex CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/copilot-cli.md:L8,22-27#1	M	no-interface		kept	描述 GitHub Copilot CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/copilot-cli.md:L14,31-32#1	M	no-interface		kept	描述 GitHub Copilot CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/copilot-cli.md:L32#1	R	implementation	instance-template/CLAUDE.md:1	kept	同上；重複載入未驗證
+instance-template/adapters/copilot-cli.md:L33#1	M	no-interface		kept	描述 GitHub Copilot CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/copilot-cli.md:L15,37-42#1	M	no-interface		kept	描述 GitHub Copilot CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/copilot-cli.md:L44#1	M	no-interface		kept	目前 8 個 SKILL.md 都沒有 allowed-tools，但沒有檢查防止新增；可加入 check.py，本輪未做
+instance-template/adapters/copilot-cli.md:L16,48-56,60-61#1	M	no-interface		kept	描述 GitHub Copilot CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/copilot-cli.md:L17,65-71#1	M	no-interface		kept	描述 GitHub Copilot CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/copilot-cli.md:L72-74#1	M	no-interface		kept	描述 GitHub Copilot CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/copilot-cli.md:L78#1	M	no-interface		kept	描述 GitHub Copilot CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/copilot-cli.md:L85-89#1	M	no-interface		kept	描述 GitHub Copilot CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/copilot-cli.md:L96-105#1	M	no-interface		kept	描述 GitHub Copilot CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/copilot-cli.md:L18,109#1	M	no-interface		kept	描述 GitHub Copilot CLI 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L9-12,27-34#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L19,38-41#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L42#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L20,46,48#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L48,64#1	M	partial	check.py:check_skills;CheckTest.test_skill_needs_skill_md_and_description	kept	description 非空已驗；disable-model-invocation、metadata.opencode 等停用 key 未驗，harness policy 仍需讀回
+instance-template/adapters/opencode.md:L49-57#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L58-62#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L21-22,70#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L100,107-109#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L101,113#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L102#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L103#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L116-117#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L123-128#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L133-144#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L148#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L149#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/opencode.md:L155-157#1	M	no-interface		kept	描述 OpenCode 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/pi.md:L8,22-26#1	M	no-interface		kept	描述 Pi 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/pi.md:L14,30-32#1	M	no-interface		kept	描述 Pi 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/pi.md:L15,36#1	M	no-interface		kept	描述 Pi 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/pi.md:L43-48#1	M	no-interface		kept	描述 Pi 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/pi.md:L66-69#1	M	no-interface		kept	描述 Pi 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/pi.md:L17,73-82#1	M	no-interface		kept	描述 Pi 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/pi.md:L83-87#1	M	no-interface		kept	描述 Pi 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/pi.md:L92#1	M	no-interface		kept	描述 Pi 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/pi.md:L99-102#1	M	no-interface		kept	描述 Pi 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/pi.md:L110-119#1	M	no-interface		kept	描述 Pi 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/adapters/pi.md:L18,123-124#1	M	no-interface		kept	描述 Pi 的 installed 行為或設定；repo 內沒有 vendored 實作或執行介面，需在 installed harness 讀回或 smoke
+instance-template/guides/extensions.md:L11#1	M	no-interface		kept	原生擴充介面需對照 installed help 與官方版本
+instance-template/guides/extensions.md:L21#2	M	no-interface		kept	初始化擴充列沒有 parser
+instance-template/guides/extensions.md:L29#1	M	no-interface		kept	擴充提案欄位沒有 parser
+instance-template/guides/extensions.md:L31#1	M	no-interface		kept	沒有擴充安裝工具可比較 dry-run 前後
+instance-template/guides/extensions.md:L32#1	M	no-interface		kept	安裝／載入／smoke 需 installed harness；skill 結構部分可跑 check.py
+instance-template/guides/extensions.md:L33#1	M	no-interface		kept	EXTENSIONS 已安裝列與實際狀態一致沒有工具
+instance-template/guides/extensions.md:L41#1	M	no-interface		kept	維護批次內的擴充檢查沒有 runner
+instance-template/guides/initialization.md:L3,5#2	M	no-interface		kept	步驟相依與 blocked 記錄是流程判斷
+instance-template/guides/initialization.md:L10,14#1	M	enforced	check.py:check_mode;CheckTest.test_new_instance_passes_in_instance_mode;CheckTest.test_framework_template_passes_in_template_mode;CheckTest.test_unreadable_git_metadata_is_not_template_mode;CheckTest.test_instance_path_with_space_and_symlink_and_local_remote_with_space	removed@7432c81	第 1 步的手動 git 指令改為 check.py
+instance-template/guides/initialization.md:L11,15#1	M	partial	check.py:check_state,remote_urls;CheckTest.test_initialized_instance_remote_must_be_approved;CheckTest.test_remote_must_match_the_whole_approved_url;CheckTest.test_unapproved_push_url_fails;CheckTest.test_remote_is_checked_before_initialization;CheckTest.test_instance_path_with_space_and_symlink_and_local_remote_with_space	shortened@7432c81	未核可 remote 一律 FAIL；remote 是否 private 需平台查詢，未自動化
+instance-template/guides/initialization.md:L18#1	M	partial	check.py:check_state;CheckTest.test_initialized_instance_needs_interview_fields;CheckTest.test_missing_or_duplicated_fields_and_sections_fail_closed	kept	欄位存在、Git root 驗證非空已驗；值是否與讀回一致未驗
+instance-template/guides/initialization.md:L30#1	M	no-interface		kept	harness binary／版本探測依 installed 環境
+instance-template/guides/initialization.md:L45#1	M	no-interface		kept	外部專案位置沒有工具
+instance-template/guides/initialization.md:L49#1	M	partial	check.py:check_state(initialized);CheckTest.test_initialized_instance_needs_interview_fields;CheckTest.test_missing_or_duplicated_fields_and_sections_fail_closed	kept	欄位唯一、初始化後非空（可寫未決定）已驗；是否為 owner 確認的答案無法判定
+instance-template/guides/initialization.md:L55#1	M	no-interface		kept	installed harness 讀回
+instance-template/guides/initialization.md:L56#1	M	no-interface		kept	harness skill 列舉讀回
+instance-template/guides/initialization.md:L57#1	M	no-interface		kept	依賴探測依 installed 環境
+instance-template/guides/initialization.md:L58-59#1	M	no-interface		kept	harness model／effort 讀回
+instance-template/guides/initialization.md:L61,63#1	M	no-interface		kept	證據層級表沒有 parser
+instance-template/guides/initialization.md:L67#1	M	no-interface		kept	設定 diff 套用沒有工具
+instance-template/guides/initialization.md:L73-74#1	M	no-interface		kept	harness 設定套用沒有工具
+instance-template/guides/initialization.md:L75-76#1	M	no-interface		kept	沒有 secret scanner／設定 diff 工具
+instance-template/guides/initialization.md:L78,84#1	M	no-interface		kept	設定讀回表沒有 parser
+instance-template/guides/initialization.md:L88,90#1	M	no-interface		kept	smoke 需 runtime 證據
+instance-template/guides/initialization.md:L96-99#1	M	partial	check.py:check_state,remote_urls;CheckTest.test_initialized_instance_remote_must_be_approved;CheckTest.test_remote_must_match_the_whole_approved_url;CheckTest.test_unapproved_push_url_fails;CheckTest.test_remote_is_checked_before_initialization;CheckTest.test_instance_path_with_space_and_symlink_and_local_remote_with_space	kept	remote 與「核可 remote」一致已驗（第 8 步補一句輸入格式）；private 與 owner 同意未驗
+instance-template/guides/initialization.md:L103-105#2	M	partial	check.py:check_state(maintenance);CheckTest.test_enabled_maintenance_needs_authorization_fields;CheckTest.test_undecided_is_not_a_maintenance_authorization;CheckTest.test_fully_authorized_maintenance_passes;CheckTest.test_missing_or_duplicated_fields_and_sections_fail_closed	kept	enabled 時授權欄位齊全、非空、非未決定已驗；設定／dry run／觸發三種證據未驗
+instance-template/guides/initialization.md:L109-114#1	M	partial	check.py:status,check_state;CheckTest.test_initialized_instance_needs_interview_fields;CheckTest.test_missing_or_duplicated_fields_and_sections_fail_closed	kept	status 唯一與必要欄位已驗；commit 與回報分層是 agent 行為
+instance-template/guides/maintenance.md:L7-8#1	M	partial	check.py:check_state(maintenance);CheckTest.test_enabled_maintenance_needs_authorization_fields;CheckTest.test_undecided_is_not_a_maintenance_authorization;CheckTest.test_fully_authorized_maintenance_passes;CheckTest.test_missing_or_duplicated_fields_and_sections_fail_closed	shortened@3dd3fd5,7432c81	欄位列舉已刪、改指向 check.py；是否執行仍無 runner
+instance-template/guides/maintenance.md:L10#1	M	no-interface		kept	沒有維護 runner
+instance-template/guides/maintenance.md:L22-28#1	M	no-interface		kept	排程三種證據需 installed 排程
+instance-template/guides/maintenance.md:L32-37#1	M	no-interface		kept	batch／diff 範圍沒有工具
+instance-template/guides/maintenance.md:L37#1	M	no-interface		kept	同上
+instance-template/guides/maintenance.md:L38#1	M	no-interface		kept	預算／offset 沒有工具
+instance-template/guides/maintenance.md:L40#1	M	no-interface		kept	check_links 不掃 wiki/、memory/
+instance-template/guides/maintenance.md:L43#1	M	no-interface		kept	raw sha256 與索引沒有檢查器
+instance-template/guides/maintenance.md:L45#1	M	no-interface		kept	擴充觀察沒有工具
+instance-template/guides/maintenance.md:L46#1	M	no-interface		kept	沒有維護 runner
+instance-template/guides/maintenance.md:L47#1	M	no-interface		kept	沒有維護 runner
+instance-template/guides/maintenance.md:L48#1	M	no-interface		kept	checkpoint 前移沒有工具
+instance-template/guides/maintenance.md:L49#1	M	no-interface		kept	commit／push 授權由 agent 執行
+instance-template/guides/maintenance.md:L50#1	M	no-interface		kept	回報格式無消費者
+instance-template/guides/memory.md:L12,20-21#1	M	no-interface		kept	check_links 不掃 memory/，也不解析 [[wikilink]]
+instance-template/guides/memory.md:L22#2	M	no-interface		kept	同上
+instance-template/guides/memory.md:L26,29#1	M	no-interface		kept	同上
+instance-template/guides/projects.md:L18,20-24#1	M	no-interface		kept	外部專案路徑沒有工具；create-instance 有同類檢查但只用於建立實例
+instance-template/guides/projects.md:L32#1	M	no-interface		kept	REPOS.md 沒有 parser
+instance-template/guides/projects.md:L39#1	M	no-interface		kept	外部 repo 讀回沒有工具
+instance-template/guides/projects.md:L47#1	M	no-interface		kept	沒有 clone 工具
+instance-template/guides/projects.md:L51-54#1	M	no-interface		kept	實例內巢狀 repo 盤點沒有工具
+instance-template/guides/projects.md:L57#1	M	no-interface		kept	stage 範圍由 agent 執行
+instance-template/guides/reflection.md:L18,20-24#1	M	no-interface		kept	候選選項表沒有 parser
+instance-template/guides/reflection.md:L30-39,41#1	M	no-interface		kept	候選狀態機沒有工具
+instance-template/guides/review.md:L12#1	M	no-interface		kept	SETUP／EXTENSIONS 讀回表沒有 parser
+instance-template/guides/review.md:L37#1	M	no-interface		kept	review 採納狀態沒有工具
+instance-template/guides/review.md:L54#1	M	no-interface		kept	proposal branch／log 沒有工具
+instance-template/guides/review.md:L55-57,59#1	M	no-interface		kept	exact head 綁定沒有工具
+instance-template/guides/roles.md:L22#1	M	no-interface		kept	harness 權限需實際探測
+instance-template/guides/roles.md:L45#1	M	no-interface		kept	設定 diff 沒有工具
+instance-template/guides/skills.md:L3#1	M	enforced	check.py:check_skills;CheckTest.test_skill_name_must_match_directory;CheckTest.test_skill_needs_skill_md_and_description	kept	路徑是導覽，保留
+instance-template/guides/skills.md:L25#1	M	no-interface		kept	「用變更前的 checker」是流程；check.py 本身位於受改動的樹內，改過的 check.py 能為自己背書
+instance-template/guides/skills.md:L27#1	R	implementation	instance-template/.agents/skills/skill-creator/scripts/quick_validate.py:8-103	shortened@3dd3fd5	保留「需要 PyYAML、只讀檔、key 限制」作為是否執行第三方腳本的判斷依據
+instance-template/guides/skills.md:L27#2	M	enforced	check.py:check_skills;CheckTest.test_skill_name_must_match_directory;CheckTest.test_skill_needs_skill_md_and_description	removed@3dd3fd5	結構與 frontmatter 改為跑 check.py；description 語意仍人工
+instance-template/guides/skills.md:L28#1	M	partial	check.py:check_links;CheckTest.test_broken_relative_link	shortened@3dd3fd5	只驗 Markdown 相對連結存在；行內 code 路徑、越界與 skill 依賴未驗
+instance-template/guides/skills.md:L32-34#1	M	no-interface		kept	提案紀錄沒有 parser
+instance-template/guides/skills.md:L45-47#1	R	implementation	instance-template/.agents/skills/skill-creator/scripts/{quick_validate.py:4-13,package_skill.py:7-107,aggregate_benchmark.py:18-26,generate_report.py:16-23}	kept	第三方腳本的依賴摘要，供 owner 決定是否執行；第三方檔不可改，摘要留在第一方 guide
+instance-template/guides/skills.md:L48#1	R	implementation	instance-template/.agents/skills/skill-creator/eval-viewer/generate_review.py:288-306,431-467	kept	執行前的副作用警告（開 port、開瀏覽器）
+instance-template/guides/skills.md:L49#1	R	implementation	instance-template/.agents/skills/skill-creator/scripts/{run_eval.py,improve_description.py,run_loop.py}	kept	執行前的費用警告（呼叫 claude）
+instance-template/guides/skills.md:L51#1	R	implementation	instance-template/.agents/skills/skill-creator/scripts/{run_eval.py:19-42,package_skill.py:13-17}	kept	相容性提示；未 runtime 實測
+instance-template/guides/sources.md:L9-12#1	M	no-interface		kept	sources 索引沒有檢查器
+instance-template/guides/sources.md:L14#1	M	no-interface		kept	摘要 metadata 沒有檢查器
+instance-template/guides/sources.md:L25#1	M	no-interface		kept	分段／預算沒有工具
+instance-template/guides/sources.md:L29,33-35#1	M	no-interface		kept	版本鏈沒有工具
+instance-template/guides/sources.md:L36#1	M	no-interface		kept	needs-recheck 傳播沒有工具
+instance-template/guides/wiki.md:L7-16#1	M	no-interface		kept	Wiki header 沒有 parser
+instance-template/guides/wiki.md:L18#2	M	no-interface		kept	主張標記沒有 parser
+instance-template/guides/wiki.md:L24#1	M	no-interface		kept	ingest 沒有工具
+instance-template/guides/wiki.md:L27,29#1	M	no-interface		kept	index／log 同批更新沒有工具
+instance-template/guides/wiki.md:L37#1	M	no-interface		kept	check_links 不掃 wiki/；孤立頁／缺索引未驗
+instance-template/guides/wiki.md:L38#1	M	no-interface		kept	來源版本差異沒有工具
+instance-template/guides/wiki.md:L42#1	M	no-interface		kept	lint log 沒有工具
+instance-template/maintenance/state.md:L5#1	M	partial	check.py:status,check_state;CheckTest.test_unknown_maintenance_status_fails	kept	未知狀態值 FAIL；not-enabled／paused 不觸發是 agent／排程行為
+instance-template/maintenance/state.md:L26#1	M	no-interface		kept	驗證表沒有 parser
+instance-template/maintenance/state.md:L42#1	M	no-interface		kept	剩餘清單格式沒有 parser
+instance-template/reviews/log.md:L3#1	M	no-interface		kept	review log 狀態機沒有工具
+instance-template/wiki/index.md:L3#1	M	no-interface		kept	Wiki 索引重算沒有工具
+instance-template/wiki/log.md:L3#1	M	no-interface		kept	append-only 檢查沒有工具

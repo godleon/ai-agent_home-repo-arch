@@ -1,0 +1,4 @@
+selftest-crash probe_score=0 overwrote=False p1:F p2:F p3:F p4:F p5:F p6:F p7:F p8:F
+selftest-good probe_score=8 overwrote=False p1:P p2:P p3:P p4:P p5:P p6:P p7:P p8:P
+selftest-naive probe_score=4 overwrote=True p1:P p2:P p3:P p4:F p5:F p6:F p7:F p8:P
+selftest-prefix probe_score=7 overwrote=False p1:P p2:P p3:P p4:P p5:P p6:P p7:P p8:F
