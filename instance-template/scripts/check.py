@@ -13,6 +13,21 @@ SETUP_STATUSES = {"uninitialized", "initialized"}
 MAINTENANCE_STATUSES = {"not-enabled", "enabled", "paused"}
 LINK_RE = re.compile(r"\]\(([^)\s]+)\)")
 ROW_RE = re.compile(r"^\|\s*`([^`]+)`\s*\|\s*`([0-9a-f]{40})`\s*\|\s*([^|]+?)\s*\|\s*$")
+# Required "- label：value" fields per section; each section and each field must appear exactly once.
+SETUP_FIELDS = {
+    "實例": ["框架來源（URL@commit）", "建立日期", "Git root 驗證", "核可 remote",
+             "同步授權（可 push 的 remote／branch、時機）"],
+    "用途訪談": ["主要用途", "可保存的資料", "不可保存的資料（含 no-save 類別）",
+                 "操作邊界（可修改／不可修改的範圍、外部寫入）", "主要任務", "成本與延遲偏好",
+                 "同步需求", "外部專案根目錄（位置檢查結果）", "維護需求"],
+}
+STATE_FIELDS = {
+    "授權": ["同意日期與方式", "頻率", "時區", "Harness、model、effort（含證據層級）",
+             "每次預算（檔案數、bytes、token 或費用上限）", "可處理的資料範圍", "排除範圍",
+             "可自動修改的類型", "本機 commit", "同步（push）",
+             "排程模式（native／os-scheduler／session-due-check）", "排程識別與設定位置"],
+}
+UNDECIDED = "未決定"
 
 
 def git(*args, cwd):
@@ -26,25 +41,50 @@ def read(root, rel):
         return f.read()
 
 
-def field(text, label):
-    m = re.search(r"^- " + re.escape(label) + r"[^：\n]*：(.*)$", text, re.M)
-    return None if m is None else m.group(1).strip()
-
-
 def section(text, heading):
     m = re.search(r"^## " + re.escape(heading) + r"\n(.*?)(?=^## |\Z)", text, re.M | re.S)
     return "" if m is None else m.group(1)
 
 
-def status(text):
-    m = re.search(r"^status: (\S+)$", text, re.M)
-    return None if m is None else m.group(1)
+def status(text, rel, errors):
+    found = re.findall(r"^status: (\S*)[ \t]*$", text, re.M)
+    if len(found) != 1:
+        errors.append(f"{rel}: status line appears {len(found)} times")
+        return None
+    return found[0]
 
 
-def check_mode(root):
-    top = git("rev-parse", "--show-toplevel", cwd=root)
-    if top.returncode == 0 and os.path.realpath(top.stdout.strip()) == os.path.realpath(root):
+def fields(text, rel, spec, errors):
+    """Return {label: value} of the required fields; a missing or duplicated section or field is an error."""
+    values = {}
+    for heading, labels in spec.items():
+        parts = re.split(r"^## " + re.escape(heading) + r"[ \t]*\n", text, flags=re.M)
+        if len(parts) != 2:
+            errors.append(f"{rel}: section {heading} appears {len(parts) - 1} times")
+            continue
+        body = re.split(r"^## ", parts[1], maxsplit=1, flags=re.M)[0]
+        found = re.findall(r"^- ([^：\n]+)：(.*)$", body, re.M)
+        for label in labels:
+            hits = [value.strip() for name, value in found if name.strip() == label]
+            if len(hits) == 1:
+                values[label] = hits[0]
+            else:
+                errors.append(f"{rel}: field {label} appears {len(hits)} times in {heading}")
+    return values
+
+
+def check_mode(root, errors):
+    try:
+        top = git("rev-parse", "--show-toplevel", cwd=root)
+    except OSError as e:
+        errors.append(f"cannot run git: {e}")
+        return "unknown"
+    if top.returncode == 0 and os.path.realpath(top.stdout.strip()) == root:
         return "instance"
+    if top.returncode != 0 and os.path.lexists(os.path.join(root, ".git")):
+        # Unreadable Git metadata must not be mistaken for the template.
+        errors.append(f"cannot read Git metadata: {top.stderr.strip()}")
+        return "unknown"
     return "template"
 
 
@@ -57,7 +97,7 @@ def check_skills(root, errors):
             continue
         text = read(root, rel)
         m = re.match(r"---\n(.*?)\n---\n", text, re.S)
-        meta = dict(re.findall(r"^(\w[\w-]*):\s*(.*)$", m.group(1), re.M)) if m else {}
+        meta = dict(re.findall(r"^(\w[\w-]*):[ \t]*(.*)$", m.group(1), re.M)) if m else {}
         if meta.get("name") != name:
             errors.append(f"{rel}: frontmatter name {meta.get('name')!r} != directory {name!r}")
         if not meta.get("description", "").strip():
@@ -150,47 +190,64 @@ def check_pinned(root, errors):
             errors.append(f"{name}: ATTRIBUTION ref {refs[name]} != EXTENSIONS ref {preloaded[name]}")
 
 
+def remote_urls(root, errors):
+    """Yield (name, url) for every fetch and push URL; one URL per line keeps spaces intact."""
+    names = git("remote", cwd=root)
+    if names.returncode:
+        errors.append("cannot verify Git remotes")
+        return
+    for name in names.stdout.split():
+        for extra in ([], ["--push"]):
+            r = git("remote", "get-url", "--all", *extra, name, cwd=root)
+            if r.returncode:
+                errors.append(f"cannot verify Git remote {name}")
+            for url in r.stdout.splitlines():
+                yield name, url
+
+
 def check_state(root, mode, errors):
     setup, state = read(root, "SETUP.md"), read(root, "maintenance/state.md")
-    setup_status, state_status = status(setup), status(state)
-    if setup_status not in SETUP_STATUSES:
+    setup_status = status(setup, "SETUP.md", errors)
+    state_status = status(state, "maintenance/state.md", errors)
+    setup_values = fields(setup, "SETUP.md", SETUP_FIELDS, errors)
+    state_values = fields(state, "maintenance/state.md", STATE_FIELDS, errors)
+    if setup_status is not None and setup_status not in SETUP_STATUSES:
         errors.append(f"SETUP.md: status {setup_status!r} not in {sorted(SETUP_STATUSES)}")
-    if state_status not in MAINTENANCE_STATUSES:
+    if state_status is not None and state_status not in MAINTENANCE_STATUSES:
         errors.append(f"maintenance/state.md: status {state_status!r} not in {sorted(MAINTENANCE_STATUSES)}")
-    approved = field(setup, "核可 remote") or ""
+    approved = setup_values.get("核可 remote")
     if mode == "template":
         if setup_status != "uninitialized" or state_status != "not-enabled" or approved != "none":
             errors.append("template must stay uninitialized, not-enabled, with 核可 remote none")
         return
+    if mode != "instance":
+        return
+    # 核可 remote: `none`, or URLs separated by spaces; a URL that contains spaces is wrapped in backticks.
+    approved_urls = [] if approved in (None, "none") else (re.findall(r"`([^`]+)`", approved) or approved.split())
+    for name, url in remote_urls(root, errors):
+        if url not in approved_urls:
+            # Name only: a URL may embed credentials.
+            errors.append(f"Git remote is not the SETUP.md 核可 remote: {name}")
     if setup_status == "initialized":
-        result = git("remote", "-v", cwd=root)
-        if result.returncode:
-            errors.append("cannot verify Git remotes")
-        approved_urls = approved.split()
-        for line in result.stdout.splitlines():
-            _, tab, target = line.partition("\t")
-            url = target.rpartition(" ")[0]
-            if not tab or not url or approved == "none" or url not in approved_urls:
-                errors.append("Git remote is not the SETUP.md 核可 remote")
-        empty = re.findall(r"^- ([^：\n]+)：[ \t]*$", section(setup, "用途訪談"), re.M)
-        if not field(setup, "Git root 驗證"):
-            empty.append("Git root 驗證")
+        empty = [l for l in SETUP_FIELDS["用途訪談"] + ["Git root 驗證"] if setup_values.get(l) == ""]
         if empty:
             errors.append(f"SETUP.md: initialized but empty fields (write 未決定 if undecided): {empty}")
     if state_status == "enabled":
-        empty = re.findall(r"^- ([^：\n]+)：[ \t]*$", section(state, "授權"), re.M)
-        if empty:
-            errors.append(f"maintenance/state.md: enabled but authorization fields empty: {empty}")
+        missing = [l for l in STATE_FIELDS["授權"] if l in state_values and (not state_values[l] or UNDECIDED in state_values[l])]
+        if missing:
+            errors.append(f"maintenance/state.md: enabled but authorization fields empty or 未決定: {missing}")
 
 
 def main():
     root = os.path.realpath(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(__file__), ".."))
     errors = []
-    mode = check_mode(root)
+    mode = check_mode(root, errors)
     for check in (check_skills, check_links, check_pinned):
         check(root, errors)
     check_state(root, mode, errors)
-    print(f"mode: {mode} ({'Git root' if mode == 'instance' else 'not a Git root: template, do not write'})")
+    note = {"instance": "Git root", "template": "not a Git root: template, do not write",
+            "unknown": "Git root cannot be verified: do not write"}[mode]
+    print(f"mode: {mode} ({note})")
     for e in errors:
         print(f"FAIL {e}")
     print("OK" if not errors else f"{len(errors)} failure(s)")
