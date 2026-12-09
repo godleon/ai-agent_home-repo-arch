@@ -24,8 +24,7 @@
 
 1. **讀 skill-creator**：讀 [skill-creator](../.agents/skills/skill-creator/SKILL.md)，依其 intent → 撰寫或適配 → 驗證 → review 的順序進行。以變更前已核對的版本（例如 `git show <base>:<path>` 取出到暫存目錄）作為比較基準與檢查工具；修改 skill-creator 自己時，也用變更前的版本檢查修改後的版本。完成條件：意圖、範圍與要驗證的行為已寫下。
 2. **驗證**：依變更內容選擇，至少包含：
-   - **結構與 frontmatter**：`SKILL.md` 存在，`name` 與目錄名一致，`description` 寫明用途與觸發情境。有 Python 3 與 PyYAML 時可跑 `quick_validate.py`（先讀過腳本；它只讀檔案）。它允許的 frontmatter keys 依 Anthropic 規格，harness 專用 key 被拒時記錄原因與處理方式。
-   - **引用與依賴**：相對連結、引用的檔案、scripts、assets 與依賴的其他 skill 都存在。
+   - **結構與引用**：`python3 scripts/check.py` 通過；另確認 `description` 寫明用途與觸發情境，且不是以連結引用的 scripts、assets 與依賴的其他 skill 都存在。有 PyYAML 時可加跑 `quick_validate.py`（先讀過腳本；它只讀檔案）；它依 Anthropic 規格限制 frontmatter keys，harness 專用 key 被拒時記錄原因與處理方式。
    - **行為情境**：挑與變更相符的少數情境，寫下預期行為，追蹤 skill 文字是否導向它。靜態追蹤要標明不是 live eval。
    - **腳本或邏輯**：有變更時加跑相關的可執行檢查（例如語法檢查、離線執行或既有測試）。
 

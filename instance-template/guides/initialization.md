@@ -107,7 +107,7 @@ git remote -v                    # 新實例應無輸出
 ## 10. 完成
 
 1. 確認 SETUP.md 各段已填，受阻項目已列出。
-2. 改為 `status: initialized`。
+2. 改為 `status: initialized`，跑 `python3 scripts/check.py` 並修正其回報的空欄位或 remote 不符。
 3. 本機 commit 初始化結果。
 4. 向 owner 回報：已配置、已讀回、已實測、仍受阻或未驗證的項目，分開列出。
 

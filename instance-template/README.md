@@ -25,7 +25,7 @@
 | `maintenance/` | 定期維護授權、checkpoint 與執行紀錄 |
 | `REPOS.md` | 外部專案索引：只放導航指標，專案本身在 Home Repo 之外（見 [guides/projects.md](guides/projects.md)） |
 | `EXTENSIONS.md` | 預載與已安裝的第三方 skills、extensions、plugins、packages 清單 |
-| `guides/`、`adapters/`、`.agents/skills/` | 框架提供的規則、harness adapter 與 skills（含預載的 `grill-me`、`grilling`、`skill-creator`、`find-skills`，見 [guides/skills.md](guides/skills.md)） |
+| `guides/`、`adapters/`、`.agents/skills/`、`scripts/` | 框架提供的規則、harness adapter、skills 與一致性檢查 `scripts/check.py`（含預載的 `grill-me`、`grilling`、`skill-creator`、`find-skills`，見 [guides/skills.md](guides/skills.md)） |
 
 ## 授權與出處
 

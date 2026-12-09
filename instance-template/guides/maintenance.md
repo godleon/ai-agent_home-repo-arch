@@ -5,7 +5,7 @@
 ## 啟用與授權
 
 - `status: not-enabled` 或 `paused`：不執行。沒有 owner 同意就沒有定期維護。
-- 啟用由 `home-init` 在初始化（或 owner 之後要求）時完成：owner 一次同意 `state.md`「授權」的每個欄位（頻率、時區、harness／model／effort、每次預算、資料範圍、排除範圍、可自動修改類型、本機 commit、同步、排程模式），才改為 `status: enabled`。
+- 啟用由 `home-init` 在初始化（或 owner 之後要求）時完成：owner 一次同意 `state.md`「授權」的每個欄位，才改為 `status: enabled`（`scripts/check.py` 擋下空欄位）。
 - 啟用後，在授權範圍內執行**不再逐次詢問**。超出範圍的變更走提案或 owner decision；範圍本身要改時重新同意。
 - 每次執行都要求開始時工作樹乾淨。取得同意時向 owner 說明：本機 commit 為 `not-allowed` 時，每次維護後要等 owner 檢查並 commit，下一次才會執行；無人值守的持續維護需要本機 commit 授權。不因此自動擴大 commit 授權。
 

@@ -19,7 +19,8 @@
 | 路徑 | 用途 |
 |---|---|
 | [AGENTS.md](AGENTS.md)、[CLAUDE.md](CLAUDE.md) | 本框架 repository 的 agent 入口；`CLAUDE.md` 以 `@AGENTS.md` 引用同一入口 |
-| [INITIALIZE.md](INITIALIZE.md) | 從範本建立新實例的步驟 |
+| [INITIALIZE.md](INITIALIZE.md)、[scripts/create-instance.sh](scripts/create-instance.sh) | 從範本建立新實例的步驟與腳本 |
+| [tests/](tests/)、[.github/workflows/check.yml](.github/workflows/check.yml) | 離線回歸測試與 CI |
 | [instance-template/](instance-template/README.md) | 自包含的實例骨架：入口、guides、skills、adapters、空索引與「尚未初始化」紀錄 |
 | [LICENSE](LICENSE) | MIT |
 
@@ -33,7 +34,7 @@
 | Pi | [pi.md](instance-template/adapters/pi.md) | 官方文件查核（2026-11-15）；未做 live smoke |
 | OpenCode | [opencode.md](instance-template/adapters/opencode.md) | 官方 V2 文件查核（2026-11-16）；未做 live smoke |
 
-「官方文件查核」只代表文件當日描述的能力；你的 installed version、帳號可用 models 與實際行為，要在初始化時查證並記錄。本框架不提供 installer、daemon 或跨 harness runner。
+「官方文件查核」只代表文件當日描述的能力；你的 installed version、帳號可用 models 與實際行為，要在初始化時查證並記錄。除建立實例的腳本外，本框架不提供 installer、daemon 或跨 harness runner。
 
 ## 狀態
 
