@@ -6,7 +6,7 @@
 2. **讀狀態**：讀 [SETUP.md](SETUP.md)。
    - `status: uninitialized`：告知 owner 尚未初始化，建議以 `home-init` 初始化；完成前不寫入 Memory、Wiki、sources、reflections。
    - `status: initialized`：讀 [MEMORY.md](MEMORY.md)；其他檔案依任務按需讀取。
-3. **到期檢查**：只在 [maintenance/state.md](maintenance/state.md) 為 `status: enabled` 時處理。排程模式是 `session-due-check` 且已到期，就在授權範圍內執行 `home-maintenance`；其他模式若已逾期一個週期以上，回報排程可能未觸發。
+3. **到期檢查**：只在 [maintenance/state.md](maintenance/state.md) 為 `status: enabled`，且第 1 步的 check 已執行並回報 OK 時處理；check 失敗或無法執行時不執行 `home-maintenance`，回報 owner。排程模式是 `session-due-check` 且已到期，就在授權範圍內執行 `home-maintenance`；其他模式若已逾期一個週期以上，回報排程可能未觸發。
 
 ## 路由
 
