@@ -196,6 +196,27 @@ class CreateInstanceTest(Base):
         with open(os.path.join(target, "SETUP.md"), "rb") as f:
             self.assertEqual(f.read(), b"owner data")
 
+    def test_newline_in_the_path_cannot_redirect_to_a_sibling(self):
+        # Final review 2 R1: $(...) strips trailing newlines, so "inst\n" must not resolve to "inst".
+        os.mkdir(os.path.join(self.tmp, "inst"))
+        os.mkdir(os.path.join(self.tmp, "inst\n"))
+        os.symlink(os.path.join(self.tmp, "inst\n"), os.path.join(self.tmp, "link"))
+        before = self.snapshot()
+        for name in ("inst\n", "link", "link/x", "new\n"):
+            with self.subTest(name=name):
+                r = self.assertRejectedAndUnchanged(os.path.join(self.tmp, name), before)
+                self.assertIn("newline", r.stderr)
+
+    def test_directory_holding_only_a_newline_named_file_is_not_empty(self):
+        # Final review 2 R2: `ls -A` prints just a newline here, which $(...) strips.
+        target = os.path.join(self.tmp, "data")
+        os.mkdir(target)
+        with open(os.path.join(target, "\n"), "w") as f:
+            f.write("owner data")
+        before = self.snapshot()
+        r = self.assertRejectedAndUnchanged(target, before)
+        self.assertIn("not empty", r.stderr)
+
     def test_unreadable_git_metadata_in_an_ancestor_is_rejected(self):
         # `git rev-parse` reports "not a git repository" for a broken .git; that must not count as outside.
         outer = os.path.join(self.tmp, "outer")

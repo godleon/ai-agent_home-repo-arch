@@ -30,6 +30,10 @@ TEMPLATE="$FRAMEWORK/instance-template"
 # Canonical TARGET: physical path of the nearest existing ancestor plus the missing tail.
 # Reject ambiguous parent traversals before creating any missing directory.
 case "/$1/" in */../*) die "target must not contain a '..' component" ;; esac
+# $(...) strips trailing newlines, so a path with a newline could resolve to a sibling.
+NL='
+'
+case "$1" in *"$NL"*) die "target must not contain a newline" ;; esac
 ANCESTOR=$1 TAIL=
 while [ ! -e "$ANCESTOR" ]; do
   [ ! -L "$ANCESTOR" ] || die "target contains a dangling symlink"
@@ -37,7 +41,9 @@ while [ ! -e "$ANCESTOR" ]; do
   ANCESTOR=$(dirname "$ANCESTOR")
 done
 [ -d "$ANCESTOR" ] || die "not a directory: $ANCESTOR"
-ANCESTOR=$(cd "$ANCESTOR" && pwd -P)
+ANCESTOR=$(cd "$ANCESTOR" && pwd -P && echo .)   # the trailing "." keeps any newline at the end
+ANCESTOR=${ANCESTOR%"$NL."}
+case "$ANCESTOR" in *"$NL"*) die "target resolves to a path with a newline" ;; esac
 TARGET="${ANCESTOR%/}$TAIL"
 
 case "$TARGET/" in
@@ -46,7 +52,8 @@ esac
 if [ -e "$TARGET" ]; then
   [ -d "$TARGET" ] || die "target is not a directory: $TARGET"
   # `ls -A` fails on a directory it cannot list; a glob would silently expand to nothing.
-  LISTING=$(ls -A -- "$TARGET") || die "cannot list the target directory: $TARGET"
+  # `-q` prints control characters as '?', so a name made of newlines is not stripped away.
+  LISTING=$(ls -Aq -- "$TARGET") || die "cannot list the target directory: $TARGET"
   [ -z "$LISTING" ] || die "target directory is not empty: $TARGET"
 fi
 if git -C "$ANCESTOR" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
