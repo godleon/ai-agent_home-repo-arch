@@ -18,8 +18,11 @@ TEMPLATE="$FRAMEWORK/instance-template"
 [ -f "$TEMPLATE/SETUP.md" ] || die "template not found: $TEMPLATE"
 
 # Canonical TARGET: physical path of the nearest existing ancestor plus the missing tail.
+# Reject ambiguous parent traversals before creating any missing directory.
+case "/$1/" in */../*) die "target must not contain a '..' component" ;; esac
 ANCESTOR=$1 TAIL=
 while [ ! -e "$ANCESTOR" ]; do
+  [ ! -L "$ANCESTOR" ] || die "target contains a dangling symlink"
   TAIL="/$(basename "$ANCESTOR")$TAIL"
   ANCESTOR=$(dirname "$ANCESTOR")
 done
@@ -31,7 +34,10 @@ case "$TARGET/" in
   "$FRAMEWORK"/*) die "target is inside the framework checkout: $TARGET" ;;
 esac
 if [ -e "$TARGET" ]; then
-  [ -d "$TARGET" ] && [ -z "$(ls -A "$TARGET")" ] || die "target exists and is not an empty directory: $TARGET"
+  [ -d "$TARGET" ] || die "target is not a directory: $TARGET"
+  shopt -s dotglob nullglob
+  contents=("$TARGET"/*)
+  [ "${#contents[@]}" -eq 0 ] || die "target directory is not empty: $TARGET"
 fi
 if git -C "$ANCESTOR" rev-parse --is-inside-work-tree >/dev/null 2>&1; then
   die "target would be inside the Git working tree $(git -C "$ANCESTOR" rev-parse --show-toplevel)"

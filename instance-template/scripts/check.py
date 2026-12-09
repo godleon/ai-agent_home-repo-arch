@@ -163,10 +163,15 @@ def check_state(root, mode, errors):
             errors.append("template must stay uninitialized, not-enabled, with 核可 remote none")
         return
     if setup_status == "initialized":
-        urls = git("remote", "-v", cwd=root).stdout.split()[1::3]
-        for url in sorted(set(urls)):
-            if approved == "none" or url not in approved:
-                errors.append(f"git remote {url} is not the SETUP.md 核可 remote ({approved})")
+        result = git("remote", "-v", cwd=root)
+        if result.returncode:
+            errors.append("cannot verify Git remotes")
+        approved_urls = approved.split()
+        for line in result.stdout.splitlines():
+            _, tab, target = line.partition("\t")
+            url = target.rpartition(" ")[0]
+            if not tab or not url or approved == "none" or url not in approved_urls:
+                errors.append("Git remote is not the SETUP.md 核可 remote")
         empty = re.findall(r"^- ([^：\n]+)：[ \t]*$", section(setup, "用途訪談"), re.M)
         if not field(setup, "Git root 驗證"):
             empty.append("Git root 驗證")

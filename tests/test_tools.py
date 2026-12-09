@@ -72,6 +72,16 @@ class CreateInstanceTest(Base):
                     self.assertEqual(a.read(), b.read(), dst)
                 self.assertEqual(os.access(src, os.X_OK), os.access(dst, os.X_OK), dst)
 
+    def test_missing_parent_does_not_hide_an_existing_nonempty_target(self):
+        original = os.path.join(self.tmp, "SETUP.md")
+        with open(original, "w") as f:
+            f.write("owner data")
+        target = os.path.join(self.tmp, "missing", "..")
+        self.assertNotEqual(self.create(target).returncode, 0)
+        with open(original) as f:
+            self.assertEqual(f.read(), "owner data")
+        self.assertFalse(os.path.lexists(os.path.join(self.tmp, "missing")))
+
     def test_existing_empty_directory_is_accepted(self):
         target = os.path.join(self.tmp, "empty")
         os.mkdir(target)
@@ -175,9 +185,16 @@ class CheckTest(Base):
         self.initialize(root, "none")
         self.assertEqual(self.check(root).returncode, 0)
         self.run_cmd("git", "remote", "add", "origin", "https://example.invalid/home.git", cwd=root)
-        self.assertFails(root, "git remote https://example.invalid/home.git is not the SETUP.md 核可 remote")
+        self.assertFails(root, "Git remote is not the SETUP.md 核可 remote")
         self.edit(os.path.join(root, "SETUP.md"), "核可 remote：none", "核可 remote：https://example.invalid/home.git (private)")
         self.assertEqual(self.check(root).returncode, 0, self.check(root).stdout)
+
+    def test_remote_must_match_the_whole_approved_url(self):
+        root = self.instance()
+        url = "https://example.invalid/home"
+        self.initialize(root, url + "-archive (private)")
+        self.run_cmd("git", "remote", "add", "origin", url, cwd=root)
+        self.assertFails(root, "is not the SETUP.md 核可 remote")
 
     def test_initialized_instance_needs_interview_fields(self):
         root = self.instance()
