@@ -128,6 +128,17 @@ class CreateInstanceTest(Base):
             shutil.copytree(os.path.join(FRAMEWORK, part), os.path.join(root, part), symlinks=True)
         return root
 
+    def test_source_with_trailing_newline_does_not_select_sibling(self):
+        other = self.copy_framework("fw")
+        source = self.copy_framework("fw\n")
+        for directory in (other, source):
+            with open(os.path.join(directory, "instance-template", "marker"), "wb") as f:
+                f.write(os.fsencode(directory))
+        before = self.snapshot()
+        result = self.run_cmd(os.path.join(source, "scripts", "create-instance.sh"), os.path.join(self.tmp, "out"))
+        self.assertNotEqual(result.returncode, 0)
+        self.assertEqual(self.snapshot(), before)
+
     def test_sibling_with_common_prefix_and_space_is_accepted(self):
         # Prereg p8: the condition-C runs rejected these legitimate targets.
         fw = self.copy_framework("fw")
@@ -267,6 +278,24 @@ class CreateInstanceTest(Base):
 
 
 class CheckTest(Base):
+    def test_trailing_space_in_instance_name_preserves_remote_check(self):
+        target = os.path.join(self.tmp, "home with space ")
+        self.assertEqual(self.create(target).returncode, 0)
+        checked = self.check(target)
+        self.assertEqual(checked.returncode, 0, checked.stdout)
+        self.assertIn("mode: instance", checked.stdout)
+        self.run_cmd("git", "remote", "add", "origin", "https://example.invalid/project", cwd=target)
+        self.assertFails(target, "Git remote is not the SETUP.md 核可 remote")
+
+    def test_mixed_quoted_and_plain_approved_remotes(self):
+        target = self.instance()
+        normal, spaced = "https://example.invalid/project", "/synthetic path/project"
+        self.initialize(target, normal + " `" + spaced + "`")
+        for name, url in (("origin", normal), ("backup", spaced)):
+            self.run_cmd("git", "remote", "add", name, url, cwd=target)
+        checked = self.check(target)
+        self.assertEqual(checked.returncode, 0, checked.stdout)
+
     def test_framework_template_passes_in_template_mode(self):
         r = self.check(TEMPLATE)
         self.assertEqual(r.returncode, 0, r.stdout)

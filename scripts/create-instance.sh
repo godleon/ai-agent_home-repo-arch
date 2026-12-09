@@ -23,7 +23,12 @@ trap '[ -z "$WRITING" ] || failed' ERR
 
 [ $# -eq 1 ] && [ -n "$1" ] || die "usage: $0 TARGET"
 
-FRAMEWORK=$(cd "$(dirname "$0")/.." && pwd -P)
+NL=$'\n'
+# Preserve path bytes across command substitution until they have been checked.
+physical_dir() { (CDPATH= cd -P -- "$1" && printf '%s.' "$PWD"); }
+FRAMEWORK=$(physical_dir "$(dirname -- "$0")/..") || die "cannot locate framework"
+FRAMEWORK=${FRAMEWORK%.}
+case "$FRAMEWORK" in *"$NL"*) die "framework path contains a newline" ;; esac
 TEMPLATE="$FRAMEWORK/instance-template"
 [ -f "$TEMPLATE/SETUP.md" ] || die "template not found: $TEMPLATE"
 
@@ -31,8 +36,6 @@ TEMPLATE="$FRAMEWORK/instance-template"
 # Reject ambiguous parent traversals before creating any missing directory.
 case "/$1/" in */../*) die "target must not contain a '..' component" ;; esac
 # $(...) strips trailing newlines, so a path with a newline could resolve to a sibling.
-NL='
-'
 case "$1" in *"$NL"*) die "target must not contain a newline" ;; esac
 ANCESTOR=$1 TAIL=
 while [ ! -e "$ANCESTOR" ]; do
@@ -41,8 +44,8 @@ while [ ! -e "$ANCESTOR" ]; do
   ANCESTOR=$(dirname "$ANCESTOR")
 done
 [ -d "$ANCESTOR" ] || die "not a directory: $ANCESTOR"
-ANCESTOR=$(cd "$ANCESTOR" && pwd -P && echo .)   # the trailing "." keeps any newline at the end
-ANCESTOR=${ANCESTOR%"$NL."}
+ANCESTOR=$(physical_dir "$ANCESTOR") || die "cannot resolve target directory"
+ANCESTOR=${ANCESTOR%.}
 case "$ANCESTOR" in *"$NL"*) die "target resolves to a path with a newline" ;; esac
 TARGET="${ANCESTOR%/}$TAIL"
 

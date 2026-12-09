@@ -84,7 +84,7 @@ def check_mode(root, errors):
     except OSError as e:
         errors.append(f"cannot run git: {e}")
         return "unknown"
-    if top.returncode == 0 and os.path.realpath(top.stdout.strip()) == root:
+    if top.returncode == 0 and top.stdout == root + "\n":
         return "instance"
     if top.returncode != 0 and os.path.lexists(os.path.join(root, ".git")):
         # Unreadable Git metadata must not be mistaken for the template.
@@ -228,7 +228,14 @@ def check_state(root, mode, errors):
     if mode != "instance":
         return
     # 核可 remote: `none`, or URLs separated by spaces; a URL that contains spaces is wrapped in backticks.
-    approved_urls = [] if approved in (None, "none") else (re.findall(r"`([^`]+)`", approved) or approved.split())
+    approved_urls = set()
+    if approved and approved != "none":
+        # A quoted token is one address even when it contains spaces.
+        tokens = re.findall(r"`[^`]+`|[^`\s]+", approved)
+        if re.fullmatch(r"(?:`[^`]+`|[^`\s]+)(?:\s+(?:`[^`]+`|[^`\s]+))*", approved):
+            approved_urls.update(token.strip("`") for token in tokens)
+        else:
+            errors.append("malformed SETUP.md 核可 remote list")
     for name, url in remote_urls(root, errors):
         if url not in approved_urls:
             # Name only: a URL may embed credentials.
