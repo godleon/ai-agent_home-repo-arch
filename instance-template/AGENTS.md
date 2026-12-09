@@ -2,10 +2,10 @@
 
 這是 owner 的 Home Repo。每個 session 開始時依序完成：
 
-1. **確認是實例**：`git rev-parse --show-toplevel` 必須等於本檔所在目錄。否則（例如公開框架裡的 `instance-template/`）這裡是範本：不寫入任何資料，只協助 owner 依框架的 `INITIALIZE.md` 在別處建立實例。
+1. **檢查**：跑 `python3 scripts/check.py`（沒有 Python 時人工比對 Git top level 與 remote）。不是 `mode: instance`（例如公開框架裡的 `instance-template/`）就不寫入任何資料，只協助 owner 依框架的 `INITIALIZE.md` 在別處建立實例；remote 不是 SETUP.md 的「核可 remote」就停止寫入並回報；其他失敗回報 owner。
 2. **讀狀態**：讀 [SETUP.md](SETUP.md)。
    - `status: uninitialized`：告知 owner 尚未初始化，建議以 `home-init` 初始化；完成前不寫入 Memory、Wiki、sources、reflections。
-   - `status: initialized`：跑 `python3 scripts/check.py`（沒有 Python 時以 `git remote -v` 人工比對）；remote 不是 SETUP.md 的「核可 remote」就停止寫入並回報，其他失敗回報 owner。接著讀 [MEMORY.md](MEMORY.md)；其他檔案依任務按需讀取。
+   - `status: initialized`：讀 [MEMORY.md](MEMORY.md)；其他檔案依任務按需讀取。
 3. **到期檢查**：只在 [maintenance/state.md](maintenance/state.md) 為 `status: enabled` 時處理。排程模式是 `session-due-check` 且已到期，就在授權範圍內執行 `home-maintenance`；其他模式若已逾期一個週期以上，回報排程可能未觸發。
 
 ## 路由

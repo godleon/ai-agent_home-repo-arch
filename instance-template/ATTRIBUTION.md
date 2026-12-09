@@ -49,7 +49,7 @@
 
 ### 檔案清單
 
-路徑相對於 `.agents/skills/`。「上游 blob」是上游固定 commit 中該檔的 Git blob id；原文檔可用 `git hash-object <路徑>` 核對是否相同。
+路徑相對於 `.agents/skills/`。「上游 blob」是上游固定 commit 中該檔的 Git blob id，由 [scripts/check.py](scripts/check.py) 逐檔核對。
 
 | 路徑 | 上游 blob | 狀態 |
 |---|---|---|

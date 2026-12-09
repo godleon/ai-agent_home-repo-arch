@@ -6,13 +6,10 @@
 
 ## 1. 確認位置
 
-```sh
-git rev-parse --show-toplevel    # 必須等於本實例根目錄
-git remote -v                    # 新實例應無輸出
-```
+跑 `python3 scripts/check.py`。
 
-- top level 不等於實例根目錄（例如在公開框架的 `instance-template/` 中）：**停止**，不寫入任何檔案，請 owner 依框架的 `INITIALIZE.md` 在別處建立實例。
-- 已有 remote：確認它是 owner 刻意設定的 private remote（見第 8 步）；否則停止並回報。
+- 不是 `mode: instance`：**停止**，不寫入任何檔案，請 owner 依框架的 `INITIALIZE.md` 在別處建立實例。
+- 回報 remote 不是「核可 remote」：確認它是 owner 刻意設定的 private remote（見第 8 步）；否則停止並回報。
 - `SETUP.md` 已是 `status: initialized`：這是重新設定，只處理 owner 指定的部分。
 
 完成條件：位置與 remote 檢查結果已記在 SETUP.md「實例」，含框架來源 URL@commit（若 owner 有提供）。
@@ -96,7 +93,7 @@ git remote -v                    # 新實例應無輸出
 1. 由 owner 指定 remote 位置；先確認它是 private（例如 GitHub：`gh repo view <owner>/<repo> --json visibility`），結果記入 SETUP.md。
 2. owner 同意後才 `git remote add`，並記錄可 push 的 branch 與時機。
 
-完成條件：「核可 remote」與「同步授權」已記錄，或維持 `none`。
+完成條件：「核可 remote」與「同步授權」已記錄，或維持 `none`。「核可 remote」寫 `git remote get-url` 顯示的完整 URL（含空格時加反引號）。
 
 ## 9. 定期維護授權
 
